@@ -47,20 +47,14 @@
     if (document.hidden) videos.forEach((v) => v.pause());
   });
 
-  /* Back: if the visitor came from the home page, step back in history so
-     they land exactly where they were. Otherwise follow the link to the card. */
-  const back = document.querySelector('[data-back]');
-  if (back) {
-    back.addEventListener('click', (e) => {
-      let fromHome = false;
-      try {
-        const ref = new URL(document.referrer);
-        fromHome = ref.origin === location.origin && (ref.pathname === '/' || ref.pathname === '/index.html');
-      } catch (err) {}
-      if (fromHome && history.length > 1) {
-        e.preventDefault();
-        history.back();
-      }
+  /* In-page jumps ("scroll to final screens again") move the page without
+     adding a history step, so the browser's back button and "back" behave. */
+  document.querySelectorAll('[data-jump]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     });
-  }
+  });
 })();

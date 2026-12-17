@@ -308,10 +308,9 @@
     --cs-gap-section: 100px;
     --cs-gap-media: 40px;
     --cs-panel-pad: 40px;
-    padding-top: 60px;
+    padding-top: 90px;          /* back link sits 20px under the nav bar */
   }
 
-  .case-header { display: none; }
 
   .cs-back {
     display: inline-flex;
@@ -320,7 +319,7 @@
     min-height: 44px;
     text-decoration: none;
   }
-  .cs-back img { width: 8px; height: 9px; }
+  .cs-back img { width: 8px; height: 9px; position: relative; top: 0.36em; }   /* centre on the lowercase letters, not the line box */
 
   .cs-hero { margin-top: 50px; }
   .cs-hero__media { margin-top: 30px; aspect-ratio: 1040 / 631; }

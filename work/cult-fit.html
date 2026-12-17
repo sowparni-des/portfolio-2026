@@ -32,11 +32,37 @@
   <header class="site-header case-header" id="site-header">
     <nav class="nav" aria-label="main">
       <a class="nav__logo" href="/">sowparni:)</a>
+
+      <!-- Desktop links ("work" stays highlighted on case study pages) -->
+      <ul class="nav__links" role="list">
+        <li class="nav__work">
+          <button class="nav-link is-current" type="button" aria-current="page" aria-expanded="false" aria-controls="work-menu">
+            <span class="nav-link__label">work</span><span aria-hidden="true">:)</span>
+          </button>
+        </li>
+        <li>
+          <a class="nav-link" href="/#about"><span class="nav-link__label">about</span><span aria-hidden="true">:3</span></a>
+        </li>
+      </ul>
+
+      <a class="resume-link nav__resume" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener">
+        <span class="nav-link__label">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)">
+      </a>
+
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">
         <span aria-hidden="true">[menu</span><svg class="menu-button__heart" width="9" height="8" viewBox="0 0 9 8" overflow="visible" aria-hidden="true" focusable="false"><path d="M-7.28873e-07 2.57143C-5.04072e-07 5.14286 4.5 7.71429 4.5 7.71429C4.5 7.71429 9 5.14286 9 2.57143C9 1.23707 8.35714 5.62004e-08 6.75 1.96701e-07C4.66077 3.79347e-07 4.50862 2.04975 4.5 2.48914C4.49138 2.04974 4.33923 -1.08029e-05 2.25 5.90104e-07C0.642857 9.35426e-06 -8.45526e-07 1.23707 -7.28873e-07 2.57143Z" fill="currentColor"/></svg><span aria-hidden="true">]</span>
         <span class="visually-hidden">menu</span>
       </button>
     </nav>
+
+    <!-- Desktop: work projects menu -->
+    <div class="work-menu" id="work-menu" inert>
+      <ul class="work-menu__list" role="list">
+        <li><a class="work-menu__link mono-m" href="/work/cult-fit" aria-current="page">redesigning cult.fit’s website<br>[live] [2026]</a></li>
+        <li><a class="work-menu__link mono-m" href="/work/hey-elsa">hey elsa: teaching crypto through action<br>[personal project]</a></li>
+        <li><a class="work-menu__link mono-m" href="/work/jimini-ai">jimini AI: making legal workflows easier<br>[personal project]</a></li>
+      </ul>
+    </div>
 
     <div class="mobile-menu" id="mobile-menu" inert>
       <ul class="mobile-menu__list" role="list">
@@ -60,7 +86,7 @@
 
   <main id="main" class="cs" tabindex="-1">
 
-    <a class="cs-back mono-m" href="/#work-cult-fit" data-back><img src="/Assets/Icons/Back%20Arrow%20Icon.svg" width="8" height="9" alt=""><span class="cs-back__label">back</span></a>
+    <a class="cs-back mono-m" href="/#work-cult-fit"><img src="/Assets/Icons/Back%20Arrow%20Icon.svg" width="8" height="9" alt=""><span class="cs-back__label">back</span></a>
 
     <!-- Top block -------------------------------------------------------- -->
     <header class="cs-hero">
@@ -392,7 +418,7 @@
           <p class="cs-label mono-s">THE REDESIGN</p>
           <h2 class="cs-headline sans-title" id="redesign-title">With the experiments showing where demand was, we rebuilt the five highest-traffic pages mobile-first.</h2>
         </div>
-        <a class="cs-link mono-l" href="#final-screens"><span class="cs-link__label">scroll to final screens again</span><span aria-hidden="true">&nbsp;- &gt;</span></a>
+        <a class="cs-link mono-l" href="#final-screens" data-jump><span class="cs-link__label">scroll to final screens again</span><span aria-hidden="true">&nbsp;- &gt;</span></a>
       </section>
 
       <section class="cs-section cs-section--tight" id="handoff" aria-labelledby="handoff-title">

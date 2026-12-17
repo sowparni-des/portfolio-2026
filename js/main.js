@@ -217,6 +217,7 @@
         startJump();
         first.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       }
+      else location.href = '/#work-cult-fit';     // case study pages: back to the cards
     });
 
     // Keyboard: arrow down opens the project list and moves into it
