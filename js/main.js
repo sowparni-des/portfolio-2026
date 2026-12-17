@@ -374,8 +374,8 @@
   // glides gently right to left and stays put. Any touch, drag, wheel or key on
   // the row stops the glide, so the visitor is always in control.
   const ABOUT = {
-    glideDelayMs: 1250,   // after the heading has typed: the strip fades in (1.25s), then glides
-    glideMs: 4500,        // gentle glide (25% slower than the previous 3.6s)
+    glideDelayMs: 585,    // glide starts when the strip's 1.25s fade is 95% visible
+    glideMs: 3600,
   };
   let glided = false;
   function glideStrip() {
@@ -403,12 +403,13 @@
     }, ABOUT.glideDelayMs);
   }
 
-  /* Headings type out like the loader, every time their slide arrives -------
+  /* Headings type out like the loader, once per page visit ----------------
      Each .slide-heading is split into letter spans once (screen readers get the
-     whole line as its label). On "slide:enter" the letters type in; when the
-     last one lands, the slide gets .is-typed (its content fades in, CSS) and a
-     "slide:typed" event. Leaving the slide resets it for next time. The hero
-     waits for the loader to finish. */
+     whole line as its label). The first time its slide arrives, the letters
+     type in; when the last one lands, the slide gets .is-typed (its content
+     fades in, CSS) and a "slide:typed" event. After that the heading and
+     content simply stay. If the visitor leaves mid-way, it starts over next
+     time. The hero waits for the loader to finish. */
   const pageReady = new Promise((resolve) => {
     if (root.classList.contains('is-ready')) { resolve(); return; }
     new MutationObserver((_, obs) => {
@@ -448,8 +449,10 @@
     if (!host) return;
     const letters = splitIntoLetters(heading);
     let run = 0;
+    let done = false;
 
     host.addEventListener('slide:enter', async () => {
+      if (done) return;
       const mine = ++run;
       letters.forEach((l) => l.classList.remove('is-typed'));
       host.classList.remove('is-typed');
@@ -466,11 +469,13 @@
         }
       }
       if (mine !== run) return;
+      done = true;
       host.classList.add('is-typed');
       host.dispatchEvent(new CustomEvent('slide:typed'));
     });
 
     host.addEventListener('slide:leave', () => {
+      if (done) return;                            // typed once: it stays
       run += 1;
       letters.forEach((l) => l.classList.remove('is-typed'));
       host.classList.remove('is-typed');
