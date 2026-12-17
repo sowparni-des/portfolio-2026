@@ -170,16 +170,32 @@
 }
 .cs-shot__frame--wide .cs-video { width: 203.92%; }   /* 1040 / 510 */
 
-/* Mobile: full-width demos get the same taller crop as the half cards, so
-   every phone mockup is the same size on a phone */
+/* Mobile: each card is as tall as its video, and the tool tag sits on its own
+   line under the phone, so the gap is the same on every card. Wide (1140px)
+   videos keep the same crop as the half cards, so every phone is one size. */
 @media (max-width: 767.98px) {
-  .cs-shot__frame--full { aspect-ratio: 510 / 574; }
-  .cs-shot__frame--full .cs-video:not(.cs-video--fill) { width: 203.92%; }
-  .cs-shot__frame--full .cs-video--fill {
-    left: 50%; width: 203.92%; height: auto; transform: translateX(-50%); max-width: none;
+  .cs-shot__frame { aspect-ratio: auto; display: flex; flex-direction: column; }
+  .cs-shot__frame .cs-video,
+  .cs-shot__frame .cs-video--fill {
+    position: relative;
+    inset: auto;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    transform: none;
+    object-fit: fill;
   }
-  .cs-shot__frame--pack .cs-video:not(.cs-video--fill) { width: 172%; }   /* keeps both phones in */
-  .cs-tool { bottom: 10px; }
+  .cs-shot__frame--wide .cs-video,
+  .cs-shot__frame--full .cs-video { width: 203.92%; margin-left: -51.96%; }
+  .cs-shot__frame--pack .cs-video { width: 172%; margin-left: -36%; }   /* keeps both phones in */
+  .cs-shot__frame .cs-tool {
+    position: static;
+    align-self: flex-end;
+    max-width: none;
+    margin: 2px 15px 12px;
+  }
+}
 }
 
 .cs-video--fill {
@@ -227,6 +243,12 @@
 .cs-panel__title { color: var(--color-ink-secondary); }
 
 .cs-result { display: flex; flex-direction: column; gap: 4px; }
+
+/* Mobile: hypothesis, then the screens, then the result */
+@media (max-width: 767.98px) {
+  .cs-experiment .cs-panel__copy { display: contents; }
+  .cs-experiment .cs-result { order: 1; }
+}
 .cs-result__num { white-space: nowrap; letter-spacing: 0.02em; }
 .cs-rupee { font-size: 0.78em; }                 /* Figma: ₹ at 42 in a 54 line */
 
@@ -294,10 +316,12 @@
 .cs-more a { text-decoration: none; display: inline-block; padding-block: 6px; }
 
 /* The contact block and footer are absolutely placed on the home slide;
-   here they sit in the page flow. */
+   here they sit in the page flow. Mobile: the title sits flush left. */
 .cs-contact { position: static; min-height: 0; padding: 0; }
 .cs-contact .contact__block { position: static; transform: none; }
 .cs-contact .contact__links { margin-top: 60px; }
+.cs-contact .contact__title,
+.cs-contact .contact__title-line { margin-left: 0; }
 
 .cs-footer { position: static; margin-top: 48px; }
 
@@ -393,6 +417,8 @@
   .cs-learning h3 { font-weight: 400; }
 
   .cs-contact .contact__block { width: 442px; margin-inline: auto; }
+  .cs-contact .contact__title { margin-inline: auto; }
+  .cs-contact .contact__title-line { margin-left: 35px; }
   .cs-contact .contact__links { margin-top: 85px; }
 }
 
