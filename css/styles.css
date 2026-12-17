@@ -220,7 +220,7 @@ html.scroll-lock { overflow: hidden; }
 .js .slide-heading .tw-letter { visibility: hidden; }
 .js .slide-heading .tw-letter.is-typed { visibility: visible; }
 
-:root { --content-delay: 150ms; --content-ms: 600ms; --stagger-ms: 180ms; }
+:root { --content-delay: 150ms; --content-ms: 600ms; }
 
 .js .slide-content {
   opacity: 0;
@@ -232,10 +232,23 @@ html.scroll-lock { overflow: hidden; }
   transition: opacity var(--content-ms) var(--ease-out) var(--content-delay);
 }
 
-/* Career: the four places appear one after another, top to bottom */
+/* Rise and settle: content drifts up 8px as it fades in, on a soft ease-out.
+   Career's four places do it one after another (cult, 10K, Heta Bhuta, Murb)
+   with slightly uneven gaps, so they read as one movement, not four pops. */
+:root { --rise: 8px; --rise-ms: 650ms; --rise-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+
+.js .career__row.slide-content { transform: translateY(var(--rise)); }
+
 .js.is-ready .is-typed .career__row.slide-content {
-  transition-delay: calc(var(--content-delay) + var(--i) * var(--stagger-ms));
+  transform: none;
+  transition: opacity 500ms var(--rise-ease) var(--row-delay),
+              transform var(--rise-ms) var(--rise-ease) var(--row-delay);
 }
+
+.career__row:nth-child(1) { --row-delay: var(--content-delay); }
+.career__row:nth-child(2) { --row-delay: calc(var(--content-delay) + 90ms); }
+.career__row:nth-child(3) { --row-delay: calc(var(--content-delay) + 190ms); }
+.career__row:nth-child(4) { --row-delay: calc(var(--content-delay) + 300ms); }
 
 /* Work: the case file waits for the intro text, but only when you arrive at
    the work section, not while the files sweep between stops */
