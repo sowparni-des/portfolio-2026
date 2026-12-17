@@ -11,20 +11,35 @@
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = window.matchMedia('(min-width: 768px)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   const storage = {
     get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } },
   };
 
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
   /* Side Quests ------------------------------------------------------------ */
   if (SHOW_SIDE_QUESTS) {
     document.querySelectorAll('[data-flag="side-quests"]').forEach((el) => { el.hidden = false; });
   }
 
-  /* Loader (§6 Loader) ------------------------------------------------------
-     Three doodles swap places every ~400ms. Stays at least 2s, at most 4s,
-     click to skip, shown once per visitor. */
+  /* Loader (§6 Loader, timing from the reference video) ---------------------
+     1. "welcome to my corner of the internet!" types out, ~50ms a letter (~2s).
+     2. Short pause, then the three doodles swap places instantly every ~630ms.
+     3. Leaves once the page has loaded and the visitor has seen two swaps
+        (about 3.3s), at most 4.5s. Click to skip. Shown once per visitor. */
+  const LOADER = {
+    typeStartMs: 70,
+    typeStepMs: 50,       // average per letter
+    typeJitterMs: 20,     // ± a little unevenness, like typing
+    swapDelayMs: 630,     // pause after typing, then between swaps
+    minSwaps: 2,
+    maxMs: 4500,
+    reducedMotionMs: 1500,
+  };
+
   const loader = document.getElementById('loader');
   const main = document.getElementById('main');
   const header = document.getElementById('site-header');
@@ -36,35 +51,36 @@
 
   if (loader && root.classList.contains('is-loading')) {
     setPageInert(true);
-    const MIN_MS = 2000;
-    const MAX_MS = 4000;
-    const SWAP_MS = 400;
-    const start = performance.now();
     const icons = loader.querySelector('.loader__icons');
-    let swapTimer = null;
+    const textEl = loader.querySelector('.loader__text');
     let done = false;
 
-    // Shuffle positions with a quick slide (FLIP), unless reduced motion.
+    // Split the line into letters that take up space but start invisible,
+    // so the wrapping never jumps while it types.
+    const message = textEl.textContent.trim();
+    textEl.textContent = '';
+    textEl.setAttribute('aria-label', message);
+    const letters = Array.from(message).map((ch) => {
+      const span = document.createElement('span');
+      span.className = 'loader__letter';
+      span.textContent = ch;
+      span.setAttribute('aria-hidden', 'true');
+      textEl.appendChild(span);
+      return span;
+    });
+
     function swap() {
       const items = Array.from(icons.children);
-      const before = new Map(items.map((el) => [el, el.getBoundingClientRect().left]));
-      let order = items.slice();
-      do { order.sort(() => Math.random() - 0.5); }
+      let order;
+      do { order = items.slice().sort(() => Math.random() - 0.5); }
       while (order.every((el, i) => el === items[i]));
       order.forEach((el) => icons.appendChild(el));
-      order.forEach((el) => {
-        const dx = before.get(el) - el.getBoundingClientRect().left;
-        el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0)' }],
-          { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-      });
     }
-
-    if (!reduceMotion.matches) swapTimer = setInterval(swap, SWAP_MS);
 
     function finish() {
       if (done) return;
       done = true;
-      clearInterval(swapTimer);
+      letters.forEach((l) => l.classList.add('is-typed'));
       storage.set('sp-loader-seen', '1');
       loader.classList.add('is-leaving');
       root.classList.remove('is-loading');
@@ -73,28 +89,52 @@
       setTimeout(() => loader.remove(), 450);
     }
 
-    const ready = new Promise((resolve) => {
+    const pageLoaded = new Promise((resolve) => {
       if (document.readyState === 'complete') resolve();
       else window.addEventListener('load', resolve, { once: true });
     });
 
-    ready.then(() => {
-      const wait = Math.max(0, MIN_MS - (performance.now() - start));
-      setTimeout(finish, wait);
-    });
-    setTimeout(finish, MAX_MS);
+    async function run() {
+      if (reduceMotion.matches) {
+        letters.forEach((l) => l.classList.add('is-typed'));
+        await Promise.all([pageLoaded, wait(LOADER.reducedMotionMs)]);
+        finish();
+        return;
+      }
+      await wait(LOADER.typeStartMs);
+      for (const letter of letters) {
+        if (done) return;
+        letter.classList.add('is-typed');
+        await wait(LOADER.typeStepMs + (Math.random() * 2 - 1) * LOADER.typeJitterMs);
+      }
+      let swaps = 0;
+      let loaded = false;
+      pageLoaded.then(() => { loaded = true; });
+      while (!done) {
+        await wait(LOADER.swapDelayMs);
+        if (done) return;
+        if (loaded && swaps >= LOADER.minSwaps) { finish(); return; }
+        swap();
+        swaps += 1;
+      }
+    }
+
+    run();
+    setTimeout(finish, LOADER.maxMs);
     loader.addEventListener('click', finish);
   } else if (loader) {
     loader.remove();
   }
 
   /* Menus (§6 Header & menu) ------------------------------------------------
-     Mobile: [menu ♥] opens the panel. Desktop: "work" opens the projects list.
-     Close on outside click, item click, Esc, or switching layout. */
+     Mobile: [menu ♥] opens the panel (fades, heart turns).
+     Desktop: "work" opens the projects list on hover, or on click / Enter.
+     Close on outside click, item click, Esc, pointer leaving, or layout switch. */
   const backdrop = document.getElementById('menu-backdrop');
   const menuButton = document.querySelector('.menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
-  const workButton = document.querySelector('.nav__links [aria-controls="work-menu"]');
+  const workItem = document.querySelector('.nav__work');
+  const workButton = workItem && workItem.querySelector('button');
   const workMenu = document.getElementById('work-menu');
 
   let open = null; // { button, panel }
@@ -103,31 +143,72 @@
     if (!open) return;
     const { button, panel } = open;
     button.setAttribute('aria-expanded', 'false');
-    panel.hidden = true;
-    backdrop.hidden = true;
-    root.classList.remove('menu-open');
+    panel.classList.remove('is-open');
+    panel.inert = true;
+    backdrop.classList.remove('is-open');
+    root.classList.remove('menu-open', 'scroll-lock');
     open = null;
     if (returnFocus) button.focus();
   }
 
-  function openMenu(button, panel) {
+  function openMenu(button, panel, { focus = true, lockScroll = false } = {}) {
+    if (open && open.panel === panel) return;
     closeMenu();
     button.setAttribute('aria-expanded', 'true');
-    panel.hidden = false;
-    backdrop.hidden = false;
+    panel.inert = false;
+    panel.classList.add('is-open');
+    backdrop.classList.add('is-open');
     root.classList.add('menu-open');
+    if (lockScroll) root.classList.add('scroll-lock');
     open = { button, panel };
-    const first = panel.querySelector('a, button');
-    if (first) first.focus({ preventScroll: true });
+    if (focus) {
+      const first = panel.querySelector('a, button');
+      if (first) first.focus({ preventScroll: true });
+    }
   }
 
-  function toggle(button, panel) {
-    if (open && open.panel === panel) closeMenu({ returnFocus: true });
-    else openMenu(button, panel);
+  // Mobile
+  if (menuButton && mobileMenu) {
+    menuButton.addEventListener('click', () => {
+      if (open && open.panel === mobileMenu) closeMenu();
+      else openMenu(menuButton, mobileMenu, { focus: false, lockScroll: true });
+    });
   }
 
-  if (menuButton && mobileMenu) menuButton.addEventListener('click', () => toggle(menuButton, mobileMenu));
-  if (workButton && workMenu) workButton.addEventListener('click', () => toggle(workButton, workMenu));
+  // Desktop work menu: hover with a short grace period to cross the gap
+  if (workButton && workMenu) {
+    let closeTimer = null;
+    const cancelClose = () => { clearTimeout(closeTimer); closeTimer = null; };
+    const scheduleClose = () => {
+      cancelClose();
+      closeTimer = setTimeout(() => { if (open && open.panel === workMenu) closeMenu(); }, 180);
+    };
+
+    [workItem, workMenu].forEach((el) => {
+      el.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || !finePointer.matches || !desktop.matches) return;
+        cancelClose();
+        openMenu(workButton, workMenu, { focus: false });
+      });
+      el.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        scheduleClose();
+      });
+    });
+
+    // Click / keyboard: toggle, and move focus into the list for keyboard users
+    workButton.addEventListener('click', (e) => {
+      const viaKeyboard = e.detail === 0;
+      if (open && open.panel === workMenu && viaKeyboard) closeMenu({ returnFocus: true });
+      else if (open && open.panel === workMenu) { /* already open from hover: keep it */ }
+      else openMenu(workButton, workMenu, { focus: viaKeyboard });
+    });
+
+    // Tabbing out of the list closes it
+    workMenu.addEventListener('focusout', (e) => {
+      if (!workMenu.contains(e.relatedTarget) && e.relatedTarget !== workButton) closeMenu();
+    });
+  }
 
   backdrop.addEventListener('click', () => closeMenu());
 
@@ -154,6 +235,7 @@
     return null; // hero, contact: nothing highlighted
   }
 
+  const visibleSlides = () => slides.filter((s) => !s.hidden);
   let current = null;
 
   function setCurrent(slide) {
@@ -168,12 +250,8 @@
     if (cue) cue.classList.toggle('is-hidden', slide === visibleSlides().at(-1));
   }
 
-  function visibleSlides() { return slides.filter((s) => !s.hidden); }
-
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) setCurrent(entry.target);
-    });
+    entries.forEach((entry) => { if (entry.isIntersecting) setCurrent(entry.target); });
   }, { threshold: 0.55 });
 
   slides.forEach((s) => observer.observe(s));

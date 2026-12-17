@@ -212,7 +212,7 @@ a { text-decoration: underline; text-underline-offset: 0.15em; }
 
 /* While the loader is up, the page doesn't scroll. */
 html.is-loading,
-html.menu-open { overflow: hidden; }
+html.scroll-lock { overflow: hidden; }
 
 /* 7. Loader (§6 Loader) --------------------------------------------------- */
 /* Positions are offsets from the screen centre, measured from the
@@ -243,6 +243,10 @@ html.menu-open { overflow: hidden; }
 
 .loader__icon { width: 50px; height: 50px; }
 
+/* Typewriter: every letter holds its space from the start, so lines never re-wrap */
+.loader__letter { visibility: hidden; }
+.loader__letter.is-typed { visibility: visible; }
+
 .loader__text {
   position: absolute;
   left: calc(50% + 52.5px);
@@ -257,6 +261,14 @@ html.menu-open { overflow: hidden; }
 }
 
 /* 8. Header, nav and menus (§6 Header & menu) ----------------------------- */
+/* Menus fade in and out (no slide). Mobile timing from the reference video:
+   ~550ms, panel + divider + bar colour together, heart turns 180° in step. */
+
+:root {
+  --duration-menu: 550ms;          /* mobile menu (reference video) */
+  --duration-menu-hover: 250ms;    /* desktop work menu, opened on hover */
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
 
 .site-header {
   position: fixed;
@@ -265,6 +277,8 @@ html.menu-open { overflow: hidden; }
 }
 
 .nav {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -272,12 +286,13 @@ html.menu-open { overflow: hidden; }
   border-bottom: 1px dashed transparent;
   font-family: var(--font-mono);
   font-size: 1rem;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-menu) var(--ease-in-out),
+              border-bottom-color var(--duration-menu) var(--ease-in-out);
 }
 
 /* Any menu open: grey bar with the dashed divider */
 .menu-open .nav {
-  background: var(--color-bg-menu);
+  background-color: var(--color-bg-menu);
   border-bottom-color: var(--color-ink-default);
 }
 
@@ -292,7 +307,8 @@ html.menu-open { overflow: hidden; }
 .nav .nav__links,
 .nav .nav__resume { display: none; }
 
-/* Nav item: label + emoticon, lime "current" highlight sweeps in */
+/* Nav item: underlined label + plain emoticon.
+   Lime sweeps in for the current section, on press, and on hover (desktop). */
 .nav-link {
   display: inline-flex;
   align-items: center;
@@ -309,8 +325,21 @@ html.menu-open { overflow: hidden; }
   transition: background-size var(--duration-slow) var(--ease-out);
 }
 
+.nav-link__label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 .nav-link.is-current,
-.nav-link:active { background-size: 100% 100%; }
+.nav-link:active,
+.nav-link[aria-expanded="true"] { background-size: 100% 100%; }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover { background-size: 100% 100%; }
+}
+
+.nav-link:focus-visible { background-size: 100% 100%; }
 
 /* Resume: red washi tape behind (image asset) */
 .resume-link {
@@ -332,12 +361,16 @@ html.menu-open { overflow: hidden; }
   top: calc(50% + 4px);
   width: 89px;
   height: 50px;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(0deg);
   background: url('/Assets/Cards/Universal/Tape%20Background.png') no-repeat center / 100% 100%;
-  transition: transform var(--duration-fast) var(--ease-out);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
-.resume-link:hover::before { transform: translate(calc(-50% + 2px), calc(-50% - 1px)); }
+@media (hover: hover) and (pointer: fine) {
+  .resume-link:hover::before { transform: translate(calc(-50% + 2px), calc(-50% - 2px)) rotate(-2deg); }
+}
+
+.resume-link:active::before { transform: translate(calc(-50% + 2px), calc(-50% - 2px)) rotate(-2deg); }
 
 .icon-external {
   width: 12px;
@@ -346,13 +379,16 @@ html.menu-open { overflow: hidden; }
   transform: translateY(3px);   /* Figma: arrow sits a little below the text's middle */
 }
 
-/* Mobile menu button: [menu ♥] — heart flips on open/close */
+/* Mobile menu button: [menu ♥]
+   The heart sits on the text's baseline and turns 180° (upside down) when open. */
 .menu-button {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   height: 44px;
+  padding-top: 13px;              /* centres the line in the 44px target */
   font-family: var(--font-mono);
   font-size: 1rem;
+  line-height: 1.1875;
   white-space: pre;
   cursor: pointer;
 }
@@ -361,13 +397,35 @@ html.menu-open { overflow: hidden; }
   width: 9px;
   height: auto;
   margin-inline: calc((2ch - 9px) / 2);
-  transition: transform var(--duration-base) var(--ease-out);
+  transition: transform var(--duration-menu) var(--ease-in-out);
 }
 
-.menu-button[aria-expanded="true"] .menu-button__heart { transform: rotateY(180deg); }
+.menu-button[aria-expanded="true"] .menu-button__heart { transform: rotate(180deg); }
 
-/* Mobile menu panel */
+/* Shared: panels and backdrop fade; hidden ones take no clicks */
+.mobile-menu,
+.work-menu,
+.menu-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-menu) var(--ease-in-out),
+              visibility 0s linear var(--duration-menu);
+}
+
+.mobile-menu.is-open,
+.work-menu.is-open,
+.menu-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--duration-menu) var(--ease-in-out), visibility 0s;
+}
+
+/* Mobile menu panel (hangs under the nav bar) */
 .mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   background: var(--color-bg-menu);
   padding: var(--space-10) var(--margin-page);
 }
@@ -406,9 +464,13 @@ html.menu-open { overflow: hidden; }
 .social-link img { width: 24px; height: 24px; }
 .social-link .social-link__x { width: 20px; height: 20px; margin-right: 2px; }
 
-/* Desktop work projects menu */
+/* Desktop work projects menu (hangs under the nav bar) */
 .work-menu {
   display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   background: var(--color-bg-menu);
   padding: var(--space-40) 0;
 }
@@ -429,7 +491,11 @@ html.menu-open { overflow: hidden; }
 }
 
 .work-menu__link:hover,
-.work-menu__link:focus-visible { text-decoration: underline; }
+.work-menu__link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
 
 /* Backdrop behind open menus: page blurred and dimmed */
 .menu-backdrop {
@@ -461,7 +527,12 @@ html.menu-open { overflow: hidden; }
   .menu-button,
   .mobile-menu { display: none; }
 
-  .work-menu:not([hidden]) { display: block; }
+  .work-menu { display: block; }
+
+  /* Desktop menu opens on hover, so it fades faster */
+  .nav,
+  .work-menu,
+  .menu-backdrop { --duration-menu: var(--duration-menu-hover); }
 }
 
 /* 9. Scroll cue (fixed; §6 Hero, §6b) ------------------------------------- */
