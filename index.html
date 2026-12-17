@@ -141,11 +141,12 @@
       </div>
     </section>
 
-    <!-- 3. Work: three project cards. Step 4 turns this into one pinned stage. -->
+    <!-- 3. Work: one pinned stage. The intro text stays; the case files sweep
+         between the three snap stops below it (design.md §6b, js/main.js). -->
     <div class="work-stage" id="work">
-      <section class="slide slide--card work-slide" id="work-cult-fit" aria-label="redesigning cult.fit’s website case study">
-        <p class="work-slide__intro mono-l">here’s some work i’m proud of!</p>
-        <a class="card card--cult" href="/work/cult-fit" aria-label="redesigning cult.fit’s website: read case study">
+      <div class="work-stage__pin">
+        <p class="work-stage__intro mono-l">here’s some work i’m proud of!</p>
+        <a class="card is-active card--cult" href="/work/cult-fit" aria-label="redesigning cult.fit’s website: read case study">
           <span class="card__inner" aria-hidden="true">
           <img class="card__layer card__paper" style="--cx:257.5;--cy:327.5;--w:474;--h:557" src="/Assets/Cards/Cult/Back%20Paper.svg" alt="">
           <span class="card__layer card__tags mono-xs" style="--cx:32.5;--cy:298.7;--w:0;--h:0;--r:-88.53deg">[web design] [D2C growth]</span>
@@ -175,10 +176,7 @@
           </span>
           </span>
         </a>
-      </section>
-      <section class="slide slide--card work-slide" id="work-hey-elsa" aria-label="hey elsa: a motion-driven onboarding case study">
-        <p class="work-slide__intro mono-l" aria-hidden="true">here’s some work i’m proud of!</p>
-        <a class="card card--elsa" href="/work/hey-elsa" aria-label="hey elsa: a motion-driven onboarding: read case study">
+        <a class="card is-waiting card--elsa" href="/work/hey-elsa" aria-label="hey elsa: a motion-driven onboarding: read case study">
           <span class="card__inner" aria-hidden="true">
           <img class="card__layer card__paper" style="--cx:257.5;--cy:327.5;--w:474;--h:557" src="/Assets/Cards/Elsa/Back%20Paper.svg" alt="">
           <span class="card__layer card__tags mono-xs" style="--cx:33.32;--cy:335.17;--w:0;--h:0;--r:-88.53deg">[onboarding] [interaction design]</span>
@@ -207,10 +205,7 @@
           </span>
           </span>
         </a>
-      </section>
-      <section class="slide slide--card work-slide" id="work-jimini-ai" aria-label="jimini ai: legal co-pilot case study">
-        <p class="work-slide__intro mono-l" aria-hidden="true">here’s some work i’m proud of!</p>
-        <a class="card card--jimini" href="/work/jimini-ai" aria-label="jimini ai: legal co-pilot: read case study">
+        <a class="card is-waiting card--jimini" href="/work/jimini-ai" aria-label="jimini ai: legal co-pilot: read case study">
           <span class="card__inner" aria-hidden="true">
           <img class="card__layer card__paper" style="--cx:257.5;--cy:327.5;--w:474;--h:557" src="/Assets/Cards/Jimini/Back%20Paper.svg" alt="">
           <span class="card__layer card__tags mono-xs" style="--cx:33.72;--cy:346.68;--w:0;--h:0;--r:-88.53deg">[AI co-pilot] [privacy &amp; security UX]</span>
@@ -239,7 +234,10 @@
           </span>
           </span>
         </a>
-      </section>
+      </div>
+      <section class="slide slide--card work-stop" id="work-cult-fit" aria-label="redesigning cult.fit’s website case study" data-card="0"></section>
+      <section class="slide slide--card work-stop" id="work-hey-elsa" aria-label="hey elsa: a motion-driven onboarding case study" data-card="1"></section>
+      <section class="slide slide--card work-stop" id="work-jimini-ai" aria-label="jimini ai: legal co-pilot case study" data-card="2"></section>
     </div>
 
     <!-- 8. Side Quests: hidden in v1 (design.md §2). js/main.js shows it when SHOW_SIDE_QUESTS = true. -->

@@ -208,9 +208,6 @@ a { text-decoration: underline; text-underline-offset: 0.15em; }
   overflow: clip;
 }
 
-/* The work stage holds the three card slides; step 4 pins it. */
-.work-stage { position: relative; }
-
 /* While the loader is up, the page doesn't scroll. */
 html.is-loading,
 html.scroll-lock { overflow: hidden; }
@@ -678,7 +675,21 @@ html.scroll-lock { overflow: hidden; }
    --card-fit (< 1) and the whole card, text included, scales down to fit.
    Layers are placed by their centre (--cx, --cy) and size (--w, --h), rotated by --r. */
 
-.work-slide {
+/* The stage is as tall as its three snap stops; the pin sticks to the screen
+   across all three, so the intro text stays and only the files move. */
+.work-stage { position: relative; }
+
+.work-stage__pin {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: var(--slide-height);
+  margin-bottom: calc(-1 * var(--slide-height));
+  overflow: clip;
+  pointer-events: none;            /* the stops underneath stay scrollable */
+}
+
+.work-stage__pin {
   --u: 0.74px;
   --card-dx: -0.68;      /* card centre, from screen centre, in units */
   --card-dy: 61.8;
@@ -689,8 +700,9 @@ html.scroll-lock { overflow: hidden; }
   --tape-h: 67.6;
 }
 
-.work-slide__intro {
+.work-stage__intro {
   position: absolute;
+  z-index: 2;                      /* the files pass under the text */
   left: calc(50% + var(--intro-dx) * var(--u) * var(--card-fit, 1));
   top: calc(50% + var(--intro-dy) * var(--u) * var(--card-fit, 1));
   width: 9.9em;
@@ -703,10 +715,53 @@ html.scroll-lock { overflow: hidden; }
   top: calc(50% + var(--card-dy) * var(--u) * var(--card-fit, 1) - 309.5 * var(--u));
   width: calc(514 * var(--u));
   height: calc(619 * var(--u));
-  transform: scale(var(--card-fit, 1));
+  z-index: 1;
+  pointer-events: auto;
+  transform:
+    translate(var(--move-x, 0px), var(--move-y, 0px))
+    rotate(var(--move-r, 0deg))
+    scale(var(--card-fit, 1));
   color: var(--color-ink-default);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Card motion (§6b, played, not scrubbed). One scroll gesture plays the whole
+   sweep: the file on screen slides off to the top left, turning 10°
+   anticlockwise; the next one comes in from the bottom right and settles.
+   Scrolling back plays it in reverse. The outgoing file accelerates away and
+   the incoming one decelerates into place, like paper pushed across a desk. */
+.card {
+  --sweep-x: 115vw;
+  --sweep-y: 105vh;
+  --sweep-r: 10deg;
+  /* leaving: starts gently, then accelerates away */
+  transition: transform 800ms cubic-bezier(0.5, 0, 0.75, 0.3),
+              visibility 0s linear 800ms;
+}
+
+.card.is-gone    { --move-x: calc(-1 * var(--sweep-x)); --move-y: calc(-1 * var(--sweep-y)); --move-r: calc(-1 * var(--sweep-r)); }
+.card.is-waiting { --move-x: var(--sweep-x); --move-y: var(--sweep-y); --move-r: var(--sweep-r); }
+
+.card.is-gone,
+.card.is-waiting { visibility: hidden; pointer-events: none; }
+
+.card.is-active {
+  visibility: visible;
+  /* arriving: a beat later, gliding in and easing to a stop */
+  transition: transform 950ms cubic-bezier(0.2, 0.7, 0.25, 1) 120ms,
+              visibility 0s;
+}
+
+.card.is-moving { pointer-events: none; }   /* not clickable mid-sweep */
+.card.no-anim   { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* No sweep: the files cross-fade in place */
+  .card.is-gone,
+  .card.is-waiting { --move-x: 0px; --move-y: 0px; --move-r: 0deg; opacity: 0; }
+  .card { transition: opacity 200ms linear, visibility 0s linear 200ms !important; }
+  .card.is-active { opacity: 1; transition: opacity 200ms linear, visibility 0s !important; }
 }
 
 .card:focus-visible { outline-offset: 8px; }
@@ -841,7 +896,7 @@ html.scroll-lock { overflow: hidden; }
 }
 
 @media (min-width: 768px) {
-  .work-slide {
+  .work-stage__pin {
     --u: 1px;
     --card-dx: 116;
     --card-dy: 35.5;
@@ -852,7 +907,7 @@ html.scroll-lock { overflow: hidden; }
     --tape-h: 59;
   }
 
-  .work-slide__intro { width: 11.7em; }
+  .work-stage__intro { width: 11.7em; }
 }
 
 /* 13. About: "all the people I've been" (§6 About) ------------------------ */
@@ -892,15 +947,36 @@ html.scroll-lock { overflow: hidden; }
   padding-left: 43.7vw;
 }
 
-.about__track::after {          /* breathing room after the last window */
+.about__track::after {          /* room after the last window, so the glide ends a little further left */
   content: '';
-  flex: 0 0 var(--margin-page);
+  flex: 0 0 calc(var(--margin-page) + 16vw);
 }
 
 .about__strip {
   position: relative;
   flex: none;
   width: 155.52vw;      /* mobile: 1.2× the Figma strip (129.6vw) */
+}
+
+/* About sequence, once: heading fades in, then the strip (video + labels).
+   The fades sit on the video and labels themselves, never on the strip around
+   them, so the video's blend with the page is never cut off (no white box). */
+.js .about__title,
+.js .about__video,
+.js .about__labels { opacity: 0; }
+
+.js .about__title { transform: translateY(6px); }
+
+.about.is-in .about__title {
+  opacity: 1;
+  transform: none;
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+
+.about.is-in .about__video,
+.about.is-in .about__labels {
+  opacity: 1;
+  transition: opacity 1000ms var(--ease-out) 900ms;
 }
 
 /* The one-time right-to-left glide is done by scrolling the row (js/main.js),
@@ -937,6 +1013,7 @@ html.scroll-lock { overflow: hidden; }
 
 
 @media (min-width: 768px) {
+  .about__track::after { flex-basis: calc(var(--margin-page) + 12vw); }
   .about__title { left: calc(50% - 323px); top: calc(50% - 183px); }
   .about__scroller { top: 34.2%; }
   .about__track { padding-left: 53.75vw; }
@@ -1062,6 +1139,33 @@ html.scroll-lock { overflow: hidden; }
 }
 
 .contact__resume { display: inline-flex; align-items: center; }
+
+/* Underlined links: on hover (and keyboard focus) the lime highlighter sweeps in
+   behind the words, the same gesture as the nav. Underline stays. */
+.contact__email,
+.contact__underline,
+.contact__action-label,
+.footer a,
+.card__button-label {
+  background: linear-gradient(var(--color-accent-lime), var(--color-accent-lime)) no-repeat left 55% / 0% 100%;
+  transition: background-size var(--duration-slow) var(--ease-out);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact__main:hover .contact__email,
+  .contact__resume:hover .contact__underline,
+  .contact__action:hover .contact__action-label,
+  .footer a:hover,
+  .card:hover .card__button-label { background-size: 100% 100%; }
+}
+
+.contact__main:focus-visible .contact__email,
+.contact__resume:focus-visible .contact__underline,
+.contact__action:focus-visible .contact__action-label,
+.footer a:focus-visible,
+.card:focus-visible .card__button-label { background-size: 100% 100%; }
 .contact__resume .icon-external { width: 10px; height: 10px; margin-left: 3px; transform: translateY(1px); }
 
 .contact__action {

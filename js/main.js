@@ -298,6 +298,51 @@
   window.addEventListener('resize', fitCards);
   desktop.addEventListener('change', fitCards);
 
+  /* Work: case-file sweep between the three snap stops (§6b) ----------------
+     The stops are empty full-screen sections the page snaps to; the cards live
+     in one pinned layer. Reaching stop i makes card i active; cards before it
+     are "gone" (off to the top left), cards after it are "waiting" (bottom right).
+     Only the two cards involved in a move animate; others jump without moving. */
+  const workCards = Array.from(document.querySelectorAll('.work-stage .card'));
+  const workStops = Array.from(document.querySelectorAll('.work-stop'));
+  let activeCard = 0;
+
+  function stateFor(k, i) { return k < i ? 'is-gone' : (k === i ? 'is-active' : 'is-waiting'); }
+
+  function showCard(i, { animate = true } = {}) {
+    if (i === activeCard && animate) return;
+    const from = activeCard;
+    workCards.forEach((card, k) => {
+      const involved = animate && (k === i || k === from);
+      if (!involved) card.classList.add('no-anim');
+      card.classList.remove('is-gone', 'is-active', 'is-waiting');
+      card.classList.add(stateFor(k, i));
+      card.inert = k !== i;
+      if (involved && k === i) {
+        card.classList.add('is-moving');
+        setTimeout(() => card.classList.remove('is-moving'), 1100);
+      }
+    });
+    // Let the jumps land before transitions come back on
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      workCards.forEach((card) => card.classList.remove('no-anim'))));
+    activeCard = i;
+  }
+
+  if (workCards.length && workStops.length) {
+    showCard(0, { animate: false });
+    let firstReading = true;
+    const stopObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const i = Number(entry.target.dataset.card);
+        showCard(i, { animate: !firstReading });
+      });
+      firstReading = false;
+    }, { threshold: 0.5 });
+    workStops.forEach((stop) => stopObserver.observe(stop));
+  }
+
   /* About (§6 About) ---------------------------------------------------------
      The strip slides in once when the slide arrives, the video plays only while
      it's on screen, and the row can be dragged sideways with a mouse. */
@@ -305,34 +350,38 @@
   const aboutScroller = about && about.querySelector('.about__scroller');
   const aboutVideo = about && about.querySelector('.about__video');
 
-  // One-time glide, right to left: the row starts where Figma shows it and
-  // scrolls along until the last window is in view, then stays put. Any touch,
-  // drag, wheel or key on the row stops it, so the visitor is always in control.
+  // One-time sequence when About first comes into view (CSS does the fades):
+  // the heading fades in, then the strip, then a pause to read, then the row
+  // glides gently right to left and stays put. Any touch, drag, wheel or key on
+  // the row stops the glide, so the visitor is always in control.
+  const ABOUT = {
+    glideDelayMs: 3000,   // heading 0–0.7s, strip 0.9–1.9s, then ~1s to read
+    glideMs: 5200,
+  };
   let glided = false;
   function glideStrip() {
     if (glided || !aboutScroller || reduceMotion.matches) return;
     glided = true;
-    const distance = aboutScroller.scrollWidth - aboutScroller.clientWidth;
-    if (distance <= 0) return;
-    const DELAY = 350;
-    const DURATION = Math.min(3200, Math.max(1600, distance * 3.2));
-    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-    let start = null;
     let stopped = false;
     const stop = () => { stopped = true; };
     ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((type) =>
       aboutScroller.addEventListener(type, stop, { once: true, passive: true }));
+    const easeInOutSine = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
     setTimeout(() => {
+      if (stopped) return;
       const from = aboutScroller.scrollLeft;
+      const to = aboutScroller.scrollWidth - aboutScroller.clientWidth;
+      if (to <= from) return;
+      let start = null;
       const step = (now) => {
         if (stopped) return;
         if (start === null) start = now;
-        const p = Math.min(1, (now - start) / DURATION);
-        aboutScroller.scrollLeft = from + (distance - from) * ease(p);
+        const p = Math.min(1, (now - start) / ABOUT.glideMs);
+        aboutScroller.scrollLeft = from + (to - from) * easeInOutSine(p);
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
-    }, DELAY);
+    }, ABOUT.glideDelayMs);
   }
 
   if (about) {
