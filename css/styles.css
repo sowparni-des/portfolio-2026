@@ -412,7 +412,7 @@ html.scroll-lock { overflow: hidden; }
   width: 89px;
   height: 50px;
   transform: translate(-50%, -50%) rotate(0deg);
-  background: url('/Assets/Cards/Universal/Tape%20Background.png') no-repeat center / 100% 100%;
+  background: url('/Assets/Cards/Universal/Tape%20Background.webp') no-repeat center / 100% 100%;
   transition: transform var(--duration-base) var(--ease-out);
 }
 
@@ -695,6 +695,25 @@ html.scroll-lock { overflow: hidden; }
 
 /* 11. Utilities ----------------------------------------------------------- */
 
+/* Skip link: hidden until a keyboard user presses Tab, then it jumps to the content */
+.skip-link {
+  position: fixed;
+  top: var(--space-10);
+  left: var(--margin-page);
+  z-index: 200;
+  padding: var(--space-10) var(--space-15);
+  background: var(--color-accent-lime);
+  color: var(--color-ink-default);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible { transform: none; }
+
+main:focus { outline: none; }
+
 .text-secondary { color: var(--color-ink-secondary); }
 .text-red { color: var(--color-accent-red); }
 
@@ -931,7 +950,7 @@ html.scroll-lock { overflow: hidden; }
   width: calc(var(--tape-w, 263) * var(--u));
   height: calc(var(--tape-h, 59) * var(--u));
   transform: translate(calc(-50% + var(--tape-dx) * var(--u)), calc(-50% + var(--tape-dy) * var(--u))) rotate(var(--tape-r));
-  background: url('/Assets/Cards/Universal/Tape%20Background.png') no-repeat center / 100% 100%;
+  background: url('/Assets/Cards/Universal/Tape%20Background.webp') no-repeat center / 100% 100%;
   transition: transform var(--duration-base) var(--ease-out);
 }
 

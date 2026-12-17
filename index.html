@@ -43,8 +43,16 @@
   <link rel="stylesheet" href="/css/styles.css">
   <noscript><style>.loader { display: none; } html.is-loading { overflow: auto; }</style></noscript>
   <script src="/js/main.js" defer></script>
+
+  <!-- Vercel Web Analytics: page views and visitors, no cookies.
+       Only works once Analytics is enabled for this project in the Vercel dashboard. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+
+  <!-- Keyboard users: the first Tab shows this; it jumps past the header to the content -->
+  <a class="skip-link" href="#main">skip to content</a>
 
   <!-- 1. Loader -->
   <div class="loader" id="loader" role="status" aria-label="loading. click to skip">
@@ -125,13 +133,13 @@
     <span aria-hidden="true">[<i class="scroll-cue__arrow"></i>scroll<i class="scroll-cue__arrow"></i>]</span>
   </button>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- 2. Hero -->
     <section class="slide hero" id="hero" aria-label="intro">
       <div class="hero__stage">
         <h1 class="hero__greeting mono-l slide-heading">hi! i’m <span class="hero-name">sowparni</span> o/,</h1>
-        <img class="hero__portrait slide-content rise" src="/Assets/Home%20Doodles/Portrait%20Illustration.webp" width="295" height="295"
+        <img class="hero__portrait slide-content rise" fetchpriority="high" src="/Assets/Home%20Doodles/Portrait%20Illustration.webp" width="295" height="295"
              alt="line doodle of sowparni with curly hair, peering through binoculars">
         <p class="hero__intro mono-l slide-content rise">
           <span class="hero__role">product designer</span><br>
@@ -151,9 +159,9 @@
           <img class="card__layer card__paper" style="--cx:257.5;--cy:327.5;--w:474;--h:557" src="/Assets/Cards/Cult/Back%20Paper.svg" alt="">
           <span class="card__layer card__tags mono-xs" style="--cx:32.5;--cy:298.7;--w:0;--h:0;--r:-88.53deg">[web design] [D2C growth]</span>
           <img class="card__layer card__paper" style="--cx:272.5;--cy:324;--w:413;--h:573" src="/Assets/Cards/Cult/Middle%20Paper.svg" alt="">
-          <img class="card__layer card__artifact" style="--cx:213.58;--cy:384.46;--w:305.155;--h:436.929" src="/Assets/Cards/Cult/Project%20Artifact%2001.png" alt="" loading="lazy">
-          <img class="card__layer card__artifact" style="--cx:132.56;--cy:209.08;--w:199.121;--h:284.164" src="/Assets/Cards/Cult/Project%20Artifact%2002.png" alt="" loading="lazy">
-          <img class="card__layer card__artifact" style="--cx:248.0;--cy:101.0;--w:325.404;--h:182.275" src="/Assets/Cards/Cult/Project%20Artifact%2003.png" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:213.58;--cy:384.46;--w:305.155;--h:436.929" src="/Assets/Cards/Cult/Project%20Artifact%2001.webp" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:132.56;--cy:209.08;--w:199.121;--h:284.164" src="/Assets/Cards/Cult/Project%20Artifact%2002.webp" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:248.0;--cy:101.0;--w:325.404;--h:182.275" src="/Assets/Cards/Cult/Project%20Artifact%2003.webp" alt="" loading="lazy">
           <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Cult/Front%20Paper.svg" alt="">
           <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Universal/Paper%20Ruling.svg" alt="">
           <span class="card__layer card__note card__note--impact" style="--cx:237.02;--cy:414.3;--w:264.975;--h:208;--r:-5.22deg">
@@ -169,8 +177,8 @@
               <span class="card__meta sans-home-s">[live]&nbsp;&nbsp;[2026]</span>
             </span>
           </span>
-          <img class="card__layer card__clip" style="--cx:127.5;--cy:334.5;--w:79;--h:65" src="/Assets/Cards/Universal/Paperclip.png" alt="">
-          <img class="card__layer card__clip" style="--cx:273.5;--cy:76.5;--w:77;--h:111" src="/Assets/Cards/Universal/Binder%20Clip.png" alt="">
+          <img class="card__layer card__clip" style="--cx:127.5;--cy:334.5;--w:79;--h:65" src="/Assets/Cards/Universal/Paperclip.webp" alt="">
+          <img class="card__layer card__clip" style="--cx:273.5;--cy:76.5;--w:77;--h:111" src="/Assets/Cards/Universal/Binder%20Clip.webp" alt="">
           <span class="card__layer card__button mono-l" style="--cx:341.02;--cy:506;--w:248;--h:44;--tape-r:0deg;--tape-dx:0.48;--tape-dy:-0.5">
             <span><span class="card__button-label">read case study</span> - &gt;</span>
           </span>
@@ -181,9 +189,9 @@
           <img class="card__layer card__paper" style="--cx:257.5;--cy:327.5;--w:474;--h:557" src="/Assets/Cards/Elsa/Back%20Paper.svg" alt="">
           <span class="card__layer card__tags mono-xs" style="--cx:33.32;--cy:335.17;--w:0;--h:0;--r:-88.53deg">[onboarding] [interaction design]</span>
           <img class="card__layer card__paper" style="--cx:268.5;--cy:324;--w:413;--h:568" src="/Assets/Cards/Elsa/Middle%20Paper.svg" alt="">
-          <img class="card__layer card__artifact" style="--cx:126.28;--cy:168.37;--w:152.744;--h:219.073" src="/Assets/Cards/Elsa/Project%20Artifact%2001.png" alt="" loading="lazy">
-          <img class="card__layer card__artifact" style="--cx:172.91;--cy:422.11;--w:197.817;--h:378.225" src="/Assets/Cards/Elsa/Project%20Artifact%2002.png" alt="" loading="lazy">
-          <img class="card__layer card__artifact" style="--cx:364.45;--cy:84.68;--w:203.398;--h:117.525" src="/Assets/Cards/Elsa/Project%20Artifact%2003.png" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:126.28;--cy:168.37;--w:152.744;--h:219.073" src="/Assets/Cards/Elsa/Project%20Artifact%2001.webp" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:172.91;--cy:422.11;--w:197.817;--h:378.225" src="/Assets/Cards/Elsa/Project%20Artifact%2002.webp" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:364.45;--cy:84.68;--w:203.398;--h:117.525" src="/Assets/Cards/Elsa/Project%20Artifact%2003.webp" alt="" loading="lazy">
           <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Elsa/Front%20Paper.svg" alt="">
           <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Universal/Paper%20Ruling.svg" alt="">
           <span class="card__layer card__note card__note--impact" style="--cx:237.02;--cy:414.3;--w:264.975;--h:208;--r:-5.22deg">
@@ -198,8 +206,8 @@
               <span class="card__meta sans-home-s">[personal project]</span>
             </span>
           </span>
-          <img class="card__layer card__clip" style="--cx:127.5;--cy:334.5;--w:79;--h:65" src="/Assets/Cards/Universal/Paperclip.png" alt="">
-          <img class="card__layer card__clip" style="--cx:273.5;--cy:76.5;--w:77;--h:111" src="/Assets/Cards/Universal/Binder%20Clip.png" alt="">
+          <img class="card__layer card__clip" style="--cx:127.5;--cy:334.5;--w:79;--h:65" src="/Assets/Cards/Universal/Paperclip.webp" alt="">
+          <img class="card__layer card__clip" style="--cx:273.5;--cy:76.5;--w:77;--h:111" src="/Assets/Cards/Universal/Binder%20Clip.webp" alt="">
           <span class="card__layer card__button mono-l" style="--cx:341.02;--cy:513;--w:248;--h:44;--tape-r:-2.04deg;--tape-dx:-2.52;--tape-dy:1.5">
             <span><span class="card__button-label">read case study</span> - &gt;</span>
           </span>
@@ -210,9 +218,9 @@
           <img class="card__layer card__paper" style="--cx:257.5;--cy:327.5;--w:474;--h:557" src="/Assets/Cards/Jimini/Back%20Paper.svg" alt="">
           <span class="card__layer card__tags mono-xs" style="--cx:33.72;--cy:346.68;--w:0;--h:0;--r:-88.53deg">[AI co-pilot] [privacy &amp; security UX]</span>
           <img class="card__layer card__paper" style="--cx:270.5;--cy:318.5;--w:423;--h:557" src="/Assets/Cards/Jimini/Middle%20Paper.svg" alt="">
-          <img class="card__layer card__artifact" style="--cx:235.5;--cy:341.66;--w:345;--h:537.319" src="/Assets/Cards/Jimini/Artifact%201.png" alt="" loading="lazy">
-          <img class="card__layer card__artifact" style="--cx:226.5;--cy:191.25;--w:376.234;--h:330.095" src="/Assets/Cards/Jimini/Artifact%202.png" alt="" loading="lazy">
-          <img class="card__layer card__artifact" style="--cx:280.5;--cy:143.67;--w:345;--h:221.344" src="/Assets/Cards/Jimini/Artifact%203.png" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:235.5;--cy:341.66;--w:345;--h:537.319" src="/Assets/Cards/Jimini/Artifact%201.webp" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:226.5;--cy:191.25;--w:376.234;--h:330.095" src="/Assets/Cards/Jimini/Artifact%202.webp" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:280.5;--cy:143.67;--w:345;--h:221.344" src="/Assets/Cards/Jimini/Artifact%203.webp" alt="" loading="lazy">
           <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Jimini/Front%20Paper.svg" alt="">
           <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Universal/Paper%20Ruling.svg" alt="">
           <span class="card__layer card__note card__note--impact" style="--cx:237.02;--cy:414.3;--w:264.975;--h:208;--r:-5.22deg">
@@ -227,8 +235,8 @@
               <span class="card__meta sans-home-s">[personal project]</span>
             </span>
           </span>
-          <img class="card__layer card__clip" style="--cx:127.5;--cy:334.5;--w:79;--h:65" src="/Assets/Cards/Universal/Paperclip.png" alt="">
-          <img class="card__layer card__clip" style="--cx:273.5;--cy:76.5;--w:77;--h:111" src="/Assets/Cards/Universal/Binder%20Clip.png" alt="">
+          <img class="card__layer card__clip" style="--cx:127.5;--cy:334.5;--w:79;--h:65" src="/Assets/Cards/Universal/Paperclip.webp" alt="">
+          <img class="card__layer card__clip" style="--cx:273.5;--cy:76.5;--w:77;--h:111" src="/Assets/Cards/Universal/Binder%20Clip.webp" alt="">
           <span class="card__layer card__button mono-l" style="--cx:341.02;--cy:513;--w:248;--h:44;--tape-r:2.67deg;--tape-dx:-2.52;--tape-dy:2.5">
             <span><span class="card__button-label">read case study</span> - &gt;</span>
           </span>
@@ -247,7 +255,7 @@
 
     <!-- 4. About: "all the people i've been" (Figma frame "Skills") -->
     <section class="slide about" id="about" aria-labelledby="about-title">
-      <h2 class="about__title mono-l slide-heading" id="about-title">all the people I’ve been,<span class="about__title-line">and the ones I still am.</span></h2>
+      <h2 class="about__title mono-l slide-heading" id="about-title">all the people i’ve been,<span class="about__title-line">and the ones i still am.</span></h2>
       <div class="about__scroller" tabindex="0" role="region" aria-label="the people I’ve been: scroll sideways to see all six">
         <div class="about__track">
           <div class="about__strip">
@@ -297,7 +305,7 @@
     <!-- 6. Currently -->
     <section class="slide currently" id="currently" aria-labelledby="currently-title">
       <h2 class="currently__text mono-l slide-heading" id="currently-title">and now, i’m experimenting with claude :)</h2>
-      <img class="currently__mark slide-content rise" src="/Assets/Home%20Doodles/Claude%20Logo.png" width="77" height="77" alt="" loading="lazy">
+      <img class="currently__mark slide-content rise" src="/Assets/Home%20Doodles/Claude%20Logo.webp" width="77" height="77" alt="" loading="lazy">
     </section>
 
     <!-- 7. Contact + footer (Figma frame "Footer") -->
