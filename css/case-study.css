@@ -132,7 +132,7 @@
   display: block;
   width: 250px;
   height: auto;
-  margin: 10px 0 0 auto;
+  margin: 10px auto 0;          /* centred under the stats on mobile */
 }
 
 /* Quote cards */
@@ -195,7 +195,6 @@
     max-width: none;
     margin: 2px 15px 12px;
   }
-}
 }
 
 .cs-video--fill {
