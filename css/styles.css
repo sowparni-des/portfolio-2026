@@ -766,7 +766,7 @@ html.scroll-lock { overflow: hidden; }
 
 .work-stage__intro {
   position: absolute;
-  z-index: 2;                      /* the files pass under the text */
+  z-index: 0;                      /* writing on the desk: the files pass over it */
   left: calc(50% + var(--intro-dx) * var(--u) * var(--card-fit, 1));
   top: calc(50% + var(--intro-dy) * var(--u) * var(--card-fit, 1));
   width: 9.9em;
