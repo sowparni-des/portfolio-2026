@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,70 +18,154 @@
   <link rel="preload" href="/Assets/Fonts/Compagnon/Compagnon-Roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Assets/Fonts/PlusJakartaSans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
 
+  <!-- Loader shows once per visitor. Decide before first paint so repeat visits never flash it.
+       Add ?loader to the address to see it again. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var seen = false;
+      try { seen = localStorage.getItem('sp-loader-seen') === '1'; } catch (e) {}
+      if (seen && location.search.indexOf('loader') === -1) {
+        root.classList.remove('is-loading');
+        root.classList.add('skip-loader', 'is-ready');
+      }
+    })();
+  </script>
+
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
 </head>
 <body>
 
-  <!-- Step 2: loader overlay, fixed header + menu, fixed [ scroll ] cue go here -->
+  <!-- 1. Loader -->
+  <div class="loader" id="loader" role="status" aria-label="loading. click to skip">
+    <div class="loader__icons" aria-hidden="true">
+      <img class="loader__icon" src="/Assets/Home%20Doodles/Loader/Dragonfly%20Icon.webp" width="80" height="80" alt="">
+      <img class="loader__icon" src="/Assets/Home%20Doodles/Loader/Space%20Icon.webp" width="80" height="80" alt="">
+      <img class="loader__icon" src="/Assets/Home%20Doodles/Loader/Thukpa%20Icon.webp" width="80" height="80" alt="">
+    </div>
+    <p class="loader__text mono-l">welcome to my corner of the internet!</p>
+  </div>
+
+  <!-- Header + menus (fixed) -->
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="main">
+      <a class="nav__logo" href="#hero">sowparni:)</a>
+
+      <!-- Desktop links -->
+      <ul class="nav__links" role="list">
+        <li>
+          <button class="nav-link" type="button" data-section="work" aria-expanded="false" aria-controls="work-menu">
+            <span>work</span><span aria-hidden="true">:)</span>
+          </button>
+        </li>
+        <li hidden data-flag="side-quests">
+          <a class="nav-link" href="#side-quests" data-section="side-quests"><span>side quests</span><span aria-hidden="true">&gt;:D</span></a>
+        </li>
+        <li>
+          <a class="nav-link" href="#about" data-section="about"><span>about</span><span aria-hidden="true">:3</span></a>
+        </li>
+      </ul>
+
+      <a class="resume-link nav__resume" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener">
+        <span>resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)">
+      </a>
+
+      <!-- Mobile menu button -->
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span aria-hidden="true">[menu</span><img class="menu-button__heart" src="/Assets/Icons/Menu%20Icon.svg" width="9" height="8" alt=""><span aria-hidden="true">]</span>
+        <span class="visually-hidden">menu</span>
+      </button>
+    </nav>
+
+    <!-- Desktop: work projects menu -->
+    <div class="work-menu" id="work-menu" hidden>
+      <ul class="work-menu__list" role="list">
+        <li><a class="work-menu__link mono-m" href="/work/cult-fit">redesigning cult.fit’s website<br>[live] [2026]</a></li>
+        <li><a class="work-menu__link mono-m" href="/work/hey-elsa">hey elsa: teaching crypto through action<br>[personal project]</a></li>
+        <li><a class="work-menu__link mono-m" href="/work/jimini-ai">jimini AI: making legal workflows easier<br>[personal project]</a></li>
+      </ul>
+    </div>
+
+    <!-- Mobile: menu panel -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-menu__list" role="list">
+        <li><a class="nav-link" href="#work" data-section="work"><span>work</span><span aria-hidden="true">:)</span></a></li>
+        <li hidden data-flag="side-quests"><a class="nav-link" href="#side-quests" data-section="side-quests"><span>side quests</span><span aria-hidden="true">&gt;:D</span></a></li>
+        <li><a class="nav-link" href="#about" data-section="about"><span>about</span><span aria-hidden="true">:3</span></a></li>
+        <li>
+          <a class="resume-link resume-link--menu" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener">
+            <span>resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"><span class="resume-link__emote" aria-hidden="true">:]</span>
+          </a>
+        </li>
+      </ul>
+      <ul class="social-links" role="list">
+        <li><a class="social-link" href="mailto:sowparni.99@gmail.com" aria-label="email"><img src="/Assets/Icons/Email%20Icon.svg" width="24" height="24" alt=""></a></li>
+        <li><a class="social-link" href="https://www.linkedin.com/in/sowparni-harish/" target="_blank" rel="noopener" aria-label="linkedin (opens in a new tab)"><img src="/Assets/Icons/LinkedIn%20Icon.svg" width="24" height="24" alt=""></a></li>
+        <li><a class="social-link" href="https://x.com/SowparniHarish" target="_blank" rel="noopener" aria-label="x (opens in a new tab)"><img class="social-link__x" src="/Assets/Icons/X%20Icon.png" width="20" height="20" alt=""></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+
+  <!-- Scroll cue (fixed; hidden on the last slide) -->
+  <button class="scroll-cue mono-m" id="scroll-cue" type="button" aria-label="scroll to the next section">
+    <span aria-hidden="true">[<i class="scroll-cue__arrow"></i>scroll<i class="scroll-cue__arrow"></i>]</span>
+  </button>
 
   <main id="main">
 
     <!-- 2. Hero -->
-    <section class="slide" id="hero" aria-label="intro">
-      <!-- STEP 1 PLACEHOLDER: type check. Replaced by the real hero in step 2. -->
-      <div class="placeholder">
-        <p class="placeholder__tag mono-s">step 1 · hero</p>
-        <p class="mono-l">hi! i’m <span class="hero-name">sowparni</span> o/,</p>
-        <p class="mono-title-l">600K+</p>
-        <p class="mono-title-s text-red">CULT.FIT WEBSITE</p>
-        <p class="mono-l">mono-l · product designer</p>
-        <p class="mono-m">mono-m · [ scroll ]</p>
-        <p class="mono-s text-secondary">mono-s · ROLE · TIMELINE</p>
-        <p class="mono-xs">mono-xs · made with claude &lt;3</p>
-        <p class="sans-home-s text-secondary">sans-home-s · [live] [2026]</p>
-        <p class="sans-home-l">[ ] <b class="sans-home-l-bold">₹31L+</b> | incremental monthly revenue</p>
-        <p class="sans-title">sans-title</p>
-        <p class="sans-body-s text-secondary">sans-body-s · body copy at 70% ink</p>
+    <section class="slide hero" id="hero" aria-label="intro">
+      <div class="hero__stage">
+        <h1 class="hero__greeting mono-l">hi! i’m <span class="hero-name">sowparni</span> o/,</h1>
+        <img class="hero__portrait" src="/Assets/Home%20Doodles/Portrait%20Illustration.webp" width="295" height="295"
+             alt="line doodle of sowparni with curly hair, peering through binoculars">
+        <p class="hero__intro mono-l">
+          <span class="hero__role">product designer</span><br>
+          for saas and consumer tech.<br>
+          i untangle messy problems for people.
+        </p>
       </div>
     </section>
 
     <!-- 3. Work: three project cards. Step 4 turns this into one pinned stage. -->
     <div class="work-stage" id="work">
       <section class="slide slide--card" id="work-cult-fit" aria-label="cult.fit case study">
-        <p class="placeholder mono-l">step 1 · work / cult.fit</p>
+        <p class="placeholder mono-l">step 3 · work / cult.fit</p>
       </section>
       <section class="slide slide--card" id="work-hey-elsa" aria-label="hey elsa case study">
-        <p class="placeholder mono-l">step 1 · work / hey elsa</p>
+        <p class="placeholder mono-l">step 3 · work / hey elsa</p>
       </section>
       <section class="slide slide--card" id="work-jimini-ai" aria-label="jimini ai case study">
-        <p class="placeholder mono-l">step 1 · work / jimini ai</p>
+        <p class="placeholder mono-l">step 3 · work / jimini ai</p>
       </section>
     </div>
 
     <!-- 8. Side Quests: hidden in v1 (design.md §2). js/main.js shows it when SHOW_SIDE_QUESTS = true. -->
     <section class="slide" id="side-quests" aria-label="side quests" hidden data-flag="side-quests">
-      <p class="placeholder mono-l">step 1 · side quests (hidden)</p>
+      <p class="placeholder mono-l">side quests (hidden)</p>
     </section>
 
     <!-- 4. About: "all the people i've been" (Figma frame "Skills") -->
     <section class="slide" id="about" aria-label="about">
-      <p class="placeholder mono-l">step 1 · about</p>
+      <p class="placeholder mono-l">step 3 · about</p>
     </section>
 
     <!-- 5. Career -->
     <section class="slide" id="career" aria-label="career">
-      <p class="placeholder mono-l">step 1 · career</p>
+      <p class="placeholder mono-l">step 3 · career</p>
     </section>
 
     <!-- 6. Currently -->
     <section class="slide" id="currently" aria-label="currently">
-      <p class="placeholder mono-l">step 1 · currently</p>
+      <p class="placeholder mono-l">step 3 · currently</p>
     </section>
 
     <!-- 7. Contact + footer (Figma frame "Footer") -->
     <section class="slide slide--last" id="contact" aria-label="contact">
-      <p class="placeholder mono-l">step 1 · contact + footer</p>
+      <p class="placeholder mono-l">step 3 · contact + footer</p>
     </section>
 
   </main>

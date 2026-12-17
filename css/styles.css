@@ -2,7 +2,8 @@
    sowparni portfolio: styles.css
    One stylesheet (design.md §11). Mobile-first; desktop at min-width 768px.
    Sections: 1 fonts · 2 tokens · 3 reset · 4 base · 5 type styles
-             6 layout (snap slides) · 7 utilities · 8 step placeholders
+             6 layout (snap slides) · 7 loader · 8 header & menus
+             9 scroll cue · 10 hero · 11 utilities · 12 placeholders
    ========================================================================== */
 
 /* 1. Fonts ---------------------------------------------------------------- */
@@ -209,7 +210,363 @@ a { text-decoration: underline; text-underline-offset: 0.15em; }
 /* The work stage holds the three card slides; step 4 pins it. */
 .work-stage { position: relative; }
 
-/* 7. Utilities ------------------------------------------------------------ */
+/* While the loader is up, the page doesn't scroll. */
+html.is-loading,
+html.menu-open { overflow: hidden; }
+
+/* 7. Loader (§6 Loader) --------------------------------------------------- */
+/* Positions are offsets from the screen centre, measured from the
+   Figma frames (mobile 375×812, desktop 1440×760). */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-bg-page);
+  cursor: pointer;
+  transition: opacity var(--duration-slow) var(--ease-out),
+              visibility 0s linear var(--duration-slow);
+}
+
+.skip-loader .loader { display: none; }
+
+.loader.is-leaving { opacity: 0; visibility: hidden; }
+
+.loader__icons {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 10px);
+  display: flex;
+  gap: var(--space-5);
+  transform: translate(-50%, -50%);
+}
+
+.loader__icon { width: 50px; height: 50px; }
+
+.loader__text {
+  position: absolute;
+  left: calc(50% + 52.5px);
+  top: calc(50% + 22px);
+  width: 6em;
+}
+
+@media (min-width: 768px) {
+  .loader__icons { top: calc(50% - 17px); }
+  .loader__icon { width: 80px; height: 80px; }
+  .loader__text { left: calc(50% + 85px); top: calc(50% + 33px); width: 6.85em; }
+}
+
+/* 8. Header, nav and menus (§6 Header & menu) ----------------------------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px var(--margin-page) 5px;
+  border-bottom: 1px dashed transparent;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+/* Any menu open: grey bar with the dashed divider */
+.menu-open .nav {
+  background: var(--color-bg-menu);
+  border-bottom-color: var(--color-ink-default);
+}
+
+.nav__logo {
+  justify-self: start;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nav .nav__links,
+.nav .nav__resume { display: none; }
+
+/* Nav item: label + emoticon, lime "current" highlight sweeps in */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-10);
+  height: 50px;
+  padding: var(--space-10) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: linear-gradient(var(--color-accent-lime), var(--color-accent-lime)) no-repeat left center / 0% 100%;
+  transition: background-size var(--duration-slow) var(--ease-out);
+}
+
+.nav-link.is-current,
+.nav-link:active { background-size: 100% 100%; }
+
+/* Resume: red washi tape behind (image asset) */
+.resume-link {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  padding-block: var(--space-10);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.resume-link::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(50% + 4px);
+  width: 89px;
+  height: 50px;
+  transform: translate(-50%, -50%);
+  background: url('/Assets/Cards/Universal/Tape%20Background.png') no-repeat center / 100% 100%;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.resume-link:hover::before { transform: translate(calc(-50% + 2px), calc(-50% - 1px)); }
+
+.icon-external {
+  width: 12px;
+  height: 12px;
+  margin-left: 5px;
+  transform: translateY(3px);   /* Figma: arrow sits a little below the text's middle */
+}
+
+/* Mobile menu button: [menu ♥] — heart flips on open/close */
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  white-space: pre;
+  cursor: pointer;
+}
+
+.menu-button__heart {
+  width: 9px;
+  height: auto;
+  margin-inline: calc((2ch - 9px) / 2);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.menu-button[aria-expanded="true"] .menu-button__heart { transform: rotateY(180deg); }
+
+/* Mobile menu panel */
+.mobile-menu {
+  background: var(--color-bg-menu);
+  padding: var(--space-10) var(--margin-page);
+}
+
+.mobile-menu__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-15);
+  list-style: none;
+  padding-bottom: var(--space-15);
+  border-bottom: 1px dashed var(--color-ink-default);
+}
+
+.resume-link--menu { gap: 0; }
+.resume-link--menu::before { width: 117px; height: 40px; top: calc(50% + 2px); }
+.resume-link--menu .icon-external { width: 11.4px; height: 11.4px; margin-left: 4px; transform: translateY(4px); }
+.resume-link__emote { margin-left: var(--space-10); }
+
+.social-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-5);
+  list-style: none;
+  padding-top: var(--space-15);
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 50px;
+  height: 50px;
+}
+
+.social-link img { width: 24px; height: 24px; }
+.social-link .social-link__x { width: 20px; height: 20px; margin-right: 2px; }
+
+/* Desktop work projects menu */
+.work-menu {
+  display: none;
+  background: var(--color-bg-menu);
+  padding: var(--space-40) 0;
+}
+
+.work-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-15);
+  list-style: none;
+  padding-left: calc(50% - 185px);
+}
+
+.work-menu__link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  text-decoration: none;
+}
+
+.work-menu__link:hover,
+.work-menu__link:focus-visible { text-decoration: underline; }
+
+/* Backdrop behind open menus: page blurred and dimmed */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+@media (min-width: 768px) {
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    padding: var(--space-10) var(--margin-page);
+  }
+
+  .nav .nav__links {
+    display: flex;
+    gap: var(--space-60);
+    list-style: none;
+  }
+
+  .nav__links .nav-link { padding-inline: var(--space-5); }
+
+  .nav .nav__resume { display: inline-flex; justify-self: end; }
+
+  .menu-button,
+  .mobile-menu { display: none; }
+
+  .work-menu:not([hidden]) { display: block; }
+}
+
+/* 9. Scroll cue (fixed; §6 Hero, §6b) ------------------------------------- */
+
+.scroll-cue {
+  position: fixed;
+  z-index: 30;
+  left: calc(50% + 37.5px);
+  bottom: 19px;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-end;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.scroll-cue.is-hidden { opacity: 0; pointer-events: none; }
+
+.scroll-cue__arrow {
+  display: inline-block;
+  width: 1ch;
+  height: 9px;
+  vertical-align: -0.05em;
+  background: url('/Assets/Icons/Scroll%20Arrow%20Icon.svg') no-repeat center / auto 100%;
+}
+
+@media (min-width: 768px) {
+  .scroll-cue { left: auto; right: 50px; bottom: 45px; }
+  .scroll-cue__arrow { height: 10px; }
+}
+
+/* 10. Hero (§6 Hero) ------------------------------------------------------ */
+/* Every piece is placed from the screen centre (offsets from Figma). */
+
+.hero__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.hero__greeting {
+  position: absolute;
+  left: -149.5px;
+  top: -105px;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.hero__portrait {
+  position: absolute;
+  max-width: none;
+  left: -12.5px;
+  top: -86px;
+  width: 131px;
+  height: 131px;
+}
+
+.hero__intro {
+  position: absolute;
+  z-index: 0;
+  isolation: isolate;
+  left: -40.5px;
+  top: 48px;
+  width: 12.1em;
+}
+
+.hero__role { position: relative; }
+
+/* Lime highlighter swipe behind "product designer" (SVG from Figma) */
+.hero__role::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -2px;
+  top: 7px;
+  width: 155px;
+  height: 15px;
+  background: url('/Assets/Icons/Role%20Highlight%20Mobile.svg') no-repeat 0 0 / 100% 100%;
+  clip-path: inset(0 100% 0 0);
+}
+
+.is-ready .hero__role::before {
+  animation: highlighter-swipe var(--duration-slow) var(--ease-out) 300ms forwards;
+}
+
+@keyframes highlighter-swipe {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (min-width: 768px) {
+  .hero__greeting { left: -287px; top: -91px; }
+  .hero__portrait { left: -157px; top: -86px; width: 295px; height: 295px; }
+  .hero__intro    { left: 133px; top: 21px; width: 12em; }
+  .hero__role::before {
+    top: 7px;
+    width: 194px;
+    height: 21px;
+    background-image: url('/Assets/Icons/Role%20Highlight%20Desktop.svg');
+  }
+}
+
+/* 11. Utilities ----------------------------------------------------------- */
 
 .text-secondary { color: var(--color-ink-secondary); }
 .text-red { color: var(--color-accent-red); }
@@ -227,19 +584,22 @@ a { text-decoration: underline; text-underline-offset: 0.15em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
-/* 8. STEP 1 PLACEHOLDERS: delete as each section is built ----------------- */
+/* 12. PLACEHOLDERS: delete as each section is built ----------------------- */
 
 .slide:has(> .placeholder) {
   display: grid;
   place-items: center;
 }
 
-.slide:nth-of-type(even):has(> .placeholder) { background: var(--color-paper-cream); }
+.slide--card:nth-child(even):has(> .placeholder),
+#career:has(> .placeholder),
+#contact:has(> .placeholder) { background: var(--color-paper-cream); }
 
-.placeholder { display: grid; gap: var(--space-10); text-align: center; }
-.placeholder__tag { color: var(--color-ink-secondary); }
+.placeholder { color: var(--color-ink-secondary); }
