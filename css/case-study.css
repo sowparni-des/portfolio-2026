@@ -516,6 +516,7 @@
 
 /* Onboarding flow diagram (Figma 1:3086) */
 .cs-flowwrap { padding: 20px 15px; background: var(--color-paper-cream); }
+.cs-flow-desktop { display: none; }
 .cs-flow {
   display: flex;
   flex-direction: column;
@@ -602,7 +603,13 @@
   .cs-personas { flex-direction: row; gap: 20px; }
   .cs-persona { flex: 1 1 0; min-width: 0; }
 
-  .cs-flowwrap { padding: 40px; }
+  /* Desktop: the two-row flow diagram as one image; the step list stays for screen readers */
+  .cs-flowwrap { padding: 0; }
+  .cs-flow-desktop { display: block; width: 100%; height: auto; }
+  .cs-flowwrap .cs-flow {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
 
   .cs-boards { gap: 40px; }          /* wide desktop boards, stacked */
 
