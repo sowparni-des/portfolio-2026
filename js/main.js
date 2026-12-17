@@ -213,7 +213,10 @@
       cancelClose();
       closeMenu();
       const first = document.getElementById('work-cult-fit');
-      if (first) first.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      if (first) {
+        startJump();
+        first.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
     });
 
     // Keyboard: arrow down opens the project list and moves into it
@@ -348,10 +351,54 @@
     activeCard = i;
   }
 
+  /* Menu jumps: when a menu link, the logo or "work" moves the page several
+     slides at once, the page flies past the card stops. Don't play the sweep
+     for each stop on the way; once the scroll ends, set the cards to match
+     where the visitor landed, without animating. */
+  const workStage = document.querySelector('.work-stage');
+  let jumping = false;
+  let jumpTimer = null;
+
+  function syncCardsToPosition() {
+    if (!workStage || !workCards.length) return;
+    const top = workStage.getBoundingClientRect().top;
+    const screen = workStops[0].offsetHeight || window.innerHeight;
+    const i = Math.max(0, Math.min(workCards.length - 1, Math.round(-top / screen)));
+    showCard(i, { animate: false });
+  }
+
+  function endJump() {
+    if (!jumping) return;
+    jumping = false;
+    clearTimeout(jumpTimer);
+    window.removeEventListener('scroll', onJumpScroll);
+    syncCardsToPosition();
+  }
+
+  function onJumpScroll() {
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(endJump, 160);            // no scrolling for 160ms = landed
+  }
+
+  function startJump() {
+    jumping = true;
+    window.addEventListener('scroll', onJumpScroll, { passive: true });
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(endJump, 2500);           // safety net
+  }
+
+  if ('onscrollend' in window) window.addEventListener('scrollend', endJump);
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link && link.getAttribute('href').length > 1) startJump();
+  }, true);
+
   if (workCards.length && workStops.length) {
     showCard(0, { animate: false });
     let firstReading = true;
     const stopObserver = new IntersectionObserver((entries) => {
+      if (jumping) return;                            // menu jump: sync at the end instead
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const i = Number(entry.target.dataset.card);
