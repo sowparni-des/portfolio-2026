@@ -243,8 +243,9 @@ html.scroll-lock { overflow: hidden; }
 
 .loader__icon { width: 50px; height: 50px; }
 
-/* Typewriter: every letter holds its space from the start, so lines never re-wrap */
-.loader__letter { visibility: hidden; }
+/* Typewriter: the line is hidden until the script starts typing (no flash of the
+   whole sentence). Every letter holds its space from the start, so lines never re-wrap. */
+.loader__text { visibility: hidden; }
 .loader__letter.is-typed { visibility: visible; }
 
 .loader__text {

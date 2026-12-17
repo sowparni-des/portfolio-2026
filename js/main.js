@@ -59,7 +59,7 @@
 
     // Split the line into letters that take up space but start invisible,
     // so the wrapping never jumps while it types.
-    const message = textEl.textContent.trim();
+    const message = textEl.textContent.trim().replace(/\s+/g, ' ');
     textEl.textContent = '';
     textEl.setAttribute('aria-label', message);
     const letters = Array.from(message).map((ch) => {
@@ -112,6 +112,11 @@
         finish();
         return;
       }
+      // Start once Compagnon is ready, so no letter appears in a fallback font
+      if (document.fonts && document.fonts.load) {
+        await Promise.race([document.fonts.load('16px Compagnon'), wait(1000)]).catch(() => {});
+      }
+      if (done) return;
       const start = performance.now();
       let typed = false;
       let loaded = false;
