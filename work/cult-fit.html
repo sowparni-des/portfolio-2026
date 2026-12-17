@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" class="case-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>cult.fit website redesign · sowparni :) product designer</title>
+  <meta name="description" content="Improving cult.fit’s website conversion by rethinking five key pages: experiments, a mobile-first redesign and dev handoff.">
+
+  <link rel="icon" type="image/svg+xml" href="/Assets/Meta/Fav%20Icons/Favicon.svg">
+  <meta property="og:title" content="cult.fit website redesign · sowparni :)">
+  <meta property="og:description" content="Improving cult.fit’s website conversion by rethinking five key pages.">
+  <meta property="og:image" content="/Assets/Meta/OG%20Image.png">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="/Assets/Fonts/Compagnon/Compagnon-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/Assets/Fonts/PlusJakartaSans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/case-study.css">
+  <script src="/js/main.js" defer></script>
+  <script src="/js/case-study.js" defer></script>
+
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <!-- Mobile header (Figma mobile frame): logo + menu. Desktop shows the back link instead. -->
+  <header class="site-header case-header" id="site-header">
+    <nav class="nav" aria-label="main">
+      <a class="nav__logo" href="/">sowparni:)</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span aria-hidden="true">[menu</span><svg class="menu-button__heart" width="9" height="8" viewBox="0 0 9 8" overflow="visible" aria-hidden="true" focusable="false"><path d="M-7.28873e-07 2.57143C-5.04072e-07 5.14286 4.5 7.71429 4.5 7.71429C4.5 7.71429 9 5.14286 9 2.57143C9 1.23707 8.35714 5.62004e-08 6.75 1.96701e-07C4.66077 3.79347e-07 4.50862 2.04975 4.5 2.48914C4.49138 2.04974 4.33923 -1.08029e-05 2.25 5.90104e-07C0.642857 9.35426e-06 -8.45526e-07 1.23707 -7.28873e-07 2.57143Z" fill="currentColor"/></svg><span aria-hidden="true">]</span>
+        <span class="visually-hidden">menu</span>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" inert>
+      <ul class="mobile-menu__list" role="list">
+        <li><a class="nav-link is-current" href="/#work" aria-current="page"><span class="nav-link__label">work</span><span aria-hidden="true">:)</span></a></li>
+        <li><a class="nav-link" href="/#about"><span class="nav-link__label">about</span><span aria-hidden="true">:3</span></a></li>
+        <li>
+          <a class="resume-link resume-link--menu" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener">
+            <span class="nav-link__label">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"><span class="resume-link__emote" aria-hidden="true">:]</span>
+          </a>
+        </li>
+      </ul>
+      <ul class="social-links" role="list">
+        <li><a class="social-link" href="mailto:sowparni.99@gmail.com" aria-label="email"><img src="/Assets/Icons/Email%20Icon.svg" width="24" height="24" alt=""></a></li>
+        <li><a class="social-link" href="https://www.linkedin.com/in/sowparni-harish/" target="_blank" rel="noopener" aria-label="linkedin (opens in a new tab)"><img src="/Assets/Icons/LinkedIn%20Icon.svg" width="24" height="24" alt=""></a></li>
+        <li><a class="social-link" href="https://x.com/SowparniHarish" target="_blank" rel="noopener" aria-label="x (opens in a new tab)"><img class="social-link__x" src="/Assets/Icons/X%20Icon.png" width="20" height="20" alt=""></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+
+  <main id="main" class="cs" tabindex="-1">
+
+    <a class="cs-back mono-m" href="/#work-cult-fit" data-back><img src="/Assets/Icons/Back%20Arrow%20Icon.svg" width="8" height="9" alt=""><span class="cs-back__label">back</span></a>
+
+    <!-- Top block -------------------------------------------------------- -->
+    <header class="cs-hero">
+      <p class="cs-tags mono-s">[web design] [D2C growth]</p>
+      <h1 class="cs-title mono-title-l">Improving cult.fit’s website conversion by rethinking five key pages</h1>
+      <div class="cs-hero__media">
+        <video width="1140" height="692" class="cs-video cs-video--fill" muted loop playsinline preload="metadata"
+          poster="/Assets/Case%20Studies/Cult/Optimised/Case%20study%20hero%20video%20Poster.webp"
+          aria-label="A hand holding a phone showing the redesigned cult.fit home page">
+          <source src="/Assets/Case%20Studies/Cult/Optimised/Case%20study%20hero%20video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </header>
+
+    <section class="cs-summary" aria-label="project summary">
+      <div class="cs-summary__main">
+        <div class="cs-block">
+          <h2 class="cs-label mono-s">OVERVIEW</h2>
+          <div class="cs-lead sans-body-l">
+            <p>The website brought in <strong>600K+ new devices</strong> a month but gave visitors no clear next step. <strong>67% dropped off</strong> in the first fold. That left a significant chunk of money on the table.</p>
+            <p>We started by testing where we could capture that demand, then rebuilt the five highest-traffic pages, mobile-first.</p>
+          </div>
+        </div>
+        <div class="cs-block">
+          <h2 class="cs-label mono-s">IMPACT</h2>
+          <ul class="cs-checklist sans-body-l" role="list">
+            <li><strong>Drop-offs</strong> on the center details and center listings pages <span class="cs-bold-mobile">reduced by 20%</span>.</li>
+            <li>Experiments on the old site brought in <strong>₹31 lakh+</strong><span class="cs-bold-desktop"> in incremental monthly revenue</span> and <strong>3x lead generation</strong> (sign ups).</li>
+            <li>Early signs of improvement in trial bookings and purchase funnels, though the numbers are still too small to call significant.</li>
+            <li>The redesign also led to fewer calls about pack queries to our support team. The “why cult” section was later adapted for the app’s non-member view.</li>
+          </ul>
+        </div>
+      </div>
+      <dl class="cs-meta">
+        <div><dt class="cs-label mono-s">Role</dt><dd class="cs-meta__value">Product Design Intern</dd></div>
+        <div><dt class="cs-label mono-s">Timeline</dt><dd class="cs-meta__value">2 months</dd></div>
+        <div><dt class="cs-label mono-s">Team</dt><dd class="cs-meta__value">Growth designer, growth PM, design lead, motion designer, engineers</dd></div>
+        <div><dt class="cs-label mono-s">Focus</dt><dd class="cs-meta__value">Web design, A/B experiments, interaction design, dev handoff</dd></div>
+      </dl>
+    </section>
+
+    <div class="cs-linkbar">
+      <a class="cs-link mono-l" href="https://www.cult.fit/" target="_blank" rel="noopener"><span class="cs-link__label">live site</span><img class="cs-link__arrow" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+    </div>
+
+    <!-- Narrative -------------------------------------------------------- -->
+    <div class="cs-narrative">
+
+      <section class="cs-section" id="problem" aria-labelledby="problem-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">THE PROBLEM</p>
+          <h2 class="cs-headline sans-title" id="problem-title">The website was outdated, especially compared to the app.</h2>
+          <p class="cs-body sans-body-s">Our growth PM had been pushing for a redesign for over a year, but it kept getting pushed down the pipeline because the app was the main product. When it was finally announced, the team said “oh, finally.” When we pulled the data, we saw that the website was getting a ton of traffic.</p>
+        </div>
+      </section>
+
+      <section class="cs-section cs-stats" aria-label="traffic and drop-off data">
+        <dl class="cs-stats__list">
+          <div class="cs-stat"><dt class="cs-stat__num mono-title-l">600K+</dt><dd class="cs-stat__label sans-body-l">new devices visiting the website/month</dd></div>
+          <div class="cs-stat"><dt class="cs-stat__num mono-title-l">90%</dt><dd class="cs-stat__label sans-body-l">mobile users</dd></div>
+          <div class="cs-stat"><dt class="cs-stat__num mono-title-l">67%</dt><dd class="cs-stat__label sans-body-l">dropped off in the first fold</dd></div>
+        </dl>
+        <img class="cs-stats__arrow" src="/Assets/Case%20Studies/Cult/Funnel%20annotation%20arrow.svg" width="91" height="97" alt="">
+        <img class="cs-stats__note" src="/Assets/Case%20Studies/Cult/Acquisition%20funnel%20sticky%20note.svg" width="315" height="312" alt="Sticky note: a large share of that traffic wasn't making it into our acquisition funnel">
+      </section>
+
+      <section class="cs-section" id="research" aria-labelledby="research-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">RESEARCH</p>
+          <h2 class="cs-headline sans-title" id="research-title">Users also told us in their own words:</h2>
+        </div>
+        <div class="cs-quotes">
+          <blockquote class="cs-quote mono-m">“I didn’t know cult had dance and group workouts. I don’t like going to the gym, so I joined a zumba class near my house.”</blockquote>
+          <blockquote class="cs-quote mono-m">“...there were so many options but I still didn't know what to pick."</blockquote>
+        </div>
+      </section>
+
+      <section class="cs-section" id="decision" aria-labelledby="decision-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">BUSINESS DECISION</p>
+          <h2 class="cs-headline sans-title" id="decision-title">To close this gap between demand for a fitness membership and the information users needed to make a decision, the redesign became a business opportunity, not just a visual refresh.</h2>
+        </div>
+      </section>
+
+      <!-- Final screens -->
+      <section class="cs-section cs-section--screens" id="final-screens" aria-labelledby="home-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">THE HOME PAGE</p>
+          <h2 class="cs-headline sans-title" id="home-title">Brand positioning to reflect cult.fit’s current experience: cult is more than just a gym.</h2>
+        </div>
+        <figure class="cs-shot">
+          <div class="cs-shot__frame cs-shot__frame--full" style="--ratio: 1040 / 529">
+            <video width="1140" height="580" class="cs-video cs-video--fill" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Home%20hero%20scroll%20video%20Poster.webp" aria-label="Scrolling through the redesigned home page hero">
+              <source src="/Assets/Case%20Studies/Cult/Optimised/Home%20hero%20scroll%20video.mp4" type="video/mp4">
+            </video>
+            <p class="cs-tool mono-s">[designed &amp; prototyped on Lovable]</p>
+          </div>
+          <figcaption class="cs-caption sans-home-l">Communicating offerings clearly</figcaption>
+        </figure>
+        <div class="cs-pair">
+          <figure class="cs-shot">
+            <div class="cs-shot__frame cs-shot__frame--wide" style="--ratio: 510 / 574">
+              <video width="1140" height="580" class="cs-video" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Technology%20scroll%20video%20Poster.webp" aria-label="The enabled-by-technology section on the home page">
+                <source src="/Assets/Case%20Studies/Cult/Optimised/Technology%20scroll%20video.mp4" type="video/mp4">
+              </video>
+              <p class="cs-tool cs-tool--narrow mono-s">[designed &amp; prototyped on Lovable]</p>
+            </div>
+            <figcaption class="cs-caption sans-home-l">Micro-experiences users get only with cult</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <div class="cs-shot__frame cs-shot__frame--wide" style="--ratio: 510 / 574">
+              <video width="1140" height="580" class="cs-video" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Community%20carousel%20video%20Poster.webp" aria-label="The community carousel on the home page">
+                <source src="/Assets/Case%20Studies/Cult/Optimised/Community%20carousel%20video.mp4" type="video/mp4">
+              </video>
+              <p class="cs-tool cs-tool--narrow mono-s">[designed &amp; prototyped on Lovable]</p>
+            </div>
+            <figcaption class="cs-caption sans-home-l">Positioning cult beyond a single workout</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--screens" id="center-details" aria-labelledby="center-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">CENTER DETAILS PAGE</p>
+          <h2 class="cs-headline sans-title" id="center-title">Answering questions before they arise using our wealth of existing research.</h2>
+          <p class="cs-body sans-body-s">Many users land on the center details page straight from Google or ads with no context on what cult is.</p>
+        </div>
+        <div class="cs-pair">
+          <figure class="cs-shot">
+            <div class="cs-shot__frame cs-shot__frame--wide" style="--ratio: 510 / 574">
+              <video width="1140" height="580" class="cs-video" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Center%20hero%20carousel%20video%20Poster.webp" aria-label="The center details page hero carousel">
+                <source src="/Assets/Case%20Studies/Cult/Optimised/Center%20hero%20carousel%20video.mp4" type="video/mp4">
+              </video>
+              <p class="cs-tool cs-tool--narrow mono-s">[designed &amp; prototyped on Figma]</p>
+            </div>
+            <figcaption class="cs-caption sans-home-l">An overview of the center at a glance</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <div class="cs-shot__frame cs-shot__frame--wide" style="--ratio: 510 / 574">
+              <video width="1140" height="580" class="cs-video" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Why%20cult%20video%20Poster.webp" aria-label="The why cult section">
+                <source src="/Assets/Case%20Studies/Cult/Optimised/Why%20cult%20video.mp4" type="video/mp4">
+              </video>
+              <p class="cs-tool cs-tool--narrow mono-s">[designed &amp; prototyped on Figma]</p>
+            </div>
+            <figcaption class="cs-caption sans-home-l">A section dedicated to explaining why users should choose cult.fit. This section was later adapted into the non-member (not signed in) view of the app.</figcaption>
+          </figure>
+        </div>
+        <div class="cs-pair">
+          <figure class="cs-shot">
+            <div class="cs-shot__frame" style="--ratio: 510 / 528">
+              <video width="560" height="580" class="cs-video cs-video--fill" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Nearby%20centers%20video%20Poster.webp" aria-label="The nearby gyms and centres carousel">
+                <source src="/Assets/Case%20Studies/Cult/Optimised/Nearby%20centers%20video.mp4" type="video/mp4">
+              </video>
+              <p class="cs-tool mono-s">[designed &amp; prototyped on Figma]</p>
+            </div>
+            <figcaption class="cs-caption sans-home-l">Making it easy for the user to commit to a center</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <div class="cs-shot__frame cs-shot__frame--narrow" style="--ratio: 510 / 528">
+              <video width="560" height="580" class="cs-video" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Neighbourhood%20exploration%20video%20Poster.webp" aria-label="Exploring the neighbourhood around a center on a map">
+                <source src="/Assets/Case%20Studies/Cult/Optimised/Neighbourhood%20exploration%20video.mp4" type="video/mp4">
+              </video>
+              <p class="cs-tool mono-s">[designed &amp; prototyped on Figma]</p>
+            </div>
+            <figcaption class="cs-caption sans-home-l">Assuaging anxiety related to safety, especially for women</figcaption>
+          </figure>
+        </div>
+        <figure class="cs-shot">
+          <div class="cs-shot__frame cs-shot__frame--full cs-shot__frame--pack" style="--ratio: 1040 / 569">
+            <video width="1140" height="580" class="cs-video" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Pack%20pricing%20before-and-after%20video%20Poster.webp" aria-label="The old and new pack pricing screens side by side">
+              <source src="/Assets/Case%20Studies/Cult/Optimised/Pack%20pricing%20before-and-after%20video.mp4" type="video/mp4">
+            </video>
+            <p class="cs-tool mono-s">[designed on Figma &amp; prototyped on Lovable]</p>
+          </div>
+          <figcaption class="cs-caption sans-home-l">[old v. new] Reducing cognitive load while deciding between packs</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section cs-section--screens" id="workout-formats" aria-labelledby="formats-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">WORKOUT FORMATS PAGE</p>
+          <h2 class="cs-headline sans-title" id="formats-title">Cult has a lot of options. My job was making it easy to understand what they all are.</h2>
+        </div>
+        <figure class="cs-shot">
+          <div class="cs-shot__frame cs-shot__frame--full" style="--ratio: 1040 / 569">
+            <video width="1140" height="580" class="cs-video" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Workout%20formats%20walkthrough%20video%20Poster.webp" aria-label="Scrolling through the workout formats page">
+              <source src="/Assets/Case%20Studies/Cult/Optimised/Workout%20formats%20walkthrough%20video.mp4" type="video/mp4">
+            </video>
+            <p class="cs-tool mono-s">[designed &amp; prototyped on Lovable]</p>
+          </div>
+          <figcaption class="cs-caption sans-home-l">I designed a page that shows exactly what users get with each workout format. The page is directly accessible from the home page.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section cs-section--screens" id="other-pages" aria-labelledby="other-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">THE OTHER PAGES</p>
+          <h2 class="cs-headline sans-title" id="other-title">Pages I helped shape with ideation and feedback.</h2>
+        </div>
+        <div class="cs-pair">
+          <figure class="cs-shot">
+            <div class="cs-shot__frame cs-shot__frame--narrow" style="--ratio: 510 / 574">
+              <video width="560" height="580" class="cs-video" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Center%20listings%20walkthrough%20video%20Poster.webp" aria-label="The center listings page with a map of centers">
+                <source src="/Assets/Case%20Studies/Cult/Optimised/Center%20listings%20walkthrough%20video.mp4" type="video/mp4">
+              </video>
+              <p class="cs-tool cs-tool--narrow mono-s">[designed &amp; prototyped on Lovable]</p>
+            </div>
+            <figcaption class="cs-caption sans-home-l">Center Listings Page: An easy way to find centers in your city</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <div class="cs-shot__frame cs-shot__frame--narrow" style="--ratio: 510 / 574">
+              <video width="560" height="580" class="cs-video" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Sale%20page%20walkthrough%20video%20Poster.webp" aria-label="The Valentine’s day sale page">
+                <source src="/Assets/Case%20Studies/Cult/Optimised/Sale%20page%20walkthrough%20video.mp4" type="video/mp4">
+              </video>
+              <p class="cs-tool cs-tool--narrow mono-s">[designed &amp; prototyped on Lovable]</p>
+            </div>
+            <figcaption class="cs-caption sans-home-l">Sale Page: Overhauled the sale page entirely for easier pack comparison</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cs-section" id="role" aria-labelledby="role-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">MY ROLE</p>
+          <h2 class="cs-headline sans-title" id="role-title">I co-led the website redesign with a freelance growth designer, from the early experiments to the final presentation to the CEO.</h2>
+        </div>
+        <div class="cs-roles">
+          <article class="cs-role">
+            <h3 class="sans-body-l-bold">Product Strategy</h3>
+            <p class="cs-body sans-body-s">I synthesized user needs from Cult’s existing research and from secondary research the other designer and I ran. I mapped the old website, pulled out every flow that didn’t work, and worked out how each page should behave for maximum usability.</p>
+          </article>
+          <article class="cs-role">
+            <h3 class="sans-body-l-bold">Design</h3>
+            <p class="cs-body sans-body-s">I designed the center details, home and workout formats pages end to end, and drew early wireframes for center listings. My center details and home designs carried over to the SKU pages. Everything followed the Aurora design system, with new components where needed.</p>
+          </article>
+          <article class="cs-role">
+            <h3 class="sans-body-l-bold">AI prototyping</h3>
+            <p class="cs-body sans-body-s">I prototyped the home and associated pages with AI assistance on Lovable. That prototype was presented to the broader teams and the CEO.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--tight" id="approach" aria-labelledby="approach-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">DESIGN APPROACH</p>
+          <h2 class="cs-headline sans-title" id="approach-title">We couldn't fix it with prettier screens; we needed a game plan.</h2>
+        </div>
+        <p class="cs-body sans-body-s">We defined five pillars for the redesign:</p>
+        <ul class="cs-checklist cs-checklist--spaced cs-body sans-body-s" role="list">
+          <li><strong>Mobile-first:</strong> Because 90% of our traffic already is</li>
+          <li><strong>Focus on 5 highest-traffic pages:</strong> This is where the 600k+ was concentrated</li>
+          <li><strong>Lead with existing research:</strong> We have 10 years of data we can leverage</li>
+          <li><strong>Rebuild in Aurora Design System (web):</strong> One brand language, applied consistently</li>
+          <li><strong>Position cult beyond working out at a gym:</strong> To help users navigate between offerings</li>
+        </ul>
+      </section>
+
+      <section class="cs-section cs-section--screens" id="experiments" aria-labelledby="experiments-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">EXPERIMENTS</p>
+          <h2 class="cs-headline sans-title" id="experiments-title">We started testing where we could capture the demand we were already getting.</h2>
+        </div>
+
+        <article class="cs-panel cs-experiment">
+          <div class="cs-panel__copy">
+            <div class="cs-panel__text">
+              <div class="cs-intro">
+                <p class="cs-label mono-s">EXPERIMENT 1</p>
+                <h3 class="cs-panel__title sans-body-l-bold">What happens when we change the first action?</h3>
+              </div>
+              <p class="cs-body sans-body-s">Hypothesis: Since many visitors left without doing anything, could prompting them to sign up or download the app turn more of that traffic into leads?</p>
+            </div>
+            <div class="cs-result">
+              <p class="cs-label mono-s">The result?</p>
+              <p class="cs-result__num mono-title-l">3x</p>
+              <p class="cs-body sans-body-s">sign ups</p>
+            </div>
+          </div>
+          <div class="cs-panel__media cs-phones cs-phones--tight">
+            <figure class="cs-phone">
+              <div class="cs-phone__frame cs-phone__frame--round" style="--ratio: 228 / 505">
+                <video width="720" height="1594" class="cs-video cs-video--fill" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Old%20sign-up%20flow%20video%20Poster.webp" aria-label="Old behaviour: Google search results leading to the website">
+                  <source src="/Assets/Case%20Studies/Cult/Optimised/Old%20sign-up%20flow%20video.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cs-caption cs-caption--muted sans-home-l">Old behavior</figcaption>
+            </figure>
+            <figure class="cs-phone">
+              <div class="cs-phone__frame" style="--ratio: 228 / 505">
+                <video width="720" height="1594" class="cs-video cs-video--fill" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/User%20intent%20experiment%20video%20Poster.webp" aria-label="New experiment: search results with an app install prompt">
+                  <source src="/Assets/Case%20Studies/Cult/Optimised/User%20intent%20experiment%20video.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cs-caption cs-caption--muted cs-caption--wrap sans-home-l">New experiment to test user intent</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="cs-panel cs-experiment cs-experiment--two">
+          <div class="cs-panel__copy">
+            <div class="cs-panel__text">
+              <div class="cs-intro">
+                <p class="cs-label mono-s">EXPERIMENT 2</p>
+                <h3 class="cs-panel__title sans-body-l-bold">Encourage a trial instead of an immediate purchase</h3>
+              </div>
+              <p class="cs-body sans-body-s">Hypothesis: People were less likely to buy before understanding the product. What if we introduced free trials up front so they can try our services before committing to a big purchase?</p>
+            </div>
+            <div class="cs-result">
+              <p class="cs-label mono-s">The result?</p>
+              <p class="cs-result__num mono-title-l"><span class="cs-rupee">₹</span>31 lakh+</p>
+              <p class="cs-body sans-body-s">incremental monthly revenue</p>
+            </div>
+          </div>
+          <div class="cs-panel__media cs-phones cs-phones--wide">
+            <figure class="cs-phone">
+              <img class="cs-phone__img" src="/Assets/Case%20Studies/Cult/Optimised/Old%20home%20page%20screenshot.webp" width="218" height="455" loading="lazy" alt="The old cult.fit home page with a ‘we are cult’ hero and membership list">
+              <figcaption class="cs-caption cs-caption--muted sans-home-l">Old home page</figcaption>
+            </figure>
+            <figure class="cs-phone">
+              <img class="cs-phone__img" src="/Assets/Case%20Studies/Cult/Optimised/Trial%20CTA%20screenshot.webp" width="218" height="455" loading="lazy" alt="The same home page with ‘explore plans’ and ‘try for free’ buttons added under the hero">
+              <figcaption class="cs-caption cs-caption--muted cs-caption--wrap sans-home-l">Added a CTA to lower barrier of entry</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="cs-section cs-section--tight" id="redesign" aria-labelledby="redesign-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">THE REDESIGN</p>
+          <h2 class="cs-headline sans-title" id="redesign-title">With the experiments showing where demand was, we rebuilt the five highest-traffic pages mobile-first.</h2>
+        </div>
+        <a class="cs-link mono-l" href="#final-screens"><span class="cs-link__label">scroll to final screens again</span><span aria-hidden="true">&nbsp;- &gt;</span></a>
+      </section>
+
+      <section class="cs-section cs-section--tight" id="handoff" aria-labelledby="handoff-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">HANDOFF</p>
+          <h2 class="cs-headline sans-title" id="handoff-title">Developers built the pages using Codex.</h2>
+        </div>
+        <p class="cs-body sans-body-s">It was the first AI-assisted workflow for all of us. My teammate and I tracked every correction in a shared doc as the build came together.</p>
+        <figure class="cs-handoff">
+          <img class="cs-handoff__a" src="/Assets/Case%20Studies/Cult/Optimised/Handoff%20document%20screenshot%20A.webp" width="636" height="366" loading="lazy" alt="The shared tracker doc: home page notes on scroll behaviour, lazy-loading videos and matching text to the prototype">
+          <img class="cs-handoff__b" src="/Assets/Case%20Studies/Cult/Optimised/Handoff%20document%20screenshot%20B.webp" width="378" height="295" loading="lazy" alt="Center details page notes in the same doc, including a squashed image to fix">
+          <img class="cs-handoff__note" src="/Assets/Case%20Studies/Cult/Handoff%20details%20sticky%20note.svg" width="345" height="317" loading="lazy" alt="Sticky note: Most of what came up was in the details.">
+        </figure>
+      </section>
+
+      <section class="cs-section cs-section--screens" id="rejected" aria-labelledby="rejected-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">REJECTED DESIGNS</p>
+          <h2 class="cs-headline sans-title" id="rejected-title">Some ideas didn’t make the cut.</h2>
+        </div>
+
+        <article class="cs-panel cs-concept">
+          <div class="cs-panel__text">
+            <div class="cs-intro">
+              <p class="cs-label mono-s">DESIGN 1</p>
+              <h3 class="cs-panel__title sans-body-l-bold">Crowd heatmap<br>(center details page)</h3>
+            </div>
+            <p class="cs-body sans-body-s">During wireframing, I proposed showing when a center is busy or quiet through the day, so people could choose a time that suits them.</p>
+            <p class="cs-body sans-body-s">Our design lead liked it, but the PMs worried that showing crowds might put users off joining, so it never went past wireframes.</p>
+          </div>
+          <figure class="cs-phone cs-phone--concept">
+            <img class="cs-phone__img" src="/Assets/Case%20Studies/Cult/Optimised/Crowd%20heatmap%20wireframe%20image.webp" width="280" height="585" loading="lazy" alt="Center details wireframe with a ‘heatmap of crowd through the day’ placeholder">
+            <figcaption class="cs-caption cs-caption--muted sans-home-l">Wireframe stage</figcaption>
+          </figure>
+        </article>
+
+        <article class="cs-panel cs-concept">
+          <div class="cs-panel__text">
+            <div class="cs-intro">
+              <p class="cs-label mono-s">DESIGN 2</p>
+              <h3 class="cs-panel__title sans-body-l-bold">Live stats section<br>(home page)</h3>
+            </div>
+            <p class="cs-body sans-body-s">I designed a section of live numbers for the home page. The idea was to make cult feel like an active community and show new visitors the scale of what’s happening, not just a list of offerings.</p>
+            <p class="cs-body sans-body-s">We cut it because launch was close and we couldn’t find a way to show it in a way that added real value for users.</p>
+          </div>
+          <figure class="cs-phone cs-phone--concept">
+            <div class="cs-phone__frame" style="--ratio: 280 / 584">
+              <video width="326" height="680" class="cs-video cs-video--fill" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Cult/Optimised/Live%20stats%20counter%20video%20Poster.webp" aria-label="Live counters: people worked out, calories burned and kilograms lifted in the last 24 hours">
+                <source src="/Assets/Case%20Studies/Cult/Optimised/Live%20stats%20counter%20video.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption class="cs-caption cs-caption--muted sans-home-l">Live stat counter</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section class="cs-section" id="learnings" aria-labelledby="learnings-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">LEARNINGS</p>
+          <h2 class="cs-headline sans-title" id="learnings-title">This redesign was a big project that taught me how real teams work together.</h2>
+        </div>
+        <div class="cs-learning">
+          <h3 class="sans-body-l">Different teams within the org want different things.</h3>
+          <p class="cs-body sans-body-s">The redesign was the biggest project of the quarter, and it involved growth, marketing, product, engineering, ops and leadership. I learned to back design decisions with evidence, work within other teams’ constraints, and find solutions everyone could move forward with.</p>
+        </div>
+        <div class="cs-learning">
+          <h3 class="sans-body-l">A handoff isn’t the end of design.</h3>
+          <p class="cs-body sans-body-s">It was our first AI-assisted workflow, and the build still needed a designer’s eye on spacing, blur and scroll. Keeping every correction in one shared doc kept the developers and us on the same page.</p>
+        </div>
+        <div class="cs-learning">
+          <h3 class="sans-body-l">Not every idea ships.</h3>
+          <p class="cs-body sans-body-s">The crowd heatmap I proposed was rejected, and I learned to understand the business concern behind a “no”.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Closing ---------------------------------------------------------- -->
+    <div class="cs-linkbar cs-linkbar--closing">
+      <a class="cs-link mono-l" href="https://www.cult.fit/" target="_blank" rel="noopener"><span class="cs-link__label">see the live site</span><img class="cs-link__arrow" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+    </div>
+
+    <nav class="cs-more" aria-labelledby="more-title">
+      <h2 class="mono-l" id="more-title">check out more work:</h2>
+      <ul class="cs-more__list mono-m" role="list">
+        <li><a href="/work/hey-elsa"><span aria-hidden="true">[ ]</span><span class="cs-link__label">hey elsa: explaining cryptocurrency with a 4-minute onboarding</span></a></li>
+        <li><a href="/work/jimini-ai"><span aria-hidden="true">[ ]</span><span class="cs-link__label">jimini AI: bringing legal research, drafting and case management into one mobile workspace</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="contact cs-contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__block">
+        <h2 class="contact__title mono-l" id="contact-title">i’m accepting quests.<span class="contact__title-line">talk to me!</span></h2>
+        <div class="contact__links">
+          <div class="contact__row">
+            <a class="contact__main mono-l" href="mailto:sowparni.99@gmail.com">email: <span class="contact__email">sowparni.99@gmail.com</span></a>
+            <button class="contact__action mono-s" type="button" data-copy="sowparni.99@gmail.com"><span class="contact__action-label">copy</span></button>
+            <span class="contact__status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="contact__row">
+            <a class="contact__main contact__resume mono-l" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener"><span class="contact__underline">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+            <a class="contact__action mono-s" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" download="Sowparni Harish - Product Designer Resume 2026.pdf"><span class="contact__action-label">download</span></a>
+          </div>
+          <ul class="contact__social" role="list">
+            <li><a class="contact__icon" href="https://x.com/SowparniHarish" target="_blank" rel="noopener" aria-label="x (opens in a new tab)"><img src="/Assets/Icons/X%20Icon.png" width="20" height="20" alt=""></a></li>
+            <li><a class="contact__icon" href="https://www.linkedin.com/in/sowparni-harish/" target="_blank" rel="noopener" aria-label="linkedin (opens in a new tab)"><img src="/Assets/Icons/LinkedIn%20Icon.svg" width="24" height="24" alt=""></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer cs-footer">
+    <p class="footer__name">sowparni :) ©2026</p>
+    <p class="footer__credits">
+      <span>inspired by <a href="https://lisaluo.com/" target="_blank" rel="noopener">lisaluo.com/</a></span>
+      <span>made with claude &lt;3</span>
+    </p>
+  </footer>
+</body>
+</html>

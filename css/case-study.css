@@ -1,0 +1,404 @@
+/* Case study pages (design.md §7). Loaded after styles.css, which supplies the
+   tokens, fonts, type classes, menu and contact block. Mobile first; desktop
+   at 768px, like the home page. Desktop sizes come from the Cult Figma frame
+   (1040px content column); mobile follows the Cult mobile top block and the
+   style pairs in §4. Case study pages scroll normally: no snapping, no slides. */
+
+/* Page ------------------------------------------------------------------- */
+
+.case-page,
+.case-page body { scroll-snap-type: none; }
+
+.cs {
+  --cs-gap-section: 80px;     /* between narrative sections */
+  --cs-gap-media: 30px;       /* intro -> media, media -> media */
+  --cs-panel-pad: 20px;
+  width: min(1040px, 100% - 2 * var(--margin-page));
+  margin-inline: auto;
+  padding-top: 95px;          /* under the mobile header (75) + 20 */
+}
+
+.cs-label { color: var(--color-ink-secondary); font-weight: 400; }
+.cs-body  { color: var(--color-ink-secondary); }
+.cs strong,
+.cs-bold-mobile { font-weight: 600; }
+.cs-headline { font-weight: 400; }
+
+/* Mobile header: scrolls away with the page; desktop uses the back link */
+.case-header { position: absolute; }
+
+/* Back link (desktop only, Figma 1:3422) */
+.cs-back { display: none; }
+
+/* Links: underlined label + lime sweep on hover/focus, like the home page */
+.cs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.cs-link__arrow { width: 10px; height: 10px; }
+
+.cs-link__label,
+.cs-back__label,
+.cs-more a .cs-link__label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  background: linear-gradient(var(--color-accent-lime), var(--color-accent-lime)) no-repeat left 55% / 0% 100%;
+  transition: background-size var(--duration-slow) var(--ease-out);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-link:hover .cs-link__label,
+  .cs-back:hover .cs-back__label,
+  .cs-more a:hover .cs-link__label { background-size: 100% 100%; }
+}
+.cs-link:focus-visible .cs-link__label,
+.cs-back:focus-visible .cs-back__label,
+.cs-more a:focus-visible .cs-link__label { background-size: 100% 100%; }
+
+/* Top block --------------------------------------------------------------- */
+
+.cs-tags { color: var(--color-ink-secondary); }
+.cs-title { font-weight: 400; }
+
+.cs-hero__media {
+  position: relative;
+  margin-top: 15px;
+  aspect-ratio: 345 / 295;       /* Figma mobile crop */
+  overflow: hidden;
+  background: var(--color-paper-cream);
+}
+
+.cs-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.cs-summary__main { display: flex; flex-direction: column; gap: 20px; }
+.cs-block { display: flex; flex-direction: column; gap: 5px; }
+.cs-lead { display: flex; flex-direction: column; gap: 5px; }
+
+.cs-meta { display: flex; flex-direction: column; gap: 20px; }
+.cs-meta > div { display: flex; flex-direction: column; gap: 5px; }
+.cs-meta__value { font-family: var(--font-sans); font-size: 1rem; }   /* 16 mobile / 18 desktop */
+
+/* "[  ]" lists (impact, pillars) */
+.cs-checklist { list-style: none; }
+.cs-checklist li::before { content: '[  ] '; white-space: pre; font-weight: 400; }
+.cs-checklist--spaced { display: flex; flex-direction: column; gap: 15px; }
+
+.cs-bold-desktop { font-weight: 400; }
+
+/* Dashed bars around "live site" */
+.cs-linkbar {
+  margin-block: 50px;
+  padding-block: 50px;
+  border-top: 1px dashed var(--color-ink-default);
+  border-bottom: 1px dashed var(--color-ink-default);
+}
+
+/* Narrative ---------------------------------------------------------------- */
+
+.cs-narrative { display: flex; flex-direction: column; gap: var(--cs-gap-section); }
+
+.cs-section { display: flex; flex-direction: column; gap: 25px; scroll-margin-top: 30px; }
+.cs-section--screens { gap: var(--cs-gap-media); }
+.cs-section--tight { gap: 15px; }
+
+.cs-intro { display: flex; flex-direction: column; gap: 5px; }
+.cs-intro .cs-body { margin-top: 0; }
+#problem .cs-intro .cs-body { margin-top: 10px; }   /* Figma: 15px under the problem headline */
+
+/* Big stats + sticky note (Figma 1:3522) */
+.cs-stats { position: relative; }
+.cs-stats__list { display: flex; flex-direction: column; gap: 20px; }
+
+.cs-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.cs-stat + .cs-stat { padding-top: 20px; border-top: 1px dashed var(--color-ink-default); }
+.cs-stat__num { white-space: nowrap; letter-spacing: 0.02em; }   /* +2% only on stats (§7) */
+.cs-stat__label { text-align: right; max-width: 13.3em; }
+
+.cs-stats__arrow { display: none; }
+.cs-stats__note {
+  display: block;
+  width: 250px;
+  height: auto;
+  margin: 10px 0 0 auto;
+}
+
+/* Quote cards */
+.cs-quotes { display: flex; flex-direction: column; gap: 15px; }
+.cs-quote {
+  padding: 24px 16px;
+  border-radius: 18px;
+  background: var(--color-paper-tan);
+}
+
+/* Screen cards: cream panel, video, tool tag bottom-right, caption below */
+.cs-pair { display: flex; flex-direction: column; gap: var(--cs-gap-media); }
+.cs-shot { display: flex; flex-direction: column; gap: 10px; }
+
+.cs-shot__frame,
+.cs-phone__frame {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  background: var(--color-paper-cream);
+}
+
+/* Figma "crop": every phone video is shown at the same scale, anchored to
+   the top centre, with the cream panel showing below. A 1140px-wide video in a
+   half-width card is therefore wider than the card and cropped at the sides. */
+.cs-video {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  background: var(--color-paper-cream);
+}
+.cs-shot__frame--wide .cs-video { width: 203.92%; }   /* 1040 / 510 */
+
+/* Mobile: full-width demos get the same taller crop as the half cards, so
+   every phone mockup is the same size on a phone */
+@media (max-width: 767.98px) {
+  .cs-shot__frame--full { aspect-ratio: 510 / 574; }
+  .cs-shot__frame--full .cs-video:not(.cs-video--fill) { width: 203.92%; }
+  .cs-shot__frame--full .cs-video--fill {
+    left: 50%; width: 203.92%; height: auto; transform: translateX(-50%); max-width: none;
+  }
+  .cs-shot__frame--pack .cs-video:not(.cs-video--fill) { width: 172%; }   /* keeps both phones in */
+  .cs-tool { bottom: 10px; }
+}
+
+.cs-video--fill {
+  inset: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  object-fit: cover;
+}
+
+.cs-tool {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  max-width: calc(100% - 30px);
+  color: var(--color-ink-secondary);
+  text-align: right;
+}
+
+.cs-caption { text-align: center; }
+.cs-caption--muted { color: var(--color-ink-secondary); }
+
+/* Role cards */
+.cs-roles { display: flex; flex-direction: column; gap: 15px; }
+.cs-role {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: var(--color-paper-cream);
+}
+
+/* Cream panels: experiments and rejected designs */
+.cs-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: var(--cs-panel-pad);
+  background: var(--color-paper-cream);
+}
+
+.cs-panel__copy { display: flex; flex-direction: column; gap: 25px; }
+.cs-panel__text { display: flex; flex-direction: column; gap: 15px; }
+.cs-panel__title { color: var(--color-ink-secondary); }
+
+.cs-result { display: flex; flex-direction: column; gap: 4px; }
+.cs-result__num { white-space: nowrap; letter-spacing: 0.02em; }
+.cs-rupee { font-size: 0.78em; }                 /* Figma: ₹ at 42 in a 54 line */
+
+.cs-phones { display: flex; justify-content: center; align-items: flex-start; }
+.cs-phones--tight { gap: 10px; }
+.cs-phones--wide { gap: 20px; }
+
+.cs-phone {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.cs-phone__frame { width: 100%; }
+.cs-phone__frame--round { border-radius: 5px; }
+.cs-phone__img { display: block; width: 100%; height: auto; }
+.cs-caption--wrap { max-width: 9em; }
+
+.cs-phone--concept { align-self: center; width: min(220px, 70%); flex: none; }
+
+/* Handoff collage (Figma 1:3714): mobile keeps the two screenshots overlapping
+   and sets the sticky note under them, large enough to read. */
+.cs-handoff {
+  position: relative;
+  margin: 0;
+  padding: 15px 15px 0;
+  background: var(--color-paper-tan);
+}
+.cs-handoff__a { display: block; width: 88%; height: auto; }
+.cs-handoff__b {
+  display: block;
+  width: 58%;
+  height: auto;
+  margin: -14% 0 0 auto;
+  position: relative;
+}
+.cs-handoff__note {
+  display: block;
+  width: 260px;
+  max-width: 80%;
+  height: auto;
+  margin: -12% 0 -10px auto;
+  position: relative;
+}
+
+/* Learnings */
+#learnings { gap: 40px; }
+.cs-learning { display: flex; flex-direction: column; gap: 10px; }
+.cs-learning h3 { font-weight: 400; }
+
+/* Closing ------------------------------------------------------------------ */
+
+.cs-more {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-bottom: 50px;
+  margin-bottom: 50px;
+  border-bottom: 1px dashed var(--color-ink-default);
+}
+.cs-more h2 { font-weight: 400; }
+.cs-more__list { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+.cs-more a { text-decoration: none; display: inline-block; padding-block: 6px; }
+
+/* The contact block and footer are absolutely placed on the home slide;
+   here they sit in the page flow. */
+.cs-contact { position: static; min-height: 0; padding: 0; }
+.cs-contact .contact__block { position: static; transform: none; }
+.cs-contact .contact__links { margin-top: 60px; }
+
+.cs-footer { position: static; margin-top: 48px; }
+
+/* Desktop -------------------------------------------------------------------- */
+
+@media (min-width: 768px) {
+  .cs {
+    --cs-gap-section: 100px;
+    --cs-gap-media: 40px;
+    --cs-panel-pad: 40px;
+    padding-top: 60px;
+  }
+
+  .case-header { display: none; }
+
+  .cs-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .cs-back img { width: 8px; height: 9px; }
+
+  .cs-hero { margin-top: 50px; }
+  .cs-hero__media { margin-top: 30px; aspect-ratio: 1040 / 631; }
+
+  .cs-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 650fr) minmax(0, 310fr);
+    gap: 80px;
+  }
+  .cs-summary__main { gap: 40px; }
+  .cs-lead { gap: 10px; }
+  .cs-meta { gap: 25px; }
+  .cs-meta__value { font-size: 1.125rem; }
+  .cs-meta .cs-label { text-transform: uppercase; }
+  .cs-bold-mobile { font-weight: 400; }
+  .cs-bold-desktop { font-weight: 600; }
+
+  .cs-tool { right: 25px; bottom: 25px; max-width: calc(100% - 50px); white-space: nowrap; }
+  .cs-tool--narrow { white-space: normal; width: 101px; }
+
+  .cs-pair { flex-direction: row; gap: 20px; }
+  .cs-pair > .cs-shot { flex: 1 1 0; min-width: 0; }
+
+  /* Stats: list on the left, note and hand-drawn arrow on the right */
+  .cs-stats { min-height: 323px; }
+  .cs-stats__list { width: 50.77%; gap: 32px; }           /* 528 / 1040 */
+  .cs-stat + .cs-stat { padding-top: 32px; }
+  .cs-stats__note {
+    position: absolute;
+    left: 57.73%;                                        /* 600.4 / 1040 */
+    top: -2px;
+    width: 30.23%;                                       /* 314.4 / 1040 */
+    margin: 0;
+  }
+  .cs-stats__arrow {
+    display: block;
+    position: absolute;
+    left: 52.31%;                                        /* 544 / 1040 */
+    top: 212px;
+    width: 8.67%;
+    height: auto;
+  }
+
+  .cs-quotes { flex-direction: row; gap: 20px; }
+  .cs-quote { width: 312px; }
+
+  .cs-roles { flex-direction: row; gap: 25px; }
+  .cs-role { flex: 1 1 0; gap: 15px; padding: 40px; }
+
+  /* Experiments: copy (405) with the result pinned to the bottom, media right */
+  .cs-panel { flex-direction: row; justify-content: space-between; align-items: stretch; }
+  .cs-panel__copy { width: 405px; flex: none; justify-content: space-between; gap: 40px; }
+  .cs-panel__text { gap: 20px; }
+
+  .cs-phones--tight { flex: none; }
+  .cs-phones--tight .cs-phone { flex: none; width: 228px; }
+  .cs-experiment--two { gap: 80px; }
+  .cs-phones--wide { flex: 1 1 0; gap: 40px; align-items: center; }
+
+  .cs-concept { align-items: flex-start; }
+  .cs-concept .cs-panel__text { width: 405px; flex: none; }
+  .cs-phone--concept { width: 280px; align-self: flex-start; }
+
+  /* Handoff collage at Figma positions, scaled with the column */
+  .cs-handoff { aspect-ratio: 1040 / 480; padding: 0; }
+  .cs-handoff__a,
+  .cs-handoff__b,
+  .cs-handoff__note { position: absolute; margin: 0; max-width: none; }
+  .cs-handoff__a    { left: 2.79%;  top: 4.23%;  width: 61.15%; }   /* 29, 20.3, 636 */
+  .cs-handoff__b    { left: 59.13%; top: 32.77%; width: 36.35%; }   /* 615, 157.3, 378 */
+  .cs-handoff__note { left: 66.54%; top: -0.4%;  width: 33.13%; }   /* 692, -1.9, 344.5 */
+
+  .cs-learning h3 { font-weight: 400; }
+
+  .cs-contact .contact__block { width: 442px; margin-inline: auto; }
+  .cs-contact .contact__links { margin-top: 85px; }
+}
+
+/* Reduced motion: videos stay on their poster with controls (case-study.js) */

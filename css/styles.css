@@ -637,7 +637,7 @@ html.scroll-lock { overflow: hidden; }
 .scroll-cue {
   position: fixed;
   z-index: 30;
-  left: calc(50% + 37.5px);
+  right: 25px;
   bottom: 19px;
   min-height: 44px;
   display: flex;
@@ -658,7 +658,7 @@ html.scroll-lock { overflow: hidden; }
 }
 
 @media (min-width: 768px) {
-  .scroll-cue { left: auto; right: 50px; bottom: 45px; }
+  .scroll-cue { right: 50px; bottom: 45px; }
   .scroll-cue__arrow { height: 10px; }
 }
 
