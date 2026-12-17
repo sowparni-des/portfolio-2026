@@ -374,8 +374,8 @@
   // glides gently right to left and stays put. Any touch, drag, wheel or key on
   // the row stops the glide, so the visitor is always in control.
   const ABOUT = {
-    glideDelayMs: 1000,   // after the heading has typed: the strip fades in (1s), then glides
-    glideMs: 3600,        // 30% quicker than the first version (5.2s)
+    glideDelayMs: 1250,   // after the heading has typed: the strip fades in (1.25s), then glides
+    glideMs: 4500,        // gentle glide (25% slower than the previous 3.6s)
   };
   let glided = false;
   function glideStrip() {
@@ -403,59 +403,87 @@
     }, ABOUT.glideDelayMs);
   }
 
-  // About heading types out like the loader, every time the slide arrives.
-  // The first time it finishes, the strip fades in and then glides.
-  const aboutTitle = about && about.querySelector('[data-typewriter]');
-  if (aboutTitle) {
+  /* Headings type out like the loader, every time their slide arrives -------
+     Each .slide-heading is split into letter spans once (screen readers get the
+     whole line as its label). On "slide:enter" the letters type in; when the
+     last one lands, the slide gets .is-typed (its content fades in, CSS) and a
+     "slide:typed" event. Leaving the slide resets it for next time. The hero
+     waits for the loader to finish. */
+  const pageReady = new Promise((resolve) => {
+    if (root.classList.contains('is-ready')) { resolve(); return; }
+    new MutationObserver((_, obs) => {
+      if (root.classList.contains('is-ready')) { obs.disconnect(); resolve(); }
+    }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  function splitIntoLetters(el) {
     const letters = [];
-    const split = (node) => {
+    const label = Array.from(el.childNodes).map((n) => n.textContent.trim()).filter(Boolean).join(' ');
+    const walk = (node) => {
       Array.from(node.childNodes).forEach((child) => {
         if (child.nodeType === Node.TEXT_NODE) {
           const frag = document.createDocumentFragment();
           Array.from(child.textContent).forEach((ch) => {
             const span = document.createElement('span');
             span.className = 'tw-letter';
+            span.setAttribute('aria-hidden', 'true');
             span.textContent = ch;
             frag.appendChild(span);
             letters.push(span);
           });
           child.replaceWith(frag);
         } else if (child.nodeType === Node.ELEMENT_NODE) {
-          split(child);
+          walk(child);
         }
       });
     };
-    // Spoken label: each line's text, joined with a space (the lines are separate elements)
-    const label = Array.from(aboutTitle.childNodes).map((n) => n.textContent.trim()).filter(Boolean).join(' ');
-    aboutTitle.setAttribute('aria-label', label);
-    split(aboutTitle);
-    aboutTitle.querySelectorAll('.tw-letter').forEach((l) => l.setAttribute('aria-hidden', 'true'));
-    aboutTitle.removeAttribute('data-typewriter');      // letters now control visibility
+    walk(el);
+    el.setAttribute('aria-label', label);
+    el.style.visibility = 'visible';                 // the letters control what shows now
+    return letters;
+  }
 
+  document.querySelectorAll('main .slide-heading').forEach((heading) => {
+    const host = heading.closest('.work-stage') || heading.closest('.slide');
+    if (!host) return;
+    const letters = splitIntoLetters(heading);
     let run = 0;
-    const typeTitle = async () => {
+
+    host.addEventListener('slide:enter', async () => {
       const mine = ++run;
       letters.forEach((l) => l.classList.remove('is-typed'));
+      host.classList.remove('is-typed');
+      await pageReady;
+      if (mine !== run) return;
       if (reduceMotion.matches) {
         letters.forEach((l) => l.classList.add('is-typed'));
       } else {
         await wait(150);
         for (const letter of letters) {
-          if (mine !== run) return;                     // left the slide mid-way
+          if (mine !== run) return;                  // left the slide mid-way
           letter.classList.add('is-typed');
           await wait(LOADER.typeStepMs + (Math.random() * 2 - 1) * LOADER.typeJitterMs);
         }
       }
       if (mine !== run) return;
-      if (!about.classList.contains('is-typed')) {
-        about.classList.add('is-typed');                // strip fades in (first visit)
-        glideStrip();                                   // then glides, once
-      }
-    };
-    about.addEventListener('slide:enter', typeTitle);
-    about.addEventListener('slide:leave', () => {
+      host.classList.add('is-typed');
+      host.dispatchEvent(new CustomEvent('slide:typed'));
+    });
+
+    host.addEventListener('slide:leave', () => {
       run += 1;
       letters.forEach((l) => l.classList.remove('is-typed'));
+      host.classList.remove('is-typed');
+    });
+  });
+
+  // About: the first time its heading finishes typing, the strip fades in
+  // (1.25s) and then glides. After that it stays where the visitor left it.
+  if (about) {
+    about.addEventListener('slide:typed', () => {
+      if (about.classList.contains('strip-shown')) return;
+      about.classList.add('strip-shown');
+      glideStrip();
     });
   }
 

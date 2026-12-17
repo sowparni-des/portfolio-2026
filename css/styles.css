@@ -212,54 +212,38 @@ a { text-decoration: underline; text-underline-offset: 0.15em; }
 html.is-loading,
 html.scroll-lock { overflow: hidden; }
 
-/* Slide headings: each time a slide arrives, its heading fades in from a blur
-   to crisp (js/main.js adds .is-here to the slide in view). The hero waits
-   for the loader to finish. Reduced motion: a plain fade, no blur. */
-:root {
-  --heading-blur: 8px;
-  --heading-ms: 800ms;
-}
+/* Slide headings: each time a slide arrives, its heading types out like the
+   loader (js/main.js splits it into letters and adds .is-typed to the slide
+   when the last letter lands). The hero waits for the loader to finish.
+   Then the rest of the slide fades in. Reduced motion: headings appear at once. */
+.js .slide-heading { visibility: hidden; }              /* until the letters take over */
+.js .slide-heading .tw-letter { visibility: hidden; }
+.js .slide-heading .tw-letter.is-typed { visibility: visible; }
 
-.js .slide-heading {
-  opacity: 0;
-  filter: blur(var(--heading-blur));
-  transition: opacity var(--heading-ms) var(--ease-out), filter var(--heading-ms) var(--ease-out);
-}
-
-.js.is-ready .is-here .slide-heading {
-  opacity: 1;
-  filter: blur(0);
-}
-
-/* Then the rest of the slide: content fades in once the heading is crisp */
-:root { --content-delay: calc(var(--heading-ms) + 50ms); --content-ms: 600ms; }   /* after the heading is fully crisp */
+:root { --content-delay: 150ms; --content-ms: 600ms; --stagger-ms: 180ms; }
 
 .js .slide-content {
   opacity: 0;
   transition: opacity 200ms linear;           /* leaving: fade out quickly, off screen anyway */
 }
 
-.js.is-ready .is-here .slide-content {
+.js.is-ready .is-typed .slide-content {
   opacity: 1;
   transition: opacity var(--content-ms) var(--ease-out) var(--content-delay);
+}
+
+/* Career: the four places appear one after another, top to bottom */
+.js.is-ready .is-typed .career__row.slide-content {
+  transition-delay: calc(var(--content-delay) + var(--i) * var(--stagger-ms));
 }
 
 /* Work: the case file waits for the intro text, but only when you arrive at
    the work section, not while the files sweep between stops */
 .js .work-stage .card__inner { opacity: 0; }
-.js.is-ready .work-stage.is-here .card__inner {
+.js.is-ready .work-stage.is-typed .card__inner {
   opacity: 1;
   transition: transform var(--duration-base) var(--ease-out),
               opacity var(--content-ms) var(--ease-out) var(--content-delay);
-}
-
-/* About heading types out like the loader (js/main.js), instead of the blur */
-.js .about__title[data-typewriter] { visibility: hidden; }
-.js .about__title .tw-letter { visibility: hidden; }
-.js .about__title .tw-letter.is-typed { visibility: visible; }
-
-@media (prefers-reduced-motion: reduce) {
-  .js .slide-heading { filter: none; }
 }
 
 /* 7. Loader (§6 Loader) --------------------------------------------------- */
@@ -673,7 +657,7 @@ html.scroll-lock { overflow: hidden; }
   clip-path: inset(0 100% 0 0);
 }
 
-.is-ready .is-here .hero__role::before {
+.is-ready .is-typed .hero__role::before {
   animation: highlighter-swipe var(--duration-slow) var(--ease-out) calc(var(--content-delay) + var(--content-ms)) forwards;
 }
 
@@ -1030,10 +1014,10 @@ html.scroll-lock { overflow: hidden; }
 .js .about__video,
 .js .about__labels { opacity: 0; }
 
-.about.is-typed .about__video,
-.about.is-typed .about__labels {
+.about.strip-shown .about__video,
+.about.strip-shown .about__labels {
   opacity: 1;
-  transition: opacity 1000ms var(--ease-out);
+  transition: opacity 1250ms var(--ease-out);     /* first visit only; then it stays */
 }
 
 /* The one-time right-to-left glide is done by scrolling the row (js/main.js),
@@ -1158,7 +1142,7 @@ html.scroll-lock { overflow: hidden; }
   white-space: nowrap;
 }
 
-.contact__title span { display: block; margin-left: 35px; }
+.contact__title-line { display: block; margin-left: 35px; }
 
 .contact__links {
   margin-top: clamp(40px, calc(100vh - 605px), 207px);
@@ -1202,8 +1186,7 @@ html.scroll-lock { overflow: hidden; }
 .contact__email,
 .contact__underline,
 .contact__action-label,
-.footer a,
-.card__button-label {
+.footer a {
   background: linear-gradient(var(--color-accent-lime), var(--color-accent-lime)) no-repeat left 55% / 0% 100%;
   transition: background-size var(--duration-slow) var(--ease-out);
   -webkit-box-decoration-break: clone;
@@ -1214,15 +1197,13 @@ html.scroll-lock { overflow: hidden; }
   .contact__main:hover .contact__email,
   .contact__resume:hover .contact__underline,
   .contact__action:hover .contact__action-label,
-  .footer a:hover,
-  .card:hover .card__button-label { background-size: 100% 100%; }
+  .footer a:hover { background-size: 100% 100%; }
 }
 
 .contact__main:focus-visible .contact__email,
 .contact__resume:focus-visible .contact__underline,
 .contact__action:focus-visible .contact__action-label,
-.footer a:focus-visible,
-.card:focus-visible .card__button-label { background-size: 100% 100%; }
+.footer a:focus-visible { background-size: 100% 100%; }
 .contact__resume .icon-external { width: 10px; height: 10px; margin-left: 3px; transform: translateY(1px); }
 
 .contact__action {
