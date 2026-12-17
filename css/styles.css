@@ -220,7 +220,7 @@ html.scroll-lock { overflow: hidden; }
 .js .slide-heading .tw-letter { visibility: hidden; }
 .js .slide-heading .tw-letter.is-typed { visibility: visible; }
 
-:root { --content-delay: 150ms; --content-ms: 600ms; }
+:root { --content-delay: 225ms; --content-ms: 600ms; }   /* gap after the heading's last letter */
 
 .js .slide-content {
   opacity: 0;
@@ -237,7 +237,9 @@ html.scroll-lock { overflow: hidden; }
    career rows, the Currently mark and the Contact links. --rise-after adds a
    small extra delay. Career's four places go one after another (cult, 10K,
    Heta Bhuta, Murb) with slightly uneven gaps, so they read as one movement. */
-:root { --rise: 8px; --rise-ms: 650ms; --rise-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+:root { --rise: 8px; --rise-ms: 650ms; --rise-ease: cubic-bezier(0.22, 1, 0.36, 1); --hero-intro-after: 350ms; }
+
+.hero__intro.rise { --rise-after: var(--hero-intro-after); }   /* doodle first, then the intro */
 
 .js .rise { transform: translateY(var(--rise)); }
 
@@ -672,7 +674,7 @@ html.scroll-lock { overflow: hidden; }
 }
 
 .is-ready .is-typed .hero__role::before {
-  animation: highlighter-swipe var(--duration-slow) var(--ease-out) calc(var(--content-delay) + 100ms + var(--rise-ms)) forwards;
+  animation: highlighter-swipe var(--duration-slow) var(--ease-out) calc(var(--content-delay) + var(--hero-intro-after) + var(--rise-ms)) forwards;
 }
 
 @keyframes highlighter-swipe {
