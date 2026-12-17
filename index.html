@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>sowparni :) product designer</title>
+  <meta name="description" content="sowparni harish, product designer for saas and consumer tech. i untangle messy problems for people.">
+
+  <!-- Favicons + share image (Figma section "Fav Icons and OG Image") -->
+  <link rel="icon" type="image/svg+xml" href="/Assets/Meta/Fav%20Icons/32%20x%2032.svg">
+  <meta property="og:title" content="sowparni :) product designer">
+  <meta property="og:description" content="product designer for saas and consumer tech. i untangle messy problems for people.">
+  <meta property="og:image" content="/Assets/Meta/OG%20Image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Preload the two main fonts (design.md §4) -->
+  <link rel="preload" href="/Assets/Fonts/Compagnon/Compagnon-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/Assets/Fonts/PlusJakartaSans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Step 2: loader overlay, fixed header + menu, fixed [ scroll ] cue go here -->
+
+  <main id="main">
+
+    <!-- 2. Hero -->
+    <section class="slide" id="hero" aria-label="intro">
+      <!-- STEP 1 PLACEHOLDER: type check. Replaced by the real hero in step 2. -->
+      <div class="placeholder">
+        <p class="placeholder__tag mono-s">step 1 · hero</p>
+        <p class="mono-l">hi! i’m <span class="hero-name">sowparni</span> o/,</p>
+        <p class="mono-title-l">600K+</p>
+        <p class="mono-title-s text-red">CULT.FIT WEBSITE</p>
+        <p class="mono-l">mono-l · product designer</p>
+        <p class="mono-m">mono-m · [ scroll ]</p>
+        <p class="mono-s text-secondary">mono-s · ROLE · TIMELINE</p>
+        <p class="mono-xs">mono-xs · made with claude &lt;3</p>
+        <p class="sans-home-s text-secondary">sans-home-s · [live] [2026]</p>
+        <p class="sans-home-l">[ ] <b class="sans-home-l-bold">₹31L+</b> | incremental monthly revenue</p>
+        <p class="sans-title">sans-title</p>
+        <p class="sans-body-s text-secondary">sans-body-s · body copy at 70% ink</p>
+      </div>
+    </section>
+
+    <!-- 3. Work: three project cards. Step 4 turns this into one pinned stage. -->
+    <div class="work-stage" id="work">
+      <section class="slide slide--card" id="work-cult-fit" aria-label="cult.fit case study">
+        <p class="placeholder mono-l">step 1 · work / cult.fit</p>
+      </section>
+      <section class="slide slide--card" id="work-hey-elsa" aria-label="hey elsa case study">
+        <p class="placeholder mono-l">step 1 · work / hey elsa</p>
+      </section>
+      <section class="slide slide--card" id="work-jimini-ai" aria-label="jimini ai case study">
+        <p class="placeholder mono-l">step 1 · work / jimini ai</p>
+      </section>
+    </div>
+
+    <!-- 8. Side Quests: hidden in v1 (design.md §2). js/main.js shows it when SHOW_SIDE_QUESTS = true. -->
+    <section class="slide" id="side-quests" aria-label="side quests" hidden data-flag="side-quests">
+      <p class="placeholder mono-l">step 1 · side quests (hidden)</p>
+    </section>
+
+    <!-- 4. About: "all the people i've been" (Figma frame "Skills") -->
+    <section class="slide" id="about" aria-label="about">
+      <p class="placeholder mono-l">step 1 · about</p>
+    </section>
+
+    <!-- 5. Career -->
+    <section class="slide" id="career" aria-label="career">
+      <p class="placeholder mono-l">step 1 · career</p>
+    </section>
+
+    <!-- 6. Currently -->
+    <section class="slide" id="currently" aria-label="currently">
+      <p class="placeholder mono-l">step 1 · currently</p>
+    </section>
+
+    <!-- 7. Contact + footer (Figma frame "Footer") -->
+    <section class="slide slide--last" id="contact" aria-label="contact">
+      <p class="placeholder mono-l">step 1 · contact + footer</p>
+    </section>
+
+  </main>
+</body>
+</html>
