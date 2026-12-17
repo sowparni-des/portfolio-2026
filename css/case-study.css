@@ -436,21 +436,27 @@
 .cs-sub > h3 { font-weight: 400; }
 .cs-findings { display: flex; flex-direction: column; gap: 25px; }
 
-/* Top block: hero video, then the details */
-.cs-hero + .cs-top { margin-top: 15px; }
-.cs-top { display: flex; flex-direction: column; gap: 50px; }
-.cs-top__media,
+/* Top block. Mobile (Figma): portrait hero, details, prototype link, overview.
+   Desktop (like Cult): wide hero, then overview beside the details. */
+.cs-hero__media--elsa { aspect-ratio: 1080 / 1350; }
+.cs-hero__media--elsa .cs-video--fill { object-position: 50% 62%; }   /* keeps the phone and mascot in the wide crop */
+
+.cs-summary--elsa { display: flex; flex-direction: column; gap: 0; margin-top: 50px; margin-bottom: 50px; }
+.cs-summary--elsa .cs-meta { order: 1; gap: 15px; }
+.cs-summary--elsa .cs-linkbar { order: 2; }
+.cs-summary--elsa .cs-overview { order: 3; }
+.cs-overview { display: flex; flex-direction: column; gap: 5px; }
+.cs-overview__lead { font-weight: 400; }
+.cs-overview__body { margin-top: 5px; color: var(--color-ink-secondary); }
+
 .cs-square,
 .cs-portrait {
   position: relative;
   overflow: hidden;
   background: var(--color-paper-cream);
 }
-.cs-top__media,
 .cs-portrait { aspect-ratio: 1080 / 1350; }
 .cs-square { aspect-ratio: 1; }
-.cs-top .cs-meta { gap: 15px; }
-.cs-top + .cs-linkbar { margin-top: 50px; }
 
 /* Split sections: stacked on mobile in Figma order */
 .cs-split { display: flex; flex-direction: column; gap: 10px; }
@@ -556,21 +562,30 @@
   .cs-findings { gap: 40px; }
   .cs-sub { gap: 15px; }
 
-  /* Top: video beside the details */
-  .cs-hero + .cs-top { margin-top: 30px; }
-  .cs-top { display: grid; grid-template-columns: minmax(0, 510fr) minmax(0, 450fr); gap: 80px; align-items: start; }
-  .cs-top .cs-meta { gap: 25px; }
+  /* Top: wide hero (same frame as Cult), then overview beside the details,
+     same columns and sizes as the Cult summary */
+  .cs-hero__media--elsa { aspect-ratio: 1040 / 631; }
+  .cs-summary--elsa {
+    display: grid;
+    grid-template-columns: minmax(0, 650fr) minmax(0, 310fr);
+    grid-template-areas: "overview meta" "link link";
+    column-gap: 80px;
+    row-gap: 0;
+    margin-bottom: 0;
+  }
+  .cs-summary--elsa .cs-overview { grid-area: overview; }
+  .cs-summary--elsa .cs-meta { grid-area: meta; gap: 25px; }
+  .cs-summary--elsa .cs-linkbar { grid-area: link; }
+  .cs-overview__lead,
+  .cs-overview__body { font-size: 1.25rem; color: var(--color-ink-default); }   /* Cult overview: 20px */
+  .cs-overview__body { margin-top: 5px; }
 
-  /* Challenge: copy left, doodle right */
-  .cs-split { display: grid; column-gap: 80px; row-gap: 15px; align-items: center; }
-  #challenge { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); }
+  /* Challenge and solution: copy first, then the picture at full width */
+  .cs-split { gap: 15px; }
   #challenge .cs-split__text { display: flex; flex-direction: column; gap: 15px; }
-  #challenge .cs-challenge-art { order: 0; }
-
-  /* Solution: heading across, square demo left, copy right */
-  #solution { grid-template-columns: minmax(0, 510fr) minmax(0, 450fr); align-items: start; row-gap: 30px; }
-  #solution .cs-split__head { grid-column: 1 / -1; }
+  #challenge .cs-challenge-art { order: 1; margin-top: 15px; }
   #solution .cs-split__text { gap: 15px; }
+  #solution .cs-square { order: 1; margin-top: 15px; }
   .cs-metrics { margin-top: 15px; justify-content: flex-start; gap: 60px; }
   .cs-metric dd { font-size: 1rem; }
   .cs-metric--a { width: 200px; }
