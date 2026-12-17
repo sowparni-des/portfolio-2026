@@ -3,7 +3,8 @@
    One stylesheet (design.md §11). Mobile-first; desktop at min-width 768px.
    Sections: 1 fonts · 2 tokens · 3 reset · 4 base · 5 type styles
              6 layout (snap slides) · 7 loader · 8 header & menus
-             9 scroll cue · 10 hero · 11 utilities · 12 placeholders
+             9 scroll cue · 10 hero · 11 utilities · 12 work cards · 13 about
+             14 career · 15 currently · 16 contact + footer · 17 placeholders
    ========================================================================== */
 
 /* 1. Fonts ---------------------------------------------------------------- */
@@ -670,7 +671,485 @@ html.scroll-lock { overflow: hidden; }
   }
 }
 
-/* 12. PLACEHOLDERS: delete as each section is built ----------------------- */
+/* 12. Work: project cards (§6 Work) --------------------------------------- */
+/* Each card is built in Figma's desktop units (a 514×619 box) and scaled by
+   --u: 1px on desktop, 0.74px on mobile (the mobile frames are the desktop card
+   at 74%). On screens shorter or narrower than the Figma frames, js/main.js sets
+   --card-fit (< 1) and the whole card, text included, scales down to fit.
+   Layers are placed by their centre (--cx, --cy) and size (--w, --h), rotated by --r. */
+
+.work-slide {
+  --u: 0.74px;
+  --card-dx: -0.68;      /* card centre, from screen centre, in units */
+  --card-dy: 61.8;
+  --intro-dx: -84.46;
+  --intro-dy: -370.27;
+  --button-cx: 327.3;    /* mobile button sits a little left, with a bigger tape */
+  --tape-w: 294.6;
+  --tape-h: 67.6;
+}
+
+.work-slide__intro {
+  position: absolute;
+  left: calc(50% + var(--intro-dx) * var(--u) * var(--card-fit, 1));
+  top: calc(50% + var(--intro-dy) * var(--u) * var(--card-fit, 1));
+  width: 9.9em;
+}
+
+.card {
+  position: absolute;
+  display: block;
+  left: calc(50% + var(--card-dx) * var(--u) * var(--card-fit, 1) - 257 * var(--u));
+  top: calc(50% + var(--card-dy) * var(--u) * var(--card-fit, 1) - 309.5 * var(--u));
+  width: calc(514 * var(--u));
+  height: calc(619 * var(--u));
+  transform: scale(var(--card-fit, 1));
+  color: var(--color-ink-default);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:focus-visible { outline-offset: 8px; }
+
+.card__inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 60%;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.card__layer {
+  position: absolute;
+  display: block;
+  left: calc(var(--cx) * var(--u));
+  top: calc(var(--cy) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+}
+
+/* Vertical tab tags on the folder */
+.card__tags {
+  width: auto;
+  height: auto;
+  white-space: nowrap;
+  color: var(--color-ink-secondary);
+}
+
+/* Impact note: coloured paper with grain, metrics as live text */
+.card__note--impact {
+  background: var(--note-colour) url('/Assets/Cards/Universal/Note%20Grain.png') 0 0 / 256px 256px;  /* soft grain, tuned to Figma */
+  box-shadow: calc(-2 * var(--u)) calc(2 * var(--u)) calc(1 * var(--u)) rgba(0, 0, 0, 0.15);
+}
+
+.card--cult   { --note-colour: var(--color-paper-blue);  --m-left: 23.22; --m-right: 10.89; --m-top: 43.15; }
+.card--elsa   { --note-colour: var(--color-paper-cream); --m-left: 19.46; --m-right: -2.6;  --m-top: 41.98; }
+.card--jimini { --note-colour: var(--color-paper-blue);  --m-left: 16.13; --m-right: 2.58;  --m-top: 44.6; }
+
+.card__metrics {
+  position: absolute;
+  left: calc(var(--m-left) * var(--u));
+  width: calc((264.975 - var(--m-left) - var(--m-right)) * 0.97 * var(--u));  /* Figma's text box is ~97% of the gap */
+  top: calc(var(--m-top) * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  list-style: none;
+  transform: rotate(5.11deg);      /* text sits almost level on the tilted note */
+  transform-origin: 0 0;
+}
+
+/* Title note: white paper, logo, red title, meta */
+.card__note--title {
+  left: calc(var(--note-cx, var(--cx)) * var(--u));
+  width: calc(var(--note-w, var(--w)) * var(--u));
+  background: var(--color-paper-white);
+  box-shadow: calc(-1 * var(--u)) calc(2 * var(--u)) calc(1 * var(--u)) rgba(0, 0, 0, 0.1);
+}
+
+.card__logo {
+  position: absolute;
+  left: calc(143.42 * var(--u));
+  top: calc(25.45 * var(--u));
+  width: calc(42 * var(--u));
+  height: calc(44 * var(--u));
+  max-width: none;
+}
+
+.card__title-block {
+  position: absolute;
+  left: calc(var(--note-tx, var(--tx)) * var(--u));
+  top: calc(var(--ty) * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(15 * var(--u));
+}
+
+.card__title { display: block; width: var(--tw); color: var(--color-accent-red); text-transform: uppercase; }
+.card__meta { display: block; color: var(--color-ink-secondary); white-space: nowrap; }
+
+/* "read case study - >" on red tape */
+.card__button {
+  left: calc(var(--button-cx, var(--cx)) * var(--u));
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  isolation: isolate;
+}
+
+.card__button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--tape-w, 263) * var(--u));
+  height: calc(var(--tape-h, 59) * var(--u));
+  transform: translate(calc(-50% + var(--tape-dx) * var(--u)), calc(-50% + var(--tape-dy) * var(--u))) rotate(var(--tape-r));
+  background: url('/Assets/Cards/Universal/Tape%20Background.png') no-repeat center / 100% 100%;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.card__button-label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Hover / press: the file lifts and tilts, the tape shifts (§6 Work, proposed) */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card__inner { transform: translateY(calc(-6 * var(--u))) rotate(-1.2deg); }
+  .card:hover .card__button::before {
+    transform: translate(calc(-50% + (var(--tape-dx) + 3) * var(--u)), calc(-50% + (var(--tape-dy) - 2) * var(--u))) rotate(calc(var(--tape-r) - 1deg));
+  }
+}
+
+.card:active .card__inner,
+.card:focus-visible .card__inner { transform: translateY(calc(-6 * var(--u))) rotate(-1.2deg); }
+
+/* Mobile-only title-note tweaks from the Figma mobile frames (longer titles) */
+.card--elsa   { --note-w-m: 243.6; --note-cx-m: 325.5; --note-tx-m: 9.9; }
+.card--jimini { --note-w-m: 248.3; --note-cx-m: 315.1; --note-tx-m: 12.6; }
+
+@media (max-width: 767px) {
+  .card--elsa,
+  .card--jimini { --note-w: var(--note-w-m); --note-cx: var(--note-cx-m); --note-tx: var(--note-tx-m); }
+}
+
+@media (min-width: 768px) {
+  .work-slide {
+    --u: 1px;
+    --card-dx: 116;
+    --card-dy: 35.5;
+    --intro-dx: -544;
+    --intro-dy: -138;
+    --button-cx: initial;
+    --tape-w: 263;
+    --tape-h: 59;
+  }
+
+  .work-slide__intro { width: 11.7em; }
+}
+
+/* 13. About: "all the people I've been" (§6 About) ------------------------ */
+
+.about__title {
+  position: absolute;
+  left: calc(50% - 149.5px);
+  top: calc(50% - 142px);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.about__title span { display: block; margin-left: 41px; }
+
+/* Horizontal scroller: swipe, drag (desktop) or arrow keys */
+.about__scroller {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42.7%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+
+.about__scroller::-webkit-scrollbar { display: none; }
+
+.about__scroller.is-dragging { cursor: grabbing; user-select: none; }
+
+.about__track {
+  display: flex;
+  width: max-content;
+  padding-left: 43.7vw;
+}
+
+.about__track::after {          /* breathing room after the last window */
+  content: '';
+  flex: 0 0 var(--margin-page);
+}
+
+.about__strip {
+  position: relative;
+  flex: none;
+  width: 129.6vw;
+  transition: transform 1.2s var(--ease-out), opacity 0.6s var(--ease-out);
+}
+
+/* One-time entrance: slides in from the left, then stays put */
+.js .about__strip { transform: translateX(-35vw); opacity: 0; }
+.js .about.is-in .about__strip { transform: none; opacity: 1; }
+
+.about__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  /* The video's off-white background lifts to pure white, then multiplies
+     onto the page, so no box shows behind the windows in any browser. */
+  filter: brightness(1.12);
+  mix-blend-mode: multiply;
+}
+
+.about__labels { list-style: none; }
+
+.about__label {
+  position: absolute;
+  top: 78%;
+  left: var(--x-m);
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.625rem;   /* Mobile/Mono XS */
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about__scroller { cursor: grab; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .about__strip { transform: none; opacity: 1; }   /* no entrance slide */
+}
+
+@media (min-width: 768px) {
+  .about__title { left: calc(50% - 323px); top: calc(50% - 183px); }
+  .about__scroller { top: 34.2%; }
+  .about__track { padding-left: 53.75vw; }
+  .about__strip { width: 83.33vw; }
+  .about__label { left: var(--x-d); font-size: 0.875rem; }   /* Desktop/Mono S */
+}
+
+/* 14. Career: "the places that shaped me." (§6 Career) -------------------- */
+
+.career__title {
+  position: absolute;
+  left: calc(50% - 114.5px);
+  top: calc(50% - 241px);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.career__list {
+  list-style: none;
+}
+
+.career__row {
+  position: absolute;
+  left: 20px;
+  top: calc(50% - 80px + var(--i) * 66px);
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 10px;
+  white-space: nowrap;
+}
+
+.career__marker { grid-row: 1; grid-column: 1; font-size: 1rem; }
+.career__name   { grid-row: 1; grid-column: 2; }
+.career__role   { grid-row: 2; grid-column: 2; }
+
+@media (min-width: 768px) {
+  .career__title { left: calc(50% - 276px); top: calc(50% - 178px); }
+
+  .career__row {
+    left: calc(50% + var(--dx));
+    top: calc(50% + var(--dy));
+    column-gap: 0.6em;            /* one character, as in "[ ] CULT.FIT" */
+    font-size: 1.25rem;
+  }
+
+  .career__marker { font-size: 1.25rem; }
+  .career__role   { margin-top: 2px; }
+}
+
+/* 15. Currently (§6 Currently) -------------------------------------------- */
+
+.currently__text {
+  position: absolute;
+  left: calc(50% - 86.5px);
+  top: calc(50% - 131px);
+  width: 15.3em;
+  font-weight: 400;
+}
+
+.currently__mark {
+  position: absolute;
+  left: calc(50% + 30.5px);
+  top: calc(50% - 49px);
+  width: 49px;
+  height: 49px;
+}
+
+@media (min-width: 768px) {
+  .currently__text { left: calc(50% + 34px); top: calc(50% - 156px); width: 15.35em; }
+  .currently__mark { left: calc(50% + 77px); top: calc(50% - 87px); width: 77px; height: 77px; }
+}
+
+/* 16. Contact + footer (§6 Contact & footer) ------------------------------ */
+
+.contact__block {
+  position: absolute;
+  left: var(--margin-page);
+  right: var(--margin-page);
+  top: calc(50% - 135px);
+}
+
+.contact__title {
+  margin-left: 58px;              /* Figma mobile: title starts 73px in */
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.contact__title span { display: block; margin-left: 35px; }
+
+.contact__links {
+  margin-top: clamp(40px, calc(100vh - 605px), 207px);
+}
+
+@supports (height: 100svh) {
+  .contact__links { margin-top: clamp(40px, calc(100svh - 605px), 207px); }
+}
+
+.contact__row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-10);
+  padding-bottom: var(--space-20);
+  margin-bottom: var(--space-20);
+  border-bottom: 1px dashed var(--color-ink-default);
+}
+
+.contact__main {
+  position: relative;
+  font-size: 0.875rem;          /* Figma mobile: 14px; desktop: 20px */
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.contact__main:hover .contact__email,
+a.contact__main:focus-visible .contact__email { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.contact__underline,
+.contact__action-label,
+.footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.contact__resume { display: inline-flex; align-items: center; }
+.contact__resume .icon-external { width: 10px; height: 10px; margin-left: 3px; transform: translateY(1px); }
+
+.contact__action {
+  position: relative;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Bigger tap targets (44px) without changing the row spacing */
+.contact__main::after,
+.contact__action::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
+}
+
+.contact__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.contact__social {
+  display: flex;
+  list-style: none;
+}
+
+.contact__icon {
+  display: flex;
+  align-items: center;
+  width: 34px;
+  height: 44px;
+}
+
+.contact__icon img { width: 24px; height: 24px; }
+.contact__icon img[src*="X%20Icon"] { width: 20px; height: 20px; margin-left: 2px; }
+
+.footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--space-10) var(--margin-page) calc(var(--space-10) + env(safe-area-inset-bottom, 0px));
+  background: var(--color-bg-menu);
+  border-top: 1px dashed var(--color-ink-default);
+}
+
+.footer__name { font-size: 0.875rem; }    /* Mobile/Mono M */
+
+.footer__credits {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-10);
+  font-size: 0.625rem;                     /* 10px in both Figma frames */
+}
+
+@media (min-width: 768px) {
+  .contact__block {
+    left: 50%;
+    right: auto;
+    width: 442px;
+    top: calc(50% - 150px);
+    transform: translateX(-50%);
+  }
+
+  .contact__title { width: max-content; margin-inline: auto; }
+  .contact__links { margin-top: 85px; }
+  .contact__main { font-size: 1.25rem; }
+  .contact__resume .icon-external { width: 14px; height: 14px; margin-left: 5px; transform: translateY(2px); }
+
+  .footer {
+    gap: 6px;
+    padding: 6px var(--margin-page) calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer__name { font-size: 1rem; }      /* Desktop/Mono M */
+}
+
+/* 17. PLACEHOLDERS: delete as each section is built ----------------------- */
 
 .slide:has(> .placeholder) {
   display: grid;

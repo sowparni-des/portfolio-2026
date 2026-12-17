@@ -26,6 +26,7 @@
     (function () {
       var LOADER_MEMORY = 'session';
       var root = document.documentElement;
+      root.classList.add('js');
       root.setAttribute('data-loader-memory', LOADER_MEMORY);
       var seen = false;
       try {
@@ -142,14 +143,102 @@
 
     <!-- 3. Work: three project cards. Step 4 turns this into one pinned stage. -->
     <div class="work-stage" id="work">
-      <section class="slide slide--card" id="work-cult-fit" aria-label="cult.fit case study">
-        <p class="placeholder mono-l">step 3 · work / cult.fit</p>
+      <section class="slide slide--card work-slide" id="work-cult-fit" aria-label="redesigning cult.fit’s website case study">
+        <p class="work-slide__intro mono-l">here’s some work i’m proud of!</p>
+        <a class="card card--cult" href="/work/cult-fit" aria-label="redesigning cult.fit’s website: read case study">
+          <span class="card__inner" aria-hidden="true">
+          <img class="card__layer card__paper" style="--cx:257.5;--cy:327.5;--w:474;--h:557" src="/Assets/Cards/Cult/Back%20Paper.svg" alt="">
+          <span class="card__layer card__tags mono-xs" style="--cx:32.5;--cy:298.7;--w:0;--h:0;--r:-88.53deg">[web design] [D2C growth]</span>
+          <img class="card__layer card__paper" style="--cx:272.5;--cy:324;--w:413;--h:573" src="/Assets/Cards/Cult/Middle%20Paper.svg" alt="">
+          <img class="card__layer card__artifact" style="--cx:213.58;--cy:384.46;--w:305.155;--h:436.929" src="/Assets/Cards/Cult/Project%20Artifact%2001.png" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:132.56;--cy:209.08;--w:199.121;--h:284.164" src="/Assets/Cards/Cult/Project%20Artifact%2002.png" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:248.0;--cy:101.0;--w:325.404;--h:182.275" src="/Assets/Cards/Cult/Project%20Artifact%2003.png" alt="" loading="lazy">
+          <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Cult/Front%20Paper.svg" alt="">
+          <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Universal/Paper%20Ruling.svg" alt="">
+          <span class="card__layer card__note card__note--impact" style="--cx:237.02;--cy:414.3;--w:264.975;--h:208;--r:-5.22deg">
+            <ul class="card__metrics sans-home-l" role="list">
+              <li><span aria-hidden="true">[&nbsp;&nbsp;]</span> <b class="sans-home-l-bold">₹31L+</b> | incremental monthly revenue</li>
+              <li><span aria-hidden="true">[&nbsp;&nbsp;]</span> <b class="sans-home-l-bold">3x</b> | lead generation</li>
+            </ul>
+          </span>
+          <span class="card__layer card__note card__note--title" style="--cx:329.36;--cy:187.78;--w:212;--h:279;--r:1.81deg">
+              <img class="card__logo" src="/Assets/Cards/Cult/Cult%20Logo%20Note.svg" width="42" height="44" alt="">
+            <span class="card__title-block" style="--tx:20.61;--ty:99.4;--tw:6.2em">
+              <span class="card__title mono-title-s">REDESIGNING<br>CULT.FIT’S<br>WEBSITE</span>
+              <span class="card__meta sans-home-s">[live]&nbsp;&nbsp;[2026]</span>
+            </span>
+          </span>
+          <img class="card__layer card__clip" style="--cx:127.5;--cy:334.5;--w:79;--h:65" src="/Assets/Cards/Universal/Paperclip.png" alt="">
+          <img class="card__layer card__clip" style="--cx:273.5;--cy:76.5;--w:77;--h:111" src="/Assets/Cards/Universal/Binder%20Clip.png" alt="">
+          <span class="card__layer card__button mono-l" style="--cx:341.02;--cy:506;--w:248;--h:44;--tape-r:0deg;--tape-dx:0.48;--tape-dy:-0.5">
+            <span><span class="card__button-label">read case study</span> - &gt;</span>
+          </span>
+          </span>
+        </a>
       </section>
-      <section class="slide slide--card" id="work-hey-elsa" aria-label="hey elsa case study">
-        <p class="placeholder mono-l">step 3 · work / hey elsa</p>
+      <section class="slide slide--card work-slide" id="work-hey-elsa" aria-label="hey elsa: a motion-driven onboarding case study">
+        <p class="work-slide__intro mono-l" aria-hidden="true">here’s some work i’m proud of!</p>
+        <a class="card card--elsa" href="/work/hey-elsa" aria-label="hey elsa: a motion-driven onboarding: read case study">
+          <span class="card__inner" aria-hidden="true">
+          <img class="card__layer card__paper" style="--cx:257.5;--cy:327.5;--w:474;--h:557" src="/Assets/Cards/Elsa/Back%20Paper.svg" alt="">
+          <span class="card__layer card__tags mono-xs" style="--cx:33.32;--cy:335.17;--w:0;--h:0;--r:-88.53deg">[onboarding] [interaction design]</span>
+          <img class="card__layer card__paper" style="--cx:268.5;--cy:324;--w:413;--h:568" src="/Assets/Cards/Elsa/Middle%20Paper.svg" alt="">
+          <img class="card__layer card__artifact" style="--cx:126.28;--cy:168.37;--w:152.744;--h:219.073" src="/Assets/Cards/Elsa/Project%20Artifact%2001.png" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:172.91;--cy:422.11;--w:197.817;--h:378.225" src="/Assets/Cards/Elsa/Project%20Artifact%2002.png" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:364.45;--cy:84.68;--w:203.398;--h:117.525" src="/Assets/Cards/Elsa/Project%20Artifact%2003.png" alt="" loading="lazy">
+          <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Elsa/Front%20Paper.svg" alt="">
+          <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Universal/Paper%20Ruling.svg" alt="">
+          <span class="card__layer card__note card__note--impact" style="--cx:237.02;--cy:414.3;--w:264.975;--h:208;--r:-5.22deg">
+            <ul class="card__metrics sans-home-l" role="list">
+              <li><span aria-hidden="true">[&nbsp;&nbsp;]</span> <b class="sans-home-l-bold">&lt;4 mins</b> | to complete onboarding</li>
+              <li><span aria-hidden="true">[&nbsp;&nbsp;]</span> <b class="sans-home-l-bold">3x</b> | faster understanding of basic crypto concepts (expected)</li>
+            </ul>
+          </span>
+          <span class="card__layer card__note card__note--title" style="--cx:321.87;--cy:187.55;--w:236.531;--h:279;--r:1.81deg">
+            <span class="card__title-block" style="--tx:12.61;--ty:99.65;--tw:8.4em">
+              <span class="card__title mono-title-s">Hey Elsa:<br>A MOTION-DRIVEN ONBOARDING</span>
+              <span class="card__meta sans-home-s">[personal project]</span>
+            </span>
+          </span>
+          <img class="card__layer card__clip" style="--cx:127.5;--cy:334.5;--w:79;--h:65" src="/Assets/Cards/Universal/Paperclip.png" alt="">
+          <img class="card__layer card__clip" style="--cx:273.5;--cy:76.5;--w:77;--h:111" src="/Assets/Cards/Universal/Binder%20Clip.png" alt="">
+          <span class="card__layer card__button mono-l" style="--cx:341.02;--cy:513;--w:248;--h:44;--tape-r:-2.04deg;--tape-dx:-2.52;--tape-dy:1.5">
+            <span><span class="card__button-label">read case study</span> - &gt;</span>
+          </span>
+          </span>
+        </a>
       </section>
-      <section class="slide slide--card" id="work-jimini-ai" aria-label="jimini ai case study">
-        <p class="placeholder mono-l">step 3 · work / jimini ai</p>
+      <section class="slide slide--card work-slide" id="work-jimini-ai" aria-label="jimini ai: legal co-pilot case study">
+        <p class="work-slide__intro mono-l" aria-hidden="true">here’s some work i’m proud of!</p>
+        <a class="card card--jimini" href="/work/jimini-ai" aria-label="jimini ai: legal co-pilot: read case study">
+          <span class="card__inner" aria-hidden="true">
+          <img class="card__layer card__paper" style="--cx:257.5;--cy:327.5;--w:474;--h:557" src="/Assets/Cards/Jimini/Back%20Paper.svg" alt="">
+          <span class="card__layer card__tags mono-xs" style="--cx:33.72;--cy:346.68;--w:0;--h:0;--r:-88.53deg">[AI co-pilot] [privacy &amp; security UX]</span>
+          <img class="card__layer card__paper" style="--cx:270.5;--cy:318.5;--w:423;--h:557" src="/Assets/Cards/Jimini/Middle%20Paper.svg" alt="">
+          <img class="card__layer card__artifact" style="--cx:235.5;--cy:341.66;--w:345;--h:537.319" src="/Assets/Cards/Jimini/Artifact%201.png" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:226.5;--cy:191.25;--w:376.234;--h:330.095" src="/Assets/Cards/Jimini/Artifact%202.png" alt="" loading="lazy">
+          <img class="card__layer card__artifact" style="--cx:280.5;--cy:143.67;--w:345;--h:221.344" src="/Assets/Cards/Jimini/Artifact%203.png" alt="" loading="lazy">
+          <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Jimini/Front%20Paper.svg" alt="">
+          <img class="card__layer card__paper" style="--cx:283;--cy:324.5;--w:423;--h:563" src="/Assets/Cards/Universal/Paper%20Ruling.svg" alt="">
+          <span class="card__layer card__note card__note--impact" style="--cx:237.02;--cy:414.3;--w:264.975;--h:208;--r:-5.22deg">
+            <ul class="card__metrics sans-home-l" role="list">
+              <li><span aria-hidden="true">[&nbsp;&nbsp;]</span> <b class="sans-home-l-bold">2x</b> | faster to find documents (expected)</li>
+              <li><span aria-hidden="true">[&nbsp;&nbsp;]</span> <b class="sans-home-l-bold">&lt;3s</b> | to find key privacy features</li>
+            </ul>
+          </span>
+          <span class="card__layer card__note card__note--title" style="--cx:321.87;--cy:187.55;--w:236.531;--h:279;--r:1.81deg">
+            <span class="card__title-block" style="--tx:12.61;--ty:99.65;--tw:8.33em">
+              <span class="card__title mono-title-s">Jimini AI:<br>LEGAL CO-PILOT</span>
+              <span class="card__meta sans-home-s">[personal project]</span>
+            </span>
+          </span>
+          <img class="card__layer card__clip" style="--cx:127.5;--cy:334.5;--w:79;--h:65" src="/Assets/Cards/Universal/Paperclip.png" alt="">
+          <img class="card__layer card__clip" style="--cx:273.5;--cy:76.5;--w:77;--h:111" src="/Assets/Cards/Universal/Binder%20Clip.png" alt="">
+          <span class="card__layer card__button mono-l" style="--cx:341.02;--cy:513;--w:248;--h:44;--tape-r:2.67deg;--tape-dx:-2.52;--tape-dy:2.5">
+            <span><span class="card__button-label">read case study</span> - &gt;</span>
+          </span>
+          </span>
+        </a>
       </section>
     </div>
 
@@ -159,23 +248,87 @@
     </section>
 
     <!-- 4. About: "all the people i've been" (Figma frame "Skills") -->
-    <section class="slide" id="about" aria-label="about">
-      <p class="placeholder mono-l">step 3 · about</p>
+    <section class="slide about" id="about" aria-labelledby="about-title">
+      <h2 class="about__title mono-l" id="about-title">all the people I’ve been,<span>and the ones I still am.</span></h2>
+      <div class="about__scroller" tabindex="0" role="region" aria-label="the people I’ve been: scroll sideways to see all six">
+        <div class="about__track">
+          <div class="about__strip">
+          <video class="about__video" muted loop playsinline preload="none" poster="/Assets/Home%20Doodles/People%20Ive%20Been%20Doodles%20Poster.webp" aria-hidden="true" width="4096" height="1004">
+            <source src="/Assets/Home%20Doodles/People_I%E2%80%99ve_Been_Doodles_Animation.MP4" type="video/mp4">
+          </video>
+          <ul class="about__labels mono-s" role="list">
+            <li class="about__label" style="--x-m:9.1%;--x-d:9.3%">motion<br>designer</li>
+            <li class="about__label" style="--x-m:25.3%;--x-d:25.3%">graphic<br>designer</li>
+            <li class="about__label" style="--x-m:42.0%;--x-d:42.2%">video<br>editor</li>
+            <li class="about__label" style="--x-m:56.6%;--x-d:57.9%">spidey<br>lover</li>
+            <li class="about__label" style="--x-m:74.5%;--x-d:74.8%">TTRPG<br>enthusiast</li>
+            <li class="about__label" style="--x-m:91.6%;--x-d:91.3%">product<br>designer</li>
+          </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 5. Career -->
-    <section class="slide" id="career" aria-label="career">
-      <p class="placeholder mono-l">step 3 · career</p>
+    <section class="slide career" id="career" aria-labelledby="career-title">
+      <h2 class="career__title mono-l" id="career-title">the places that shaped me.</h2>
+      <ul class="career__list" role="list">
+        <li class="career__row" style="--i:0;--dx:-131px;--dy:95px">
+          <span class="career__marker" aria-hidden="true">[ ]</span>
+          <span class="career__name mono-l">CULT.FIT (2026)</span>
+          <span class="career__role mono-m">product design intern</span>
+        </li>
+        <li class="career__row" style="--i:1;--dx:231px;--dy:95px">
+          <span class="career__marker" aria-hidden="true">[ ]</span>
+          <span class="career__name mono-l">10K DESIGNERS</span>
+          <span class="career__role mono-m">product design learner</span>
+        </li>
+        <li class="career__row" style="--i:2;--dx:-59px;--dy:170px">
+          <span class="career__marker" aria-hidden="true">[ ]</span>
+          <span class="career__name mono-l">HETA BHUTA DESIGN STUDIO</span>
+          <span class="career__role mono-m">junior motion &amp; graphic designer</span>
+        </li>
+        <li class="career__row" style="--i:3;--dx:408px;--dy:170px">
+          <span class="career__marker" aria-hidden="true">[ ]</span>
+          <span class="career__name mono-l">STUDIO MURB</span>
+          <span class="career__role mono-m">animation intern</span>
+        </li>
+      </ul>
     </section>
 
     <!-- 6. Currently -->
-    <section class="slide" id="currently" aria-label="currently">
-      <p class="placeholder mono-l">step 3 · currently</p>
+    <section class="slide currently" id="currently" aria-labelledby="currently-title">
+      <h2 class="currently__text mono-l" id="currently-title">and now, i’m experimenting with claude :)</h2>
+      <img class="currently__mark" src="/Assets/Home%20Doodles/Claude%20Logo.png" width="77" height="77" alt="" loading="lazy">
     </section>
 
     <!-- 7. Contact + footer (Figma frame "Footer") -->
-    <section class="slide slide--last" id="contact" aria-label="contact">
-      <p class="placeholder mono-l">step 3 · contact + footer</p>
+    <section class="slide slide--last contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__block">
+        <h2 class="contact__title mono-l" id="contact-title">i’m accepting quests.<span>talk to me!</span></h2>
+        <div class="contact__links">
+          <div class="contact__row">
+            <a class="contact__main mono-l" href="mailto:sowparni.99@gmail.com">email: <span class="contact__email">sowparni.99@gmail.com</span></a>
+            <button class="contact__action mono-s" type="button" data-copy="sowparni.99@gmail.com"><span class="contact__action-label">copy</span></button>
+            <span class="contact__status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="contact__row">
+            <a class="contact__main contact__resume mono-l" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener"><span class="contact__underline">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+            <a class="contact__action mono-s" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" download="Sowparni Harish - Product Designer Resume 2026.pdf"><span class="contact__action-label">download</span></a>
+          </div>
+          <ul class="contact__social" role="list">
+            <li><a class="contact__icon" href="https://x.com/SowparniHarish" target="_blank" rel="noopener" aria-label="x (opens in a new tab)"><img src="/Assets/Icons/X%20Icon.png" width="20" height="20" alt=""></a></li>
+            <li><a class="contact__icon" href="https://www.linkedin.com/in/sowparni-harish/" target="_blank" rel="noopener" aria-label="linkedin (opens in a new tab)"><img src="/Assets/Icons/LinkedIn%20Icon.svg" width="24" height="24" alt=""></a></li>
+          </ul>
+        </div>
+      </div>
+      <footer class="footer">
+        <p class="footer__name">sowparni :) ©2026</p>
+        <p class="footer__credits">
+          <span>inspired by <a href="https://lisaluo.com/" target="_blank" rel="noopener">lisaluo.com/</a></span>
+          <span>made with claude &lt;3</span>
+        </p>
+      </footer>
     </section>
 
   </main>

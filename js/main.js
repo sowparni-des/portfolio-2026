@@ -1,6 +1,6 @@
 /* sowparni portfolio: main.js
    Minimal JS (design.md §11): loader, menus, current-section highlight,
-   scroll cue. Later steps add copy-to-clipboard, About row, card transitions. */
+   scroll cue, About row, copy email. Step 4 adds the slide and card transitions. */
 
 (() => {
   'use strict';
@@ -284,4 +284,83 @@
       next.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     });
   }
+  /* Work cards: scale down on screens smaller than the Figma frames ---------
+     Mobile frame 375×812, desktop 760 tall. Uses a slide's height (100svh). */
+  const firstSlide = document.querySelector('main .slide');
+  function fitCards() {
+    if (!firstSlide) return;
+    const h = firstSlide.offsetHeight;
+    const w = window.innerWidth;
+    const fit = desktop.matches ? Math.min(1, h / 760) : Math.min(1, h / 812, w / 375);
+    root.style.setProperty('--card-fit', fit.toFixed(4));
+  }
+  fitCards();
+  window.addEventListener('resize', fitCards);
+  desktop.addEventListener('change', fitCards);
+
+  /* About (§6 About) ---------------------------------------------------------
+     The strip slides in once when the slide arrives, the video plays only while
+     it's on screen, and the row can be dragged sideways with a mouse. */
+  const about = document.getElementById('about');
+  const aboutScroller = about && about.querySelector('.about__scroller');
+  const aboutVideo = about && about.querySelector('.about__video');
+
+  if (about) {
+    const aboutObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          about.classList.add('is-in');                     // entrance runs once
+          if (aboutVideo && !reduceMotion.matches) aboutVideo.play().catch(() => {});
+        } else if (aboutVideo) {
+          aboutVideo.pause();
+        }
+      });
+    }, { threshold: 0.4 });
+    aboutObserver.observe(about);
+  }
+
+  if (aboutScroller) {
+    let drag = null;
+    aboutScroller.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: aboutScroller.scrollLeft, moved: false };
+      aboutScroller.setPointerCapture(e.pointerId);
+    });
+    aboutScroller.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 3) { drag.moved = true; aboutScroller.classList.add('is-dragging'); }
+      aboutScroller.scrollLeft = drag.left - dx;
+    });
+    const endDrag = () => { drag = null; aboutScroller.classList.remove('is-dragging'); };
+    aboutScroller.addEventListener('pointerup', endDrag);
+    aboutScroller.addEventListener('pointercancel', endDrag);
+  }
+
+  /* Contact: copy email (§6 Contact) ---------------------------------------- */
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    const label = button.querySelector('.contact__action-label');
+    const status = button.parentElement.querySelector('.contact__status');
+    let timer = null;
+    button.addEventListener('click', async () => {
+      const text = button.dataset.copy;
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+        // Fallback for browsers without the clipboard API
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        field.remove();
+      }
+      label.textContent = ok ? 'copied!' : 'press ctrl+c';
+      if (status) status.textContent = ok ? 'email copied' : '';
+      clearTimeout(timer);
+      timer = setTimeout(() => { label.textContent = 'copy'; if (status) status.textContent = ''; }, 1800);
+    });
+  });
 })();
