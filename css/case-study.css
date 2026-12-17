@@ -422,3 +422,167 @@
 }
 
 /* Reduced motion: videos stay on their poster with controls (case-study.js) */
+
+/* ======================================================================
+   Hey Elsa (Figma mobile 1:2964; desktop adapted from the Cult layout)
+   ====================================================================== */
+
+.cs--elsa { --cs-gap-section: 50px; }
+
+/* Text sections: label/title block, body paragraphs and lists 10px apart */
+.cs-section--text { display: flex; flex-direction: column; gap: 10px; }
+.cs-checklist--list { display: flex; flex-direction: column; gap: 10px; }
+.cs-sub { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.cs-sub > h3 { font-weight: 400; }
+.cs-findings { display: flex; flex-direction: column; gap: 25px; }
+
+/* Top block: hero video, then the details */
+.cs-hero + .cs-top { margin-top: 15px; }
+.cs-top { display: flex; flex-direction: column; gap: 50px; }
+.cs-top__media,
+.cs-square,
+.cs-portrait {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-paper-cream);
+}
+.cs-top__media,
+.cs-portrait { aspect-ratio: 1080 / 1350; }
+.cs-square { aspect-ratio: 1; }
+.cs-top .cs-meta { gap: 15px; }
+.cs-top + .cs-linkbar { margin-top: 50px; }
+
+/* Split sections: stacked on mobile in Figma order */
+.cs-split { display: flex; flex-direction: column; gap: 10px; }
+.cs-split__text { display: flex; flex-direction: column; gap: 10px; }
+.cs-challenge-art { display: block; width: 100%; height: auto; order: 0; }
+#challenge .cs-split__text { display: contents; }
+#challenge .cs-intro { order: -2; }
+#challenge .cs-challenge-art { order: -1; }
+
+/* Metrics under the solution list */
+.cs-metrics { display: flex; justify-content: space-between; gap: 20px; margin-top: 0; }
+.cs-metric { display: flex; flex-direction: column; gap: 5px; }
+.cs-metric dt { text-transform: uppercase; }
+.cs-metric dd { color: var(--color-ink-secondary); font-size: 0.875rem; }   /* 14px in Figma */
+.cs-metric--a { width: 145px; }
+.cs-metric--b { width: 104px; }
+
+/* Persona cards: a fixed 345 x 382 composition (Figma 1:3033, 1:3039, 1:3044) */
+.cs-personas { display: flex; flex-direction: column; gap: 10px; }
+.cs-persona {
+  position: relative;
+  height: 382px;
+  margin: 0;
+  background: var(--color-paper-tan);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+.cs-persona img { position: absolute; height: auto; }
+.cs-persona figcaption > span { position: absolute; line-height: normal; }
+.cs-persona__name { font-size: 24px; letter-spacing: -0.05em; white-space: nowrap; }
+.cs-persona__note { font-size: 12px; color: var(--color-ink-secondary); }
+.cs-persona__need {
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-ink-secondary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cs-persona--beginner img { left: 28px; top: 65px; width: 194px; }
+.cs-persona--beginner .cs-persona__name { left: calc(50% + 5.5px); top: 70px; }
+.cs-persona--beginner .cs-persona__note--1 { left: calc(50% + 102px); top: 197.75px; transform: translateX(-50%); white-space: nowrap; }
+.cs-persona--beginner .cs-persona__note--2 { left: calc(50% + 16.5px); top: 223.75px; width: 92px; }
+.cs-persona--beginner .cs-persona__need { top: 318px; }
+
+.cs-persona--intermediate img { left: 116px; top: 53.75px; width: 203px; }
+.cs-persona--intermediate .cs-persona__name { left: calc(50% - 96.5px); top: 298px; }
+.cs-persona--intermediate .cs-persona__note--1 { left: calc(50% - 91.5px); top: 74.75px; width: 92px; }
+.cs-persona--intermediate .cs-persona__need { top: 342px; }
+
+.cs-persona--advanced img { left: 97px; top: 100px; width: 184px; }
+.cs-persona--advanced .cs-persona__name { left: calc(50% - 53.5px); top: 62px; }
+.cs-persona--advanced .cs-persona__note--1 { left: calc(50% - 103.5px); top: 113px; white-space: nowrap; }
+.cs-persona--advanced .cs-persona__need { top: 342px; }
+
+/* Onboarding flow diagram (Figma 1:3086) */
+.cs-flowwrap { padding: 20px 15px; background: var(--color-paper-cream); }
+.cs-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;                     /* 4 + 10px arrow + 4 */
+  list-style: none;
+  margin: 0 auto;
+  max-width: 420px;
+}
+.cs-flow li {
+  position: relative;
+  padding: 10px 5px;
+  border-radius: 4px;
+  background: var(--color-paper-tan);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;            /* 12px */
+  line-height: 1.25;
+  text-align: center;
+}
+.cs-flow strong { font-weight: 600; }
+.cs-flow__gap { display: block; height: 1.25em; }
+.cs-flow li + li::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  width: 4px;
+  height: 11px;
+  transform: translateX(-50%);
+  background: url('/Assets/Case%20Studies/Elsa/Flow%20connector%20arrow.svg') no-repeat center / contain;
+}
+
+/* Exploration boards */
+.cs-boards { display: flex; flex-direction: column; gap: 25px; }
+.cs-board img { display: block; width: 100%; height: auto; }
+
+.cs-pair--tight { gap: 10px; }
+
+@media (min-width: 768px) {
+  .cs--elsa { --cs-gap-section: 100px; }
+
+  .cs-section--text { gap: 15px; }
+  .cs-checklist--list { gap: 15px; }
+  .cs-findings { gap: 40px; }
+  .cs-sub { gap: 15px; }
+
+  /* Top: video beside the details */
+  .cs-hero + .cs-top { margin-top: 30px; }
+  .cs-top { display: grid; grid-template-columns: minmax(0, 510fr) minmax(0, 450fr); gap: 80px; align-items: start; }
+  .cs-top .cs-meta { gap: 25px; }
+
+  /* Challenge: copy left, doodle right */
+  .cs-split { display: grid; column-gap: 80px; row-gap: 15px; align-items: center; }
+  #challenge { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); }
+  #challenge .cs-split__text { display: flex; flex-direction: column; gap: 15px; }
+  #challenge .cs-challenge-art { order: 0; }
+
+  /* Solution: heading across, square demo left, copy right */
+  #solution { grid-template-columns: minmax(0, 510fr) minmax(0, 450fr); align-items: start; row-gap: 30px; }
+  #solution .cs-split__head { grid-column: 1 / -1; }
+  #solution .cs-split__text { gap: 15px; }
+  .cs-metrics { margin-top: 15px; justify-content: flex-start; gap: 60px; }
+  .cs-metric dd { font-size: 1rem; }
+  .cs-metric--a { width: 200px; }
+  .cs-metric--b { width: 160px; }
+
+  .cs-personas { flex-direction: row; gap: 20px; }
+  .cs-persona { flex: 1 1 0; min-width: 0; }
+
+  .cs-flowwrap { padding: 40px; }
+
+  .cs-boards { gap: 40px; }          /* wide desktop boards, stacked */
+
+  .cs-pair--tight { gap: 20px; }
+  .cs-pair--tight > .cs-portrait { flex: 1 1 0; min-width: 0; }
+}

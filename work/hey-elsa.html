@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="case-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>hey elsa onboarding · sowparni :) product designer</title>
+  <meta name="description" content="Hey Elsa: explaining cryptocurrency with a 4-minute, motion-driven onboarding.">
+
+  <link rel="icon" type="image/svg+xml" href="/Assets/Meta/Fav%20Icons/Favicon.svg">
+  <meta property="og:title" content="hey elsa onboarding · sowparni :)">
+  <meta property="og:description" content="Explaining cryptocurrency with a 4-minute onboarding.">
+  <meta property="og:image" content="/Assets/Meta/OG%20Image.png">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="/Assets/Fonts/Compagnon/Compagnon-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/Assets/Fonts/PlusJakartaSans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/case-study.css">
+  <script src="/js/main.js" defer></script>
+  <script src="/js/case-study.js" defer></script>
+
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <!-- Mobile header (Figma mobile frame): logo + menu. Desktop shows the back link instead. -->
+  <header class="site-header case-header" id="site-header">
+    <nav class="nav" aria-label="main">
+      <a class="nav__logo" href="/">sowparni:)</a>
+
+      <!-- Desktop links ("work" stays highlighted on case study pages) -->
+      <ul class="nav__links" role="list">
+        <li class="nav__work">
+          <button class="nav-link is-current" type="button" aria-current="page" aria-expanded="false" aria-controls="work-menu">
+            <span class="nav-link__label">work</span><span aria-hidden="true">:)</span>
+          </button>
+        </li>
+        <li>
+          <a class="nav-link" href="/#about"><span class="nav-link__label">about</span><span aria-hidden="true">:3</span></a>
+        </li>
+      </ul>
+
+      <a class="resume-link nav__resume" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener">
+        <span class="nav-link__label">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)">
+      </a>
+
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span aria-hidden="true">[menu</span><svg class="menu-button__heart" width="9" height="8" viewBox="0 0 9 8" overflow="visible" aria-hidden="true" focusable="false"><path d="M-7.28873e-07 2.57143C-5.04072e-07 5.14286 4.5 7.71429 4.5 7.71429C4.5 7.71429 9 5.14286 9 2.57143C9 1.23707 8.35714 5.62004e-08 6.75 1.96701e-07C4.66077 3.79347e-07 4.50862 2.04975 4.5 2.48914C4.49138 2.04974 4.33923 -1.08029e-05 2.25 5.90104e-07C0.642857 9.35426e-06 -8.45526e-07 1.23707 -7.28873e-07 2.57143Z" fill="currentColor"/></svg><span aria-hidden="true">]</span>
+        <span class="visually-hidden">menu</span>
+      </button>
+    </nav>
+
+    <!-- Desktop: work projects menu -->
+    <div class="work-menu" id="work-menu" inert>
+      <ul class="work-menu__list" role="list">
+        <li><a class="work-menu__link mono-m" href="/work/cult-fit">redesigning cult.fit’s website<br>[live] [2026]</a></li>
+        <li><a class="work-menu__link mono-m" href="/work/hey-elsa" aria-current="page">hey elsa: teaching crypto through action<br>[personal project]</a></li>
+        <li><a class="work-menu__link mono-m" href="/work/jimini-ai">jimini AI: making legal workflows easier<br>[personal project]</a></li>
+      </ul>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" inert>
+      <ul class="mobile-menu__list" role="list">
+        <li><a class="nav-link is-current" href="/#work" aria-current="page"><span class="nav-link__label">work</span><span aria-hidden="true">:)</span></a></li>
+        <li><a class="nav-link" href="/#about"><span class="nav-link__label">about</span><span aria-hidden="true">:3</span></a></li>
+        <li>
+          <a class="resume-link resume-link--menu" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener">
+            <span class="nav-link__label">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"><span class="resume-link__emote" aria-hidden="true">:]</span>
+          </a>
+        </li>
+      </ul>
+      <ul class="social-links" role="list">
+        <li><a class="social-link" href="mailto:sowparni.99@gmail.com" aria-label="email"><img src="/Assets/Icons/Email%20Icon.svg" width="24" height="24" alt=""></a></li>
+        <li><a class="social-link" href="https://www.linkedin.com/in/sowparni-harish/" target="_blank" rel="noopener" aria-label="linkedin (opens in a new tab)"><img src="/Assets/Icons/LinkedIn%20Icon.svg" width="24" height="24" alt=""></a></li>
+        <li><a class="social-link" href="https://x.com/SowparniHarish" target="_blank" rel="noopener" aria-label="x (opens in a new tab)"><img class="social-link__x" src="/Assets/Icons/X%20Icon.png" width="20" height="20" alt=""></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+
+  <main id="main" class="cs cs--elsa" tabindex="-1">
+
+    <a class="cs-back mono-m" href="/#work-hey-elsa"><img src="/Assets/Icons/Back%20Arrow%20Icon.svg" width="8" height="9" alt=""><span class="cs-back__label">back</span></a>
+
+    <!-- Top block (Figma mobile 1:2966, 1:2971) ------------------------- -->
+    <header class="cs-hero">
+      <p class="cs-tags mono-s">[onboarding] [interaction design]</p>
+      <h1 class="cs-title mono-title-l">Hey Elsa: Explaining cryptocurrency with a 4-minute onboarding</h1>
+    </header>
+
+    <div class="cs-top">
+      <div class="cs-top__media">
+        <video width="1080" height="1350" class="cs-video cs-video--fill" muted loop playsinline preload="metadata"
+          poster="/Assets/Case%20Studies/Elsa/Optimised/Onboarding%20hero%20video%20Poster.webp"
+          aria-label="A phone on a dark desk opening the Hey Elsa app, with Elsa’s red mascot glowing on screen">
+          <source src="/Assets/Case%20Studies/Elsa/Optimised/Onboarding%20hero%20video.mp4" type="video/mp4">
+        </video>
+      </div>
+      <dl class="cs-meta">
+        <div><dt class="cs-label mono-s">Role</dt><dd class="cs-meta__value">User research, UI/UX design, interaction design, motion prototyping, gamification strategy</dd></div>
+        <div><dt class="cs-label mono-s">Timeline</dt><dd class="cs-meta__value">6 weeks (solo project)</dd></div>
+        <div><dt class="cs-label mono-s">Industry</dt><dd class="cs-meta__value">Fintech / Web3</dd></div>
+        <div><dt class="cs-label mono-s">Constraints</dt><dd class="cs-meta__value">
+          <ul class="cs-checklist" role="list">
+            <li>Limited testing time</li>
+            <li>No developer support</li>
+            <li>Rive used for all motion increased setup complexity</li>
+          </ul>
+        </dd></div>
+      </dl>
+    </div>
+
+    <div class="cs-linkbar">
+      <a class="cs-link mono-l" href="https://rive.app/s/AtB7I1-7DkaHW-DSG20u8g/?runtime=rive-renderer" target="_blank" rel="noopener"><span class="cs-link__label">view interactive prototype</span><img class="cs-link__arrow" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+    </div>
+
+    <!-- Narrative -------------------------------------------------------- -->
+    <div class="cs-narrative">
+
+      <section class="cs-section cs-section--text" id="overview" aria-labelledby="overview-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">OVERVIEW</p>
+          <h2 class="cs-headline sans-title" id="overview-title">Hey Elsa is a crypto co-pilot that helps users navigate DeFi through natural language.</h2>
+        </div>
+        <p class="cs-body sans-body-s">But most new users don’t just struggle with crypto. They struggle with knowing where to even start.</p>
+      </section>
+
+      <section class="cs-section cs-section--text cs-split" id="challenge" aria-labelledby="challenge-title">
+        <div class="cs-split__text">
+          <div class="cs-intro">
+            <p class="cs-label mono-s">THE CHALLENGE</p>
+            <h2 class="cs-headline sans-title" id="challenge-title">Crypto feels complicated. Elsa should be the opposite.</h2>
+          </div>
+          <p class="cs-body sans-body-s">My goal was to design this first-time experience so it feels approachable and empowering.</p>
+        </div>
+        <img class="cs-split__media cs-challenge-art" src="/Assets/Case%20Studies/Elsa/Optimised/Challenge%20illustration.webp" width="690" height="402" loading="lazy" alt="Doodle of a person whose head is a tangled scribble">
+      </section>
+
+      <section class="cs-section cs-section--text cs-split cs-split--media-first" id="solution" aria-labelledby="solution-title">
+        <div class="cs-intro cs-split__head">
+          <p class="cs-label mono-s">THE SOLUTION</p>
+          <h2 class="cs-headline sans-title" id="solution-title">A motion-driven onboarding that teaches by doing.</h2>
+        </div>
+        <div class="cs-split__media cs-square">
+          <video width="1080" height="1080" class="cs-video cs-video--fill" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Elsa/Optimised/Practice%20swap%20demo%20Poster.webp" aria-label="A practice wallet showing ten dummy USDC after a swap">
+            <source src="/Assets/Case%20Studies/Elsa/Optimised/Practice%20swap%20demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="cs-split__text">
+          <p class="cs-body sans-body-s">Instead of a static, step-by-step walkthrough, I designed an onboarding journey guided by Elsa herself. The flow blends motion, dialogue, and interaction to make users feel like they’re learning with a friendly co-pilot rather than being lectured by an AI.</p>
+          <p class="cs-body sans-body-s">Through a mix of Rive animations and interactive tasks, users get to:</p>
+          <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+            <li>Learn by doing: create a wallet, try a dummy swap, and explore DeFi actions in a safe space.</li>
+            <li>Build trust naturally: security concepts are explained visually instead of through jargon.</li>
+            <li>Feel rewarded: each milestone triggers light celebratory moments and subtle gamified feedback.</li>
+          </ul>
+          <dl class="cs-metrics">
+            <div class="cs-metric cs-metric--a"><dt class="mono-title-s">3X</dt><dd class="sans-home-l">faster understanding of basic crypto concepts (expected)</dd></div>
+            <div class="cs-metric cs-metric--b"><dt class="mono-title-s">&lt;4 MINS</dt><dd class="sans-home-l">to complete the onboarding</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--text" id="research" aria-labelledby="research-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">RESEARCH &amp; INSIGHTS</p>
+          <h2 class="cs-headline sans-title" id="research-title">Why trust (not tech) is the real barrier</h2>
+        </div>
+        <div class="cs-findings">
+          <p class="cs-body sans-body-s">An anonymous survey (n=9) revealed that most beginners felt crypto was “too technical” or “risky to mess up.”</p>
+
+          <div class="cs-sub">
+            <h3 class="cs-label mono-m">COMPETITIVE ANALYSIS</h3>
+            <p class="cs-body sans-body-s">I examined 5 crypto apps (Rabby, Coinbase, Zerion, Rainbow, and Phantom) through 11 lenses spanning tone, visual language, emotional flow, and friction points. The patterns were clear:</p>
+            <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+              <li>Most flows were short but lacked continuity or warmth.</li>
+              <li>None introduced a chat or voice companion early in onboarding.</li>
+              <li>Rewards and motivation mechanics were underused despite strong retention potential.</li>
+              <li>Visual storytelling was minimal. Users were taught through walls of text, not through interaction.</li>
+            </ul>
+          </div>
+
+          <div class="cs-sub">
+            <h3 class="cs-label mono-m">USER PERSONAS</h3>
+            <div class="cs-personas">
+              <figure class="cs-persona cs-persona--beginner">
+                <img src="/Assets/Case%20Studies/Elsa/Optimised/Beginner%20persona%20illustration.webp" width="194" height="241" loading="lazy" alt="Doodle of a person with a heart on their shirt">
+                <figcaption>
+                  <span class="cs-persona__name">Beginner</span>
+                  <span class="cs-persona__note cs-persona__note--1">curious</span>
+                  <span class="cs-persona__note cs-persona__note--2">intimidated by crypto</span>
+                  <span class="cs-persona__need">Wants handholding and reassurance.</span>
+                </figcaption>
+              </figure>
+              <figure class="cs-persona cs-persona--intermediate">
+                <img src="/Assets/Case%20Studies/Elsa/Optimised/Intermediate%20persona%20illustration.webp" width="203" height="253" loading="lazy" alt="Doodle of a person with curly hair and a beard">
+                <figcaption>
+                  <span class="cs-persona__name">Intermediate</span>
+                  <span class="cs-persona__note cs-persona__note--1">has some DeFi experience</span>
+                  <span class="cs-persona__need">Wants faster setup and skip options.</span>
+                </figcaption>
+              </figure>
+              <figure class="cs-persona cs-persona--advanced">
+                <img src="/Assets/Case%20Studies/Elsa/Optimised/Advanced%20persona%20illustration.webp" width="184" height="229" loading="lazy" alt="Doodle of a cat in a patterned robe">
+                <figcaption>
+                  <span class="cs-persona__name">Advanced</span>
+                  <span class="cs-persona__note cs-persona__note--1">confident</span>
+                  <span class="cs-persona__need">Expects minimal friction, no tutorials.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="cs-sub">
+            <h3 class="cs-label mono-m">OPPORTUNITIES IDENTIFIED</h3>
+            <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+              <li>Build emotional trust using a character-led approach (Elsa as a friendly co-pilot).</li>
+              <li>Replace text-heavy onboarding with guided interaction and soft micro-animations.</li>
+              <li>Gamify progress to encourage exploration and reduce early drop-offs.</li>
+              <li>Personalize flows based on skill level to make users feel understood.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--text" id="define" aria-labelledby="define-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">DEFINE</p>
+          <h2 class="cs-headline sans-title" id="define-title">How might we design an onboarding experience where Elsa doesn’t just explain crypto, but guides, reassures, and celebrates users as they take their first steps into Web3?</h2>
+        </div>
+        <div class="cs-sub">
+          <h3 class="cs-label mono-m">SUCCESS CRITERIA</h3>
+          <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+            <li>Reduce cognitive load through visual and motion cues.</li>
+            <li>Build early trust using clear feedback and character-led storytelling.</li>
+            <li>Make the first crypto action (wallet setup or swap) feel effortless.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--text" id="approach" aria-labelledby="approach-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">DESIGN APPROACH</p>
+          <h2 class="cs-headline sans-title" id="approach-title">Teaching through interaction</h2>
+        </div>
+        <p class="cs-body sans-body-s">Users learn by doing, not by reading long tutorials. Motion was my main teaching tool.</p>
+        <div class="cs-sub">
+          <h3 class="cs-label mono-m">KEY UX DECISIONS</h3>
+          <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+            <li>Invisible wallet creation (removing seed phrase friction).</li>
+            <li>Early interaction with Elsa via chat or voice, to form a personal connection.</li>
+            <li>Natural gamification through points and achievements to reinforce progress.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-section" id="core-flow" aria-labelledby="flow-title">
+        <div class="cs-section--text">
+          <div class="cs-intro">
+            <p class="cs-label mono-s">THE CORE FLOW</p>
+            <h2 class="cs-headline sans-title" id="flow-title">Simplifying complexity.</h2>
+          </div>
+          <p class="cs-body sans-body-s">Every screen in Elsa’s onboarding is designed to flow. Instead of static steps, users move through actions that mirror real crypto tasks, building familiarity through motion and rhythm. Subtle shifts, directional cues, and micro-interactions reinforce the story: that crypto with Elsa isn’t a maze, but a conversation.</p>
+        </div>
+
+        <div class="cs-flowwrap">
+          <ol class="cs-flow" aria-label="Onboarding flow, step by step">
+            <li><strong>Splash Screen</strong></li>
+            <li><strong>Welcome</strong></li>
+            <li><strong>Email-based wallet creation</strong><span class="cs-flow__gap"></span>Terms and conditions check<br>CTA:<br>→ Create a new wallet<br>→ Link existing wallet</li>
+            <li><strong>Skill level assessment</strong><span class="cs-flow__gap"></span>Newbie/Explorer/Ninja<br>CTA: Confirm</li>
+            <li><strong>Create and confirm PIN</strong></li>
+            <li><strong>Protect your wallet</strong><span class="cs-flow__gap"></span>CTA:<br>→ Enable Face ID auth / fingerprint<br>→ Maybe later</li>
+            <li><strong>Wallet created + Dummy USDC</strong><span class="cs-flow__gap"></span>CTA: Show me my wallet</li>
+            <li><strong>Wallet view + Swap prompt</strong></li>
+            <li><strong>Swap in progress</strong></li>
+            <li><strong>Swap complete + Plant yield prompt</strong></li>
+            <li><strong>Yield confirmation</strong></li>
+            <li><strong>Celebration</strong><span class="cs-flow__gap"></span><strong>100 points earned</strong><br>CTA<br>→ Take me to the app<br>→ See side quests</li>
+          </ol>
+        </div>
+
+        <div class="cs-boards">
+          <figure class="cs-sub cs-board">
+            <h3 class="cs-label mono-m">EARLY EXPLORATIONS</h3>
+            <picture>
+              <source media="(min-width: 768px)" srcset="/Assets/Case%20Studies/Elsa/Optimised/Early%20visual%20directions%20board%20desktop.webp" width="2700" height="1317">
+              <img src="/Assets/Case%20Studies/Elsa/Optimised/Early%20visual%20directions%20board.webp" width="1035" height="1902" loading="lazy" alt="Six early onboarding screens in three colour directions: dark blue and red, pastel blue and purple, and blue, red and teal">
+            <figcaption class="cs-body sans-body-s">Before defining the motion language, I explored multiple visual directions. Bold palettes of dark blue and red to softer pastel blues and purples, and even playful mixes of blue, red, and teal.</figcaption>
+          </figure>
+          <figure class="cs-sub cs-board">
+            <h3 class="cs-label mono-m">THE FINAL DESIGN</h3>
+            <picture>
+              <source media="(min-width: 768px)" srcset="/Assets/Case%20Studies/Elsa/Optimised/Final%20onboarding%20screens%20board%20desktop.webp" width="2700" height="1657">
+              <img src="/Assets/Case%20Studies/Elsa/Optimised/Final%20onboarding%20screens%20board.webp" width="1035" height="2332" loading="lazy" alt="The final onboarding screens: skill selection, wallet setup, first swap walkthrough and graduation, each with a short caption">
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--text" id="motion" aria-labelledby="motion-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">INTERACTION &amp; MOTION</p>
+          <h2 class="cs-headline sans-title" id="motion-title">Design in motion.</h2>
+        </div>
+        <p class="cs-body sans-body-s">The way to learn with Elsa is by doing. This means motion and interaction weren’t add-ons but considerations from the get-go, and pivotal to the user experience.</p>
+        <div class="cs-pair cs-pair--tight">
+          <div class="cs-portrait">
+            <video width="1080" height="1350" class="cs-video cs-video--fill" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Elsa/Optimised/Skill%20assessment%20motion%20demo%20Poster.webp" aria-label="Someone tapping through the skill level question in the Rive prototype on a phone">
+              <source src="/Assets/Case%20Studies/Elsa/Optimised/Skill%20assessment%20motion%20demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="cs-portrait">
+            <video width="1080" height="1350" class="cs-video cs-video--fill" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Elsa/Optimised/Biometric%20setup%20demo%20Poster.webp" aria-label="The biometric setup screen with Elsa’s animated particles">
+              <source src="/Assets/Case%20Studies/Elsa/Optimised/Biometric%20setup%20demo.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <p class="cs-body sans-body-s">Screens transition seamlessly into the next, creating a sense of continuity instead of step-by-step friction. The motion design is done in a way to evoke Elsa’s personality as a calm influence on new learners and confident guide to experienced users.</p>
+      </section>
+
+      <section class="cs-section cs-section--text" id="reflections" aria-labelledby="reflections-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">REFLECTIONS &amp; NEXT STEPS</p>
+          <h2 class="cs-headline sans-title" id="reflections-title">Lessons from designing for understanding.</h2>
+        </div>
+        <p class="cs-body sans-body-s">This project pushed me to simplify something people usually find intimidating. I learned how much clarity, tone, and pacing matter when you’re introducing users to a new technology. Motion became my storytelling tool, helping me explain without overwhelming.</p>
+        <p class="cs-body sans-body-s">Building this prototype in Rive also taught me the power of interaction-first design. Elsa isn’t just a chatbot; she’s a guide that makes the first few minutes in crypto feel safe, human, and even fun.</p>
+        <p class="cs-body sans-body-s">If I continue this project, I’d like to test it with new crypto users to measure comprehension and engagement, and expand the adaptive onboarding for different skill levels.</p>
+      </section>
+    </div>
+
+    <!-- Closing ---------------------------------------------------------- -->
+    <div class="cs-linkbar cs-linkbar--closing">
+      <a class="cs-link mono-l" href="https://rive.app/s/AtB7I1-7DkaHW-DSG20u8g/?runtime=rive-renderer" target="_blank" rel="noopener"><span class="cs-link__label">check out the prototype</span><img class="cs-link__arrow" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+    </div>
+
+    <nav class="cs-more" aria-labelledby="more-title">
+      <h2 class="mono-l" id="more-title">check out more work:</h2>
+      <ul class="cs-more__list mono-m" role="list">
+        <li><a href="/work/cult-fit"><span aria-hidden="true">[ ]</span><span class="cs-link__label">redesigning a $1B+ fitness brand’s website</span></a></li>
+        <li><a href="/work/jimini-ai"><span aria-hidden="true">[ ]</span><span class="cs-link__label">jimini AI: bringing legal research, drafting and case management into one mobile workspace</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="contact cs-contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__block">
+        <h2 class="contact__title mono-l" id="contact-title">i’m accepting quests.<span class="contact__title-line">talk to me!</span></h2>
+        <div class="contact__links">
+          <div class="contact__row">
+            <a class="contact__main mono-l" href="mailto:sowparni.99@gmail.com">email: <span class="contact__email">sowparni.99@gmail.com</span></a>
+            <button class="contact__action mono-s" type="button" data-copy="sowparni.99@gmail.com"><span class="contact__action-label">copy</span></button>
+            <span class="contact__status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="contact__row">
+            <a class="contact__main contact__resume mono-l" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener"><span class="contact__underline">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+            <a class="contact__action mono-s" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" download="Sowparni Harish - Product Designer Resume 2026.pdf"><span class="contact__action-label">download</span></a>
+          </div>
+          <ul class="contact__social" role="list">
+            <li><a class="contact__icon" href="https://x.com/SowparniHarish" target="_blank" rel="noopener" aria-label="x (opens in a new tab)"><img src="/Assets/Icons/X%20Icon.png" width="20" height="20" alt=""></a></li>
+            <li><a class="contact__icon" href="https://www.linkedin.com/in/sowparni-harish/" target="_blank" rel="noopener" aria-label="linkedin (opens in a new tab)"><img src="/Assets/Icons/LinkedIn%20Icon.svg" width="24" height="24" alt=""></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer cs-footer">
+    <p class="footer__name">sowparni :) ©2026</p>
+    <p class="footer__credits">
+      <span>inspired by <a href="https://lisaluo.com/" target="_blank" rel="noopener">lisaluo.com/</a></span>
+      <span>made with claude &lt;3</span>
+    </p>
+  </footer>
+</body>
+</html>
