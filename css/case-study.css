@@ -439,7 +439,7 @@
 /* Top block. Mobile (Figma): portrait hero, details, prototype link, overview.
    Desktop (like Cult): wide hero, then overview beside the details. */
 .cs-hero__media--elsa { aspect-ratio: 1080 / 1350; }
-.cs-hero__media--elsa .cs-video--fill { object-position: 50% 62%; }   /* keeps the phone and mascot in the wide crop */
+.cs-hero__media--elsa .cs-video--fill { object-position: 50% 62%; }
 
 .cs-summary--elsa { display: flex; flex-direction: column; gap: 0; margin-top: 50px; margin-bottom: 50px; }
 .cs-summary--elsa .cs-meta { order: 1; gap: 15px; }
@@ -564,13 +564,9 @@
 
   /* Top: wide hero (same frame as Cult), then overview beside the details,
      same columns and sizes as the Cult summary */
-  /* Your crop: top of the phone to just under the mascot, sized to fit the screen */
-  .cs-hero__media--elsa {
-    aspect-ratio: 2013 / 1848;
-    width: min(100%, calc(82svh * 2013 / 1848));
-    margin-inline: auto;
-  }
-  .cs-hero__media--elsa .cs-video--fill { object-position: 50% 27%; }
+  /* Full width, cropped in on the mascot (your 2080 x 1260 reference) */
+  .cs-hero__media--elsa { aspect-ratio: 2080 / 1260; }
+  .cs-hero__media--elsa .cs-video--fill { object-position: 50% 64%; }
   .cs-summary--elsa {
     display: grid;
     grid-template-columns: minmax(0, 650fr) minmax(0, 310fr);
