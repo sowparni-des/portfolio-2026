@@ -283,10 +283,12 @@
   const headingObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const host = entry.target;
+      const here = host.classList.contains('is-here');
       if (entry.intersectionRatio >= 0.55 || (host.classList.contains('work-stage') && entry.intersectionRect.height >= window.innerHeight * 0.55)) {
-        host.classList.add('is-here');
-      } else if (!entry.isIntersecting) {
+        if (!here) { host.classList.add('is-here'); host.dispatchEvent(new CustomEvent('slide:enter')); }
+      } else if (entry.intersectionRatio < 0.02 && here) {   // gone (edge-touching counts as gone)
         host.classList.remove('is-here');
+        host.dispatchEvent(new CustomEvent('slide:leave'));
       }
     });
   }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.55, 0.7, 0.85, 1] });
@@ -372,7 +374,7 @@
   // glides gently right to left and stays put. Any touch, drag, wheel or key on
   // the row stops the glide, so the visitor is always in control.
   const ABOUT = {
-    glideDelayMs: 1900,   // heading 0–0.7s, strip fades in 0.9–1.9s, then the glide starts
+    glideDelayMs: 1000,   // after the heading has typed: the strip fades in (1s), then glides
     glideMs: 3600,        // 30% quicker than the first version (5.2s)
   };
   let glided = false;
@@ -401,12 +403,67 @@
     }, ABOUT.glideDelayMs);
   }
 
+  // About heading types out like the loader, every time the slide arrives.
+  // The first time it finishes, the strip fades in and then glides.
+  const aboutTitle = about && about.querySelector('[data-typewriter]');
+  if (aboutTitle) {
+    const letters = [];
+    const split = (node) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          Array.from(child.textContent).forEach((ch) => {
+            const span = document.createElement('span');
+            span.className = 'tw-letter';
+            span.textContent = ch;
+            frag.appendChild(span);
+            letters.push(span);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          split(child);
+        }
+      });
+    };
+    // Spoken label: each line's text, joined with a space (the lines are separate elements)
+    const label = Array.from(aboutTitle.childNodes).map((n) => n.textContent.trim()).filter(Boolean).join(' ');
+    aboutTitle.setAttribute('aria-label', label);
+    split(aboutTitle);
+    aboutTitle.querySelectorAll('.tw-letter').forEach((l) => l.setAttribute('aria-hidden', 'true'));
+    aboutTitle.removeAttribute('data-typewriter');      // letters now control visibility
+
+    let run = 0;
+    const typeTitle = async () => {
+      const mine = ++run;
+      letters.forEach((l) => l.classList.remove('is-typed'));
+      if (reduceMotion.matches) {
+        letters.forEach((l) => l.classList.add('is-typed'));
+      } else {
+        await wait(150);
+        for (const letter of letters) {
+          if (mine !== run) return;                     // left the slide mid-way
+          letter.classList.add('is-typed');
+          await wait(LOADER.typeStepMs + (Math.random() * 2 - 1) * LOADER.typeJitterMs);
+        }
+      }
+      if (mine !== run) return;
+      if (!about.classList.contains('is-typed')) {
+        about.classList.add('is-typed');                // strip fades in (first visit)
+        glideStrip();                                   // then glides, once
+      }
+    };
+    about.addEventListener('slide:enter', typeTitle);
+    about.addEventListener('slide:leave', () => {
+      run += 1;
+      letters.forEach((l) => l.classList.remove('is-typed'));
+    });
+  }
+
   if (about) {
     const aboutObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           about.classList.add('is-in');
-          glideStrip();                                     // runs once
           if (aboutVideo && !reduceMotion.matches) aboutVideo.play().catch(() => {});
         } else if (aboutVideo) {
           aboutVideo.pause();

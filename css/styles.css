@@ -231,6 +231,33 @@ html.scroll-lock { overflow: hidden; }
   filter: blur(0);
 }
 
+/* Then the rest of the slide: content fades in once the heading is crisp */
+:root { --content-delay: calc(var(--heading-ms) + 50ms); --content-ms: 600ms; }   /* after the heading is fully crisp */
+
+.js .slide-content {
+  opacity: 0;
+  transition: opacity 200ms linear;           /* leaving: fade out quickly, off screen anyway */
+}
+
+.js.is-ready .is-here .slide-content {
+  opacity: 1;
+  transition: opacity var(--content-ms) var(--ease-out) var(--content-delay);
+}
+
+/* Work: the case file waits for the intro text, but only when you arrive at
+   the work section, not while the files sweep between stops */
+.js .work-stage .card__inner { opacity: 0; }
+.js.is-ready .work-stage.is-here .card__inner {
+  opacity: 1;
+  transition: transform var(--duration-base) var(--ease-out),
+              opacity var(--content-ms) var(--ease-out) var(--content-delay);
+}
+
+/* About heading types out like the loader (js/main.js), instead of the blur */
+.js .about__title[data-typewriter] { visibility: hidden; }
+.js .about__title .tw-letter { visibility: hidden; }
+.js .about__title .tw-letter.is-typed { visibility: visible; }
+
 @media (prefers-reduced-motion: reduce) {
   .js .slide-heading { filter: none; }
 }
@@ -646,8 +673,8 @@ html.scroll-lock { overflow: hidden; }
   clip-path: inset(0 100% 0 0);
 }
 
-.is-ready .hero__role::before {
-  animation: highlighter-swipe var(--duration-slow) var(--ease-out) 300ms forwards;
+.is-ready .is-here .hero__role::before {
+  animation: highlighter-swipe var(--duration-slow) var(--ease-out) calc(var(--content-delay) + var(--content-ms)) forwards;
 }
 
 @keyframes highlighter-swipe {
@@ -961,7 +988,7 @@ html.scroll-lock { overflow: hidden; }
   white-space: nowrap;
 }
 
-.about__title span { display: block; margin-left: 41px; }
+.about__title-line { display: block; margin-left: 41px; }
 
 /* Horizontal scroller: swipe, drag (desktop) or arrow keys */
 .about__scroller {
@@ -1003,10 +1030,10 @@ html.scroll-lock { overflow: hidden; }
 .js .about__video,
 .js .about__labels { opacity: 0; }
 
-.about.is-in .about__video,
-.about.is-in .about__labels {
+.about.is-typed .about__video,
+.about.is-typed .about__labels {
   opacity: 1;
-  transition: opacity 1000ms var(--ease-out) 900ms;
+  transition: opacity 1000ms var(--ease-out);
 }
 
 /* The one-time right-to-left glide is done by scrolling the row (js/main.js),
