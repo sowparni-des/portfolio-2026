@@ -564,7 +564,13 @@
 
   /* Top: wide hero (same frame as Cult), then overview beside the details,
      same columns and sizes as the Cult summary */
-  .cs-hero__media--elsa { aspect-ratio: 1040 / 631; }
+  /* Your crop: top of the phone to just under the mascot, sized to fit the screen */
+  .cs-hero__media--elsa {
+    aspect-ratio: 2013 / 1848;
+    width: min(100%, calc(82svh * 2013 / 1848));
+    margin-inline: auto;
+  }
+  .cs-hero__media--elsa .cs-video--fill { object-position: 50% 27%; }
   .cs-summary--elsa {
     display: grid;
     grid-template-columns: minmax(0, 650fr) minmax(0, 310fr);
@@ -583,9 +589,15 @@
   /* Challenge and solution: copy first, then the picture at full width */
   .cs-split { gap: 15px; }
   #challenge .cs-split__text { display: flex; flex-direction: column; gap: 15px; }
-  #challenge .cs-challenge-art { order: 1; margin-top: 15px; }
+  #challenge .cs-challenge-art { order: 1; margin: 15px auto 0; width: min(100%, 460px); }
   #solution .cs-split__text { gap: 15px; }
-  #solution .cs-square { order: 1; margin-top: 15px; }
+  /* Gradient trimmed top and bottom, sized to fit the screen */
+  #solution .cs-square {
+    order: 1;
+    margin: 15px auto 0;
+    aspect-ratio: 1080 / 760;
+    width: min(100%, 760px, calc(75svh * 1080 / 760));
+  }
   .cs-metrics { margin-top: 15px; justify-content: flex-start; gap: 60px; }
   .cs-metric dd { font-size: 1rem; }
   .cs-metric--a { width: 200px; }
