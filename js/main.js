@@ -355,7 +355,7 @@
   // glides gently right to left and stays put. Any touch, drag, wheel or key on
   // the row stops the glide, so the visitor is always in control.
   const ABOUT = {
-    glideDelayMs: 3000,   // heading 0–0.7s, strip 0.9–1.9s, then ~1s to read
+    glideDelayMs: 1900,   // heading 0–0.7s, strip fades in 0.9–1.9s, then the glide starts
     glideMs: 5200,
   };
   let glided = false;

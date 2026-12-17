@@ -675,19 +675,35 @@ html.scroll-lock { overflow: hidden; }
    --card-fit (< 1) and the whole card, text included, scales down to fit.
    Layers are placed by their centre (--cx, --cy) and size (--w, --h), rotated by --r. */
 
-/* The stage is as tall as its three snap stops; the pin sticks to the screen
-   across all three, so the intro text stays and only the files move. */
-.work-stage { position: relative; }
+/* The stage is exactly three screens tall (one per case file). The pin sticks
+   to the screen across all three, so the intro text stays and only the files
+   move; after the third stop it scrolls away with the stage. The three snap
+   stops are laid over the stage at 0, 1 and 2 screens down. */
+.work-stage {
+  position: relative;
+  height: calc(3 * var(--slide-height));
+}
 
 .work-stage__pin {
   position: sticky;
   top: 0;
   z-index: 1;
   height: var(--slide-height);
-  margin-bottom: calc(-1 * var(--slide-height));
   overflow: clip;
-  pointer-events: none;            /* the stops underneath stay scrollable */
+  pointer-events: none;            /* the cards opt back in */
 }
+
+.work-stop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--slide-height);
+  pointer-events: none;
+}
+
+.work-stop[data-card="1"] { top: var(--slide-height); }
+.work-stop[data-card="2"] { top: calc(2 * var(--slide-height)); }
 
 .work-stage__pin {
   --u: 0.74px;
@@ -727,17 +743,18 @@ html.scroll-lock { overflow: hidden; }
 }
 
 /* Card motion (§6b, played, not scrubbed). One scroll gesture plays the whole
-   sweep: the file on screen slides off to the top left, turning 10°
-   anticlockwise; the next one comes in from the bottom right and settles.
-   Scrolling back plays it in reverse. The outgoing file accelerates away and
-   the incoming one decelerates into place, like paper pushed across a desk. */
+   sweep: the file on screen slides off to the top left, turning 20°
+   anticlockwise, while the next one comes in from the bottom right and
+   settles. Both move together with the same timing. Scrolling back plays it
+   in reverse. Tune the sweep with the four --sweep-* values below. */
 .card {
   --sweep-x: 115vw;
   --sweep-y: 105vh;
-  --sweep-r: 10deg;
-  /* leaving: starts gently, then accelerates away */
-  transition: transform 800ms cubic-bezier(0.5, 0, 0.75, 0.3),
-              visibility 0s linear 800ms;
+  --sweep-r: 20deg;
+  --sweep-ms: 900ms;
+  --sweep-ease: cubic-bezier(0.65, 0, 0.35, 1);   /* both files: same start, same timing */
+  transition: transform var(--sweep-ms) var(--sweep-ease),
+              visibility 0s linear var(--sweep-ms);
 }
 
 .card.is-gone    { --move-x: calc(-1 * var(--sweep-x)); --move-y: calc(-1 * var(--sweep-y)); --move-r: calc(-1 * var(--sweep-r)); }
@@ -748,8 +765,7 @@ html.scroll-lock { overflow: hidden; }
 
 .card.is-active {
   visibility: visible;
-  /* arriving: a beat later, gliding in and easing to a stop */
-  transition: transform 950ms cubic-bezier(0.2, 0.7, 0.25, 1) 120ms,
+  transition: transform var(--sweep-ms) var(--sweep-ease),
               visibility 0s;
 }
 
