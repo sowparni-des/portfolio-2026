@@ -297,6 +297,48 @@
   }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.55, 0.7, 0.85, 1] });
   headingHosts.forEach((host) => headingObserver.observe(host));
 
+  /* Slide-to-slide blur: fallback for browsers without CSS scroll-driven
+     animations (the CSS does it everywhere else). Same rule: the arriving slide
+     sharpens as it settles, the leaving slide blurs and fades. */
+  const cssScrollTimelines = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (!cssScrollTimelines && !reduceMotion.matches) {
+    const BLUR = parseFloat(getComputedStyle(root).getPropertyValue('--transition-blur-max')) || 10;
+    const FADE = parseFloat(getComputedStyle(root).getPropertyValue('--slide-fade')) || 0.7;
+    const plain = Array.from(document.querySelectorAll('main > .slide'));
+    const pin = document.querySelector('.work-stage__pin');
+    const stage = document.querySelector('.work-stage');
+    const clamp = (x) => Math.max(0, Math.min(1, x));
+    const last = new Map();
+    const apply = (el, amount) => {           // amount: 0 = crisp, 1 = fully blurred
+      const key = Math.round(amount * 100);
+      if (last.get(el) === key) return;
+      last.set(el, key);
+      el.style.filter = key ? `blur(${(BLUR * amount).toFixed(2)}px)` : '';
+      el.style.opacity = key ? (1 - (1 - FADE) * amount).toFixed(3) : '';
+    };
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      plain.forEach((s) => {
+        if (s.hidden) return;
+        const r = s.getBoundingClientRect();
+        const arriving = clamp(r.top / vh);           // 1 = just below the screen, 0 = in place
+        const leaving = clamp(-r.top / vh);           // 0 = in place, 1 = gone above
+        apply(s, r.top > 0 ? arriving : leaving);
+      });
+      if (pin && stage) {
+        const r = stage.getBoundingClientRect();
+        const arriving = clamp(r.top / vh);
+        const leaving = clamp((vh - r.bottom) / vh);
+        apply(pin, r.top > 0 ? arriving : leaving);
+      }
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   /* Scroll cue: moves one slide down ---------------------------------------- */
   if (cue) {
     cue.addEventListener('click', () => {

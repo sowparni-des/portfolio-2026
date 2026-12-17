@@ -262,6 +262,44 @@ html.scroll-lock { overflow: hidden; }
               opacity var(--content-ms) var(--ease-out) var(--content-delay);
 }
 
+/* Slide-to-slide transition (§6b) ----------------------------------------
+   Tied to scroll progress, so it follows the finger/trackpad and native snap.
+   The slide arriving from below starts blurred and slightly faded, and
+   sharpens as it settles; the slide leaving upwards blurs and fades. The work
+   section does this as one unit (its pinned layer), when you enter it from the
+   hero and leave it for About, not between case files. Browsers without
+   scroll-driven animations get the same effect from js/main.js.
+   Reduced motion: none of this. */
+:root { --slide-fade: 0.7; }   /* opacity at the far edge of the transition */
+
+@keyframes slide-arrive {
+  from { filter: blur(var(--transition-blur-max)); opacity: var(--slide-fade); }
+  to   { filter: blur(0); opacity: 1; }
+}
+
+@keyframes slide-leave {
+  from { filter: blur(0); opacity: 1; }
+  to   { filter: blur(var(--transition-blur-max)); opacity: var(--slide-fade); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main > .slide {
+      animation: slide-arrive linear backwards, slide-leave linear forwards;   /* each holds only on its own side */
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 100%, exit 0% exit 100%;
+    }
+
+    .work-stage { view-timeline: --work-stage block; }
+
+    .work-stage__pin {
+      animation: slide-arrive linear backwards, slide-leave linear forwards;   /* each holds only on its own side */
+      animation-timeline: --work-stage, --work-stage;
+      animation-range: entry 0% entry 100%, exit 0% exit 100%;
+    }
+  }
+}
+
 /* 7. Loader (§6 Loader) --------------------------------------------------- */
 /* Positions are offsets from the screen centre, measured from the
    Figma frames (mobile 375×812, desktop 1440×760). */
