@@ -309,7 +309,9 @@
     const stage = document.querySelector('.work-stage');
     const clamp = (x) => Math.max(0, Math.min(1, x));
     const last = new Map();
-    const apply = (el, amount) => {           // amount: 0 = crisp, 1 = fully blurred
+    const SETTLED = 0.12;                     // same no-filter zone as the CSS keyframes
+    const apply = (el, raw) => {              // raw: 0 = in place, 1 = a full screen away
+      const amount = clamp((raw - SETTLED) / (1 - SETTLED));
       const key = Math.round(amount * 100);
       if (last.get(el) === key) return;
       last.set(el, key);

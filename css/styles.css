@@ -272,14 +272,17 @@ html.scroll-lock { overflow: hidden; }
    Reduced motion: none of this. */
 :root { --slide-fade: 0.7; }   /* opacity at the far edge of the transition */
 
+/* The first/last 12% of each transition is a "settled" zone with no filter at all.
+   A phone with its browser bar hidden (or a laptop with fractional scaling) is a few
+   pixels taller than a slide, which would otherwise leave a slide very slightly
+   mid-transition, and even a tiny blur softens text. */
 @keyframes slide-arrive {
-  from { filter: blur(var(--transition-blur-max)); opacity: var(--slide-fade); }
-  to   { filter: blur(0); opacity: 1; }
+  0%        { filter: blur(var(--transition-blur-max)); opacity: var(--slide-fade); }
+  88%, 100% { filter: none; opacity: 1; }
 }
-
 @keyframes slide-leave {
-  from { filter: blur(0); opacity: 1; }
-  to   { filter: blur(var(--transition-blur-max)); opacity: var(--slide-fade); }
+  0%, 12% { filter: none; opacity: 1; }
+  100%    { filter: blur(var(--transition-blur-max)); opacity: var(--slide-fade); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
