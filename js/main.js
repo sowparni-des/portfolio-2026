@@ -275,6 +275,23 @@
 
   slides.forEach((s) => observer.observe(s));
 
+  /* Slide headings: mark the slide in view with .is-here so its heading fades
+     in from a blur; unmark it once it's fully off screen, so the heading plays
+     again on the next visit. The work stage counts as one slide (its intro
+     text stays while the case files move). */
+  const headingHosts = Array.from(document.querySelectorAll('main > .slide, main > .work-stage'));
+  const headingObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const host = entry.target;
+      if (entry.intersectionRatio >= 0.55 || (host.classList.contains('work-stage') && entry.intersectionRect.height >= window.innerHeight * 0.55)) {
+        host.classList.add('is-here');
+      } else if (!entry.isIntersecting) {
+        host.classList.remove('is-here');
+      }
+    });
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.55, 0.7, 0.85, 1] });
+  headingHosts.forEach((host) => headingObserver.observe(host));
+
   /* Scroll cue: moves one slide down ---------------------------------------- */
   if (cue) {
     cue.addEventListener('click', () => {
@@ -356,7 +373,7 @@
   // the row stops the glide, so the visitor is always in control.
   const ABOUT = {
     glideDelayMs: 1900,   // heading 0–0.7s, strip fades in 0.9–1.9s, then the glide starts
-    glideMs: 5200,
+    glideMs: 3600,        // 30% quicker than the first version (5.2s)
   };
   let glided = false;
   function glideStrip() {

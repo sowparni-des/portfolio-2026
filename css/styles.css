@@ -212,6 +212,29 @@ a { text-decoration: underline; text-underline-offset: 0.15em; }
 html.is-loading,
 html.scroll-lock { overflow: hidden; }
 
+/* Slide headings: each time a slide arrives, its heading fades in from a blur
+   to crisp (js/main.js adds .is-here to the slide in view). The hero waits
+   for the loader to finish. Reduced motion: a plain fade, no blur. */
+:root {
+  --heading-blur: 8px;
+  --heading-ms: 800ms;
+}
+
+.js .slide-heading {
+  opacity: 0;
+  filter: blur(var(--heading-blur));
+  transition: opacity var(--heading-ms) var(--ease-out), filter var(--heading-ms) var(--ease-out);
+}
+
+.js.is-ready .is-here .slide-heading {
+  opacity: 1;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .slide-heading { filter: none; }
+}
+
 /* 7. Loader (§6 Loader) --------------------------------------------------- */
 /* Positions are offsets from the screen centre, measured from the
    Figma frames (mobile 375×812, desktop 1440×760). */
@@ -977,17 +1000,8 @@ html.scroll-lock { overflow: hidden; }
 /* About sequence, once: heading fades in, then the strip (video + labels).
    The fades sit on the video and labels themselves, never on the strip around
    them, so the video's blend with the page is never cut off (no white box). */
-.js .about__title,
 .js .about__video,
 .js .about__labels { opacity: 0; }
-
-.js .about__title { transform: translateY(6px); }
-
-.about.is-in .about__title {
-  opacity: 1;
-  transform: none;
-  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
-}
 
 .about.is-in .about__video,
 .about.is-in .about__labels {
