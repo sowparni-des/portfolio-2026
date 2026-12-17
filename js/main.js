@@ -13,9 +13,10 @@
   const desktop = window.matchMedia('(min-width: 768px)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
+  // Where "loader seen" is remembered: set by LOADER_MEMORY in index.html's <head>
+  const loaderStore = () => (root.dataset.loaderMemory === 'visitor' ? localStorage : sessionStorage);
   const storage = {
-    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
-    set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } },
+    set(key, value) { try { loaderStore().setItem(key, value); } catch (e) { /* private mode */ } },
   };
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -29,7 +30,8 @@
      "welcome to my corner of the internet!" types out (~40ms a letter, ~1.5s)
      while the three doodles swap places instantly every ~630ms.
      Leaves once the page has loaded, the line is typed and the visitor has seen
-     a few swaps (about 3.2s), at most 4.5s. Click to skip. Shown once per visitor. */
+     a few swaps (about 3.2s), at most 4.5s. Click to skip.
+     Shown once per tab session or once per visitor: see LOADER_MEMORY in index.html. */
   const LOADER = {
     typeStartMs: 70,
     typeStepMs: 40,       // average per letter (20% quicker than the reference)

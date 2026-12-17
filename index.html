@@ -18,13 +18,20 @@
   <link rel="preload" href="/Assets/Fonts/Compagnon/Compagnon-Roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Assets/Fonts/PlusJakartaSans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Loader shows once per visitor. Decide before first paint so repeat visits never flash it.
-       Add ?loader to the address to see it again. -->
+  <!-- Loader: decided before first paint so returning visits never flash it.
+       LOADER_MEMORY = 'session' -> shows once per browser tab session (for reviewing).
+       LOADER_MEMORY = 'visitor' -> shows once per visitor, ever (switch to this at launch).
+       Add ?loader to the address to force it either way. -->
   <script>
     (function () {
+      var LOADER_MEMORY = 'session';
       var root = document.documentElement;
+      root.setAttribute('data-loader-memory', LOADER_MEMORY);
       var seen = false;
-      try { seen = localStorage.getItem('sp-loader-seen') === '1'; } catch (e) {}
+      try {
+        var store = LOADER_MEMORY === 'visitor' ? localStorage : sessionStorage;
+        seen = store.getItem('sp-loader-seen') === '1';
+      } catch (e) {}
       if (seen && location.search.indexOf('loader') === -1) {
         root.classList.remove('is-loading');
         root.classList.add('skip-loader', 'is-ready');
