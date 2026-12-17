@@ -266,7 +266,8 @@ html.scroll-lock { overflow: hidden; }
 
 :root {
   --duration-menu: 550ms;          /* mobile menu (reference video) */
-  --duration-menu-hover: 250ms;    /* desktop work menu, opened on hover */
+  --duration-menu-hover: 250ms;    /* desktop work menu, opening on hover */
+  --duration-menu-hover-out: 150ms;/* ...and closing: ~40% quicker */
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
@@ -394,8 +395,10 @@ html.scroll-lock { overflow: hidden; }
 }
 
 .menu-button__heart {
+  flex: none;
   width: 9px;
-  height: auto;
+  height: 8px;
+  overflow: visible;
   margin-inline: calc((2ch - 9px) / 2);
   transition: transform var(--duration-menu) var(--ease-in-out);
 }
@@ -529,10 +532,14 @@ html.scroll-lock { overflow: hidden; }
 
   .work-menu { display: block; }
 
-  /* Desktop menu opens on hover, so it fades faster */
+  /* Desktop menu opens on hover, so it fades faster, and closes faster still */
   .nav,
   .work-menu,
-  .menu-backdrop { --duration-menu: var(--duration-menu-hover); }
+  .menu-backdrop { --duration-menu: var(--duration-menu-hover-out); }
+
+  .menu-open .nav,
+  .work-menu.is-open,
+  .menu-backdrop.is-open { --duration-menu: var(--duration-menu-hover); }
 }
 
 /* 9. Scroll cue (fixed; §6 Hero, §6b) ------------------------------------- */
@@ -668,9 +675,5 @@ html.scroll-lock { overflow: hidden; }
   display: grid;
   place-items: center;
 }
-
-.slide--card:nth-child(even):has(> .placeholder),
-#career:has(> .placeholder),
-#contact:has(> .placeholder) { background: var(--color-paper-cream); }
 
 .placeholder { color: var(--color-ink-secondary); }

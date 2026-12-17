@@ -26,16 +26,16 @@
   }
 
   /* Loader (§6 Loader, timing from the reference video) ---------------------
-     1. "welcome to my corner of the internet!" types out, ~50ms a letter (~2s).
-     2. Short pause, then the three doodles swap places instantly every ~630ms.
-     3. Leaves once the page has loaded and the visitor has seen two swaps
-        (about 3.3s), at most 4.5s. Click to skip. Shown once per visitor. */
+     "welcome to my corner of the internet!" types out (~40ms a letter, ~1.5s)
+     while the three doodles swap places instantly every ~630ms.
+     Leaves once the page has loaded, the line is typed and the visitor has seen
+     a few swaps (about 3.2s), at most 4.5s. Click to skip. Shown once per visitor. */
   const LOADER = {
     typeStartMs: 70,
-    typeStepMs: 50,       // average per letter
-    typeJitterMs: 20,     // ± a little unevenness, like typing
-    swapDelayMs: 630,     // pause after typing, then between swaps
-    minSwaps: 2,
+    typeStepMs: 40,       // average per letter (20% quicker than the reference)
+    typeJitterMs: 16,     // ± a little unevenness, like typing
+    swapEveryMs: 630,     // doodles swap from the start, alongside the typing
+    minMs: 3150,          // = 5 swap beats
     maxMs: 4500,
     reducedMotionMs: 1500,
   };
@@ -94,6 +94,15 @@
       else window.addEventListener('load', resolve, { once: true });
     });
 
+    async function type() {
+      await wait(LOADER.typeStartMs);
+      for (const letter of letters) {
+        if (done) return;
+        letter.classList.add('is-typed');
+        await wait(LOADER.typeStepMs + (Math.random() * 2 - 1) * LOADER.typeJitterMs);
+      }
+    }
+
     async function run() {
       if (reduceMotion.matches) {
         letters.forEach((l) => l.classList.add('is-typed'));
@@ -101,21 +110,17 @@
         finish();
         return;
       }
-      await wait(LOADER.typeStartMs);
-      for (const letter of letters) {
-        if (done) return;
-        letter.classList.add('is-typed');
-        await wait(LOADER.typeStepMs + (Math.random() * 2 - 1) * LOADER.typeJitterMs);
-      }
-      let swaps = 0;
+      const start = performance.now();
+      let typed = false;
       let loaded = false;
+      type().then(() => { typed = true; });
       pageLoaded.then(() => { loaded = true; });
+      // Leave on a swap beat, so the doodles never jump just as it fades
       while (!done) {
-        await wait(LOADER.swapDelayMs);
+        await wait(LOADER.swapEveryMs);
         if (done) return;
-        if (loaded && swaps >= LOADER.minSwaps) { finish(); return; }
+        if (typed && loaded && performance.now() - start >= LOADER.minMs) { finish(); return; }
         swap();
-        swaps += 1;
       }
     }
 
@@ -181,7 +186,7 @@
     const cancelClose = () => { clearTimeout(closeTimer); closeTimer = null; };
     const scheduleClose = () => {
       cancelClose();
-      closeTimer = setTimeout(() => { if (open && open.panel === workMenu) closeMenu(); }, 180);
+      closeTimer = setTimeout(() => { if (open && open.panel === workMenu) closeMenu(); }, 110);
     };
 
     [workItem, workMenu].forEach((el) => {
@@ -196,12 +201,19 @@
       });
     });
 
-    // Click / keyboard: toggle, and move focus into the list for keyboard users
-    workButton.addEventListener('click', (e) => {
-      const viaKeyboard = e.detail === 0;
-      if (open && open.panel === workMenu && viaKeyboard) closeMenu({ returnFocus: true });
-      else if (open && open.panel === workMenu) { /* already open from hover: keep it */ }
-      else openMenu(workButton, workMenu, { focus: viaKeyboard });
+    // Click (or Enter): go to the first project card, cult.fit
+    workButton.addEventListener('click', () => {
+      cancelClose();
+      closeMenu();
+      const first = document.getElementById('work-cult-fit');
+      if (first) first.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+
+    // Keyboard: arrow down opens the project list and moves into it
+    workButton.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      openMenu(workButton, workMenu, { focus: true });
     });
 
     // Tabbing out of the list closes it
