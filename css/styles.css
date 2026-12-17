@@ -233,22 +233,23 @@ html.scroll-lock { overflow: hidden; }
 }
 
 /* Rise and settle: content drifts up 8px as it fades in, on a soft ease-out.
-   Career's four places do it one after another (cult, 10K, Heta Bhuta, Murb)
-   with slightly uneven gaps, so they read as one movement, not four pops. */
+   Used for the content that follows a heading: hero portrait + intro,
+   career rows, the Currently mark and the Contact links. --rise-after adds a
+   small extra delay. Career's four places go one after another (cult, 10K,
+   Heta Bhuta, Murb) with slightly uneven gaps, so they read as one movement. */
 :root { --rise: 8px; --rise-ms: 650ms; --rise-ease: cubic-bezier(0.22, 1, 0.36, 1); }
 
-.js .career__row.slide-content { transform: translateY(var(--rise)); }
+.js .rise { transform: translateY(var(--rise)); }
 
-.js.is-ready .is-typed .career__row.slide-content {
+.js.is-ready .is-typed .rise {
   transform: none;
-  transition: opacity 500ms var(--rise-ease) var(--row-delay),
-              transform var(--rise-ms) var(--rise-ease) var(--row-delay);
+  transition: opacity 500ms var(--rise-ease) calc(var(--content-delay) + var(--rise-after, 0ms)),
+              transform var(--rise-ms) var(--rise-ease) calc(var(--content-delay) + var(--rise-after, 0ms));
 }
 
-.career__row:nth-child(1) { --row-delay: var(--content-delay); }
-.career__row:nth-child(2) { --row-delay: calc(var(--content-delay) + 90ms); }
-.career__row:nth-child(3) { --row-delay: calc(var(--content-delay) + 190ms); }
-.career__row:nth-child(4) { --row-delay: calc(var(--content-delay) + 300ms); }
+.career__row:nth-child(2) { --rise-after: 90ms; }
+.career__row:nth-child(3) { --rise-after: 190ms; }
+.career__row:nth-child(4) { --rise-after: 300ms; }
 
 /* Work: the case file waits for the intro text, but only when you arrive at
    the work section, not while the files sweep between stops */
@@ -671,7 +672,7 @@ html.scroll-lock { overflow: hidden; }
 }
 
 .is-ready .is-typed .hero__role::before {
-  animation: highlighter-swipe var(--duration-slow) var(--ease-out) calc(var(--content-delay) + var(--content-ms)) forwards;
+  animation: highlighter-swipe var(--duration-slow) var(--ease-out) calc(var(--content-delay) + 100ms + var(--rise-ms)) forwards;
 }
 
 @keyframes highlighter-swipe {
