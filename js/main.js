@@ -305,11 +305,42 @@
   const aboutScroller = about && about.querySelector('.about__scroller');
   const aboutVideo = about && about.querySelector('.about__video');
 
+  // One-time glide, right to left: the row starts where Figma shows it and
+  // scrolls along until the last window is in view, then stays put. Any touch,
+  // drag, wheel or key on the row stops it, so the visitor is always in control.
+  let glided = false;
+  function glideStrip() {
+    if (glided || !aboutScroller || reduceMotion.matches) return;
+    glided = true;
+    const distance = aboutScroller.scrollWidth - aboutScroller.clientWidth;
+    if (distance <= 0) return;
+    const DELAY = 350;
+    const DURATION = Math.min(3200, Math.max(1600, distance * 3.2));
+    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    let start = null;
+    let stopped = false;
+    const stop = () => { stopped = true; };
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((type) =>
+      aboutScroller.addEventListener(type, stop, { once: true, passive: true }));
+    setTimeout(() => {
+      const from = aboutScroller.scrollLeft;
+      const step = (now) => {
+        if (stopped) return;
+        if (start === null) start = now;
+        const p = Math.min(1, (now - start) / DURATION);
+        aboutScroller.scrollLeft = from + (distance - from) * ease(p);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, DELAY);
+  }
+
   if (about) {
     const aboutObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          about.classList.add('is-in');                     // entrance runs once
+          about.classList.add('is-in');
+          glideStrip();                                     // runs once
           if (aboutVideo && !reduceMotion.matches) aboutVideo.play().catch(() => {});
         } else if (aboutVideo) {
           aboutVideo.pause();
