@@ -620,6 +620,7 @@
 .cs-numbered li::marker { font-weight: 400; }
 
 .cs-figure { display: block; width: 100%; height: auto; }
+picture.cs-figure img { display: block; width: 100%; height: auto; }
 
 .cs-testimonial { display: flex; flex-direction: column; gap: 10px; margin: 0; color: var(--color-ink-secondary); }
 .cs-testimonial figcaption { text-align: right; }
@@ -635,6 +636,8 @@
   .cs-figure { max-width: 720px; margin-inline: auto; }
   .cs-figure--wide { max-width: 860px; }
   .cs-figure--tall { max-width: 520px; }
+  .cs-figure--full { max-width: none; }          /* wide desktop exports fill the column */
+  .cs-figure--small { max-width: 400px; }        /* the toggle crop is a small (345px) image */
 
   .cs-testimonial { max-width: 720px; margin-inline: auto; }
 
