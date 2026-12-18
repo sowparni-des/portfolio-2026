@@ -583,12 +583,21 @@ html.scroll-lock { overflow: hidden; }
   text-decoration: none;
 }
 
-.work-menu__link:hover,
-.work-menu__link:focus-visible {
+/* Underlined like every other link; lime highlighter sweeps in on hover / focus */
+.work-menu__label {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  background: linear-gradient(var(--color-accent-lime), var(--color-accent-lime)) no-repeat left 55% / 0% 100%;
+  transition: background-size var(--duration-slow) var(--ease-out);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .work-menu__link:hover .work-menu__label { background-size: 100% 100%; }
+}
+.work-menu__link:focus-visible .work-menu__label { background-size: 100% 100%; }
 
 /* Backdrop behind open menus: page blurred and dimmed */
 .menu-backdrop {
