@@ -627,6 +627,9 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
 
 .cs-metrics--three .cs-metric { width: 105px; }
 
+/* Looping demo in place of an image (confidentiality toggle, 1218 x 740) */
+.cs-clip { position: relative; aspect-ratio: 1218 / 740; overflow: hidden; background: var(--color-paper-cream); }
+
 @media (min-width: 768px) {
   .cs-hero__media--jimini { aspect-ratio: 3120 / 1890; }
 
@@ -637,7 +640,7 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
   .cs-figure--wide { max-width: 860px; }
   .cs-figure--tall { max-width: 520px; }
   .cs-figure--full { max-width: none; }          /* wide desktop exports fill the column */
-  .cs-figure--small { max-width: 400px; }        /* the toggle crop is a small (345px) image */
+  .cs-figure--toggle { max-width: 560px; }
 
   .cs-testimonial { max-width: 720px; margin-inline: auto; }
 
