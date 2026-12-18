@@ -648,3 +648,14 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
 
   .cs--jimini #solution .cs-square { aspect-ratio: 1; width: min(100%, 560px, 75svh); }
 }
+
+/* 404 page ---------------------------------------------------------------- */
+.cs-404__block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+  min-height: calc(100svh - 230px);
+  justify-content: center;
+}
+.cs-404__block h1 { font-weight: 400; }

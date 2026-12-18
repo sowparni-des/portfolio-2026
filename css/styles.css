@@ -597,7 +597,8 @@ html.scroll-lock { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
   .work-menu__link:hover .work-menu__label { background-size: 100% 100%; }
 }
-.work-menu__link:focus-visible .work-menu__label { background-size: 100% 100%; }
+.work-menu__link:focus-visible .work-menu__label,
+.work-menu__link[aria-current="page"] .work-menu__label { background-size: 100% 100%; }
 
 /* Backdrop behind open menus: page blurred and dimmed */
 .menu-backdrop {
