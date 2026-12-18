@@ -444,9 +444,6 @@
 .cs-summary--split { display: flex; flex-direction: column; gap: 40px; margin-top: 50px; }
 .cs-summary--split .cs-meta { gap: 15px; }
 .cs-summary--split .cs-linkbar { margin-top: 10px; }        /* 50px above the dashed bar, as on Cult */
-.cs-overview { display: flex; flex-direction: column; gap: 5px; }
-.cs-overview__lead { font-weight: 400; }
-.cs-overview__body { margin-top: 5px; color: var(--color-ink-secondary); }
 
 .cs-square,
 .cs-portrait {
@@ -577,9 +574,6 @@
   .cs-summary--split .cs-overview { grid-area: overview; }
   .cs-summary--split .cs-meta { grid-area: meta; gap: 25px; }
   .cs-summary--split .cs-linkbar { grid-area: link; margin-top: 50px; }
-  .cs-overview__lead,
-  .cs-overview__body { font-size: 1.25rem; color: var(--color-ink-default); }   /* Cult overview: 20px */
-  .cs-overview__body { margin-top: 5px; }
 
   /* Challenge and solution: copy first, then the picture at full width */
   .cs-split { gap: 15px; }

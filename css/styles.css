@@ -1013,7 +1013,7 @@ main:focus { outline: none; }
   }
 }
 
-.card:active .card__inner,
+/* Keyboard focus only: a tap on a phone shouldn't nudge the card */
 .card:focus-visible .card__inner { transform: translateY(calc(-6 * var(--u))) rotate(-1.2deg); }
 
 /* Mobile-only title-note tweaks from the Figma mobile frames (longer titles) */
