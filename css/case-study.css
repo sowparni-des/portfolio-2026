@@ -427,7 +427,7 @@
    Hey Elsa (Figma mobile 1:2964; desktop adapted from the Cult layout)
    ====================================================================== */
 
-.cs--elsa { --cs-gap-section: 50px; }
+.cs--mf { --cs-gap-section: 50px; }
 
 /* Text sections: label/title block, body paragraphs and lists 10px apart */
 .cs-section--text { display: flex; flex-direction: column; gap: 10px; }
@@ -441,10 +441,10 @@
 .cs-hero__media--elsa { aspect-ratio: 1080 / 1350; }
 .cs-hero__media--elsa .cs-video--fill { object-position: 50% 62%; }
 
-.cs-summary--elsa { display: flex; flex-direction: column; gap: 0; margin-top: 50px; margin-bottom: 50px; }
-.cs-summary--elsa .cs-meta { order: 1; gap: 15px; }
-.cs-summary--elsa .cs-linkbar { order: 2; }
-.cs-summary--elsa .cs-overview { order: 3; }
+.cs-summary--split { display: flex; flex-direction: column; gap: 0; margin-top: 50px; margin-bottom: 50px; }
+.cs-summary--split .cs-meta { order: 1; gap: 15px; }
+.cs-summary--split .cs-linkbar { order: 2; }
+.cs-summary--split .cs-overview { order: 3; }
 .cs-overview { display: flex; flex-direction: column; gap: 5px; }
 .cs-overview__lead { font-weight: 400; }
 .cs-overview__body { margin-top: 5px; color: var(--color-ink-secondary); }
@@ -556,7 +556,7 @@
 .cs-pair--tight { gap: 10px; }
 
 @media (min-width: 768px) {
-  .cs--elsa { --cs-gap-section: 100px; }
+  .cs--mf { --cs-gap-section: 100px; }
 
   .cs-section--text { gap: 15px; }
   .cs-checklist--list { gap: 15px; }
@@ -568,7 +568,7 @@
   /* Full width, cropped in on the mascot (your 2080 x 1260 reference) */
   .cs-hero__media--elsa { aspect-ratio: 2080 / 1260; }
   .cs-hero__media--elsa .cs-video--fill { object-position: 50% 64%; }
-  .cs-summary--elsa {
+  .cs-summary--split {
     display: grid;
     grid-template-columns: minmax(0, 650fr) minmax(0, 310fr);
     grid-template-areas: "overview meta" "link link";
@@ -576,9 +576,9 @@
     row-gap: 0;
     margin-bottom: 0;
   }
-  .cs-summary--elsa .cs-overview { grid-area: overview; }
-  .cs-summary--elsa .cs-meta { grid-area: meta; gap: 25px; }
-  .cs-summary--elsa .cs-linkbar { grid-area: link; }
+  .cs-summary--split .cs-overview { grid-area: overview; }
+  .cs-summary--split .cs-meta { grid-area: meta; gap: 25px; }
+  .cs-summary--split .cs-linkbar { grid-area: link; }
   .cs-overview__lead,
   .cs-overview__body { font-size: 1.25rem; color: var(--color-ink-default); }   /* Cult overview: 20px */
   .cs-overview__body { margin-top: 5px; }
@@ -615,4 +615,38 @@
 
   .cs-pair--tight { gap: 20px; }
   .cs-pair--tight > .cs-portrait { flex: 1 1 0; min-width: 0; }
+}
+
+/* ======================================================================
+   Jimini AI (Figma mobile 1:2281; desktop follows the Elsa pattern)
+   ====================================================================== */
+
+.cs-hero__media--jimini picture,
+.cs-hero__media--jimini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.cs-numbered { display: flex; flex-direction: column; gap: 10px; padding-left: 22.5px; list-style: decimal; }
+.cs-numbered li::marker { font-weight: 400; }
+
+.cs-figure { display: block; width: 100%; height: auto; }
+
+.cs-testimonial { display: flex; flex-direction: column; gap: 10px; margin: 0; color: var(--color-ink-secondary); }
+.cs-testimonial figcaption { text-align: right; }
+
+.cs-metrics--three .cs-metric { width: 105px; }
+
+@media (min-width: 768px) {
+  .cs-hero__media--jimini { aspect-ratio: 3120 / 1890; }
+
+  .cs-numbered { gap: 15px; padding-left: 27px; }
+
+  /* Screens and diagrams: centred at a readable size rather than stretched */
+  .cs-figure { max-width: 720px; margin-inline: auto; }
+  .cs-figure--wide { max-width: 860px; }
+  .cs-figure--tall { max-width: 520px; }
+
+  .cs-testimonial { max-width: 720px; margin-inline: auto; }
+
+  .cs-metrics--three .cs-metric { width: 200px; }
+
+  .cs--jimini #solution .cs-square { aspect-ratio: 1; width: min(100%, 560px, 75svh); }
 }

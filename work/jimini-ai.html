@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="case-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>jimini AI legal copilot · sowparni :) product designer</title>
+  <meta name="description" content="Jimini AI: bringing legal research, drafting and case management into one privacy-first mobile workspace.">
+
+  <link rel="icon" type="image/svg+xml" href="/Assets/Meta/Fav%20Icons/Favicon.svg">
+  <meta property="og:title" content="jimini AI legal copilot · sowparni :)">
+  <meta property="og:description" content="Bringing legal research, drafting and case management into one mobile workspace.">
+  <meta property="og:image" content="/Assets/Meta/OG%20Image.png">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="/Assets/Fonts/Compagnon/Compagnon-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/Assets/Fonts/PlusJakartaSans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/case-study.css">
+  <script src="/js/main.js" defer></script>
+  <script src="/js/case-study.js" defer></script>
+
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <!-- Mobile header (Figma mobile frame): logo + menu. Desktop shows the back link instead. -->
+  <header class="site-header case-header" id="site-header">
+    <nav class="nav" aria-label="main">
+      <a class="nav__logo" href="/">sowparni:)</a>
+
+      <!-- Desktop links ("work" stays highlighted on case study pages) -->
+      <ul class="nav__links" role="list">
+        <li class="nav__work">
+          <button class="nav-link is-current" type="button" aria-current="page" aria-expanded="false" aria-controls="work-menu">
+            <span class="nav-link__label">work</span><span aria-hidden="true">:)</span>
+          </button>
+        </li>
+        <li>
+          <a class="nav-link" href="/#about"><span class="nav-link__label">about</span><span aria-hidden="true">:3</span></a>
+        </li>
+      </ul>
+
+      <a class="resume-link nav__resume" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener">
+        <span class="nav-link__label">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)">
+      </a>
+
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span aria-hidden="true">[menu</span><svg class="menu-button__heart" width="9" height="8" viewBox="0 0 9 8" overflow="visible" aria-hidden="true" focusable="false"><path d="M-7.28873e-07 2.57143C-5.04072e-07 5.14286 4.5 7.71429 4.5 7.71429C4.5 7.71429 9 5.14286 9 2.57143C9 1.23707 8.35714 5.62004e-08 6.75 1.96701e-07C4.66077 3.79347e-07 4.50862 2.04975 4.5 2.48914C4.49138 2.04974 4.33923 -1.08029e-05 2.25 5.90104e-07C0.642857 9.35426e-06 -8.45526e-07 1.23707 -7.28873e-07 2.57143Z" fill="currentColor"/></svg><span aria-hidden="true">]</span>
+        <span class="visually-hidden">menu</span>
+      </button>
+    </nav>
+
+    <!-- Desktop: work projects menu -->
+    <div class="work-menu" id="work-menu" inert>
+      <ul class="work-menu__list" role="list">
+        <li><a class="work-menu__link mono-m" href="/work/cult-fit">redesigning cult.fit’s website<br>[live] [2026]</a></li>
+        <li><a class="work-menu__link mono-m" href="/work/hey-elsa">hey elsa: teaching crypto through action<br>[personal project]</a></li>
+        <li><a class="work-menu__link mono-m" href="/work/jimini-ai" aria-current="page">jimini AI: making legal workflows easier<br>[personal project]</a></li>
+      </ul>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" inert>
+      <ul class="mobile-menu__list" role="list">
+        <li><a class="nav-link is-current" href="/#work" aria-current="page"><span class="nav-link__label">work</span><span aria-hidden="true">:)</span></a></li>
+        <li><a class="nav-link" href="/#about"><span class="nav-link__label">about</span><span aria-hidden="true">:3</span></a></li>
+        <li>
+          <a class="resume-link resume-link--menu" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener">
+            <span class="nav-link__label">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"><span class="resume-link__emote" aria-hidden="true">:]</span>
+          </a>
+        </li>
+      </ul>
+      <ul class="social-links" role="list">
+        <li><a class="social-link" href="mailto:sowparni.99@gmail.com" aria-label="email"><img src="/Assets/Icons/Email%20Icon.svg" width="24" height="24" alt=""></a></li>
+        <li><a class="social-link" href="https://www.linkedin.com/in/sowparni-harish/" target="_blank" rel="noopener" aria-label="linkedin (opens in a new tab)"><img src="/Assets/Icons/LinkedIn%20Icon.svg" width="24" height="24" alt=""></a></li>
+        <li><a class="social-link" href="https://x.com/SowparniHarish" target="_blank" rel="noopener" aria-label="x (opens in a new tab)"><img class="social-link__x" src="/Assets/Icons/X%20Icon.png" width="20" height="20" alt=""></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+
+  <main id="main" class="cs cs--mf cs--jimini" tabindex="-1">
+
+    <a class="cs-back mono-m" href="/#work-jimini-ai"><img src="/Assets/Icons/Back%20Arrow%20Icon.svg" width="8" height="9" alt=""><span class="cs-back__label">back</span></a>
+
+    <!-- Top block (Figma mobile 1:2283, 1:2288) ------------------------- -->
+    <header class="cs-hero">
+      <p class="cs-tags mono-s">[legal chatbot] [privacy &amp; security UX]</p>
+      <h1 class="cs-title mono-title-l">Jimini AI: Bringing legal research, drafting and case management into one mobile workspace</h1>
+    </header>
+
+    <div class="cs-hero__media cs-hero__media--jimini">
+      <picture>
+        <source media="(min-width: 768px)" srcset="/Assets/Case%20Studies/Jimini/Optimised/Hero%20Image%20desktop.webp" width="3120" height="1890">
+        <img src="/Assets/Case%20Studies/Jimini/Optimised/Hero%20Image.webp" width="1035" height="885" fetchpriority="high" alt="Two phones on a blue background: the Jimini splash screen, and a chat analysing a non-compete agreement for risks">
+      </picture>
+    </div>
+
+    <!-- Mobile (Figma): details, prototype link, overview. Desktop (like Cult): overview beside the details, link below -->
+    <div class="cs-summary cs-summary--split">
+      <section class="cs-overview" id="overview" aria-labelledby="overview-title">
+        <p class="cs-label mono-s">OVERVIEW</p>
+        <h2 class="cs-overview__lead sans-title" id="overview-title">Lawyers lose significant time to repetitive document work, research, and drafting.</h2>
+        <p class="cs-overview__body sans-body-s">Yet, adopting AI in legal practice raises serious concerns about client confidentiality and data security.</p>
+      </section>
+      <dl class="cs-meta">
+        <div><dt class="cs-label mono-s">Role</dt><dd class="cs-meta__value">User research, UI/UX design, interaction design, prototyping, privacy UX, usability testing</dd></div>
+        <div><dt class="cs-label mono-s">Timeline</dt><dd class="cs-meta__value">4 weeks (solo project)</dd></div>
+        <div><dt class="cs-label mono-s">Industry</dt><dd class="cs-meta__value">Legal tech</dd></div>
+        <div><dt class="cs-label mono-s">Constraints</dt><dd class="cs-meta__value">
+          <ul class="cs-checklist" role="list">
+            <li>Few test users</li>
+            <li>High security requirements</li>
+            <li>Target audience: Legal professionals at all levels</li>
+            <li>Mobile-first design</li>
+          </ul>
+        </dd></div>
+      </dl>
+      <div class="cs-linkbar">
+        <a class="cs-link mono-l" href="https://www.figma.com/proto/f78eJLnDJwvSiKmPFAper0/Jimini-AI?node-id=664-2813&amp;viewport=59%2C103%2C0.27&amp;t=DPkiOMYe1cyJULQW-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=664%3A2755&amp;page-id=664%3A2754" target="_blank" rel="noopener"><span class="cs-link__label">test jimini yourself</span><img class="cs-link__arrow" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+      </div>
+    </div>
+
+    <!-- Narrative -------------------------------------------------------- -->
+    <div class="cs-narrative">
+
+      <section class="cs-section cs-section--text cs-split" id="challenge" aria-labelledby="challenge-title">
+        <div class="cs-split__text">
+          <div class="cs-intro">
+            <p class="cs-label mono-s">THE CHALLENGE</p>
+            <h2 class="cs-headline sans-title" id="challenge-title">Lawyers spend only 30% of their day on billable work.</h2>
+          </div>
+          <p class="cs-body sans-body-s">...with the rest absorbed by research, drafting, administration, and workflow friction. This inefficiency is compounded by growing concerns about confidentiality and client data security when adopting AI tools.</p>
+          <p class="cs-body sans-body-s">With Jimini AI, my goal was twofold:</p>
+          <ol class="cs-numbered cs-body sans-body-s">
+            <li>Increase billable productivity by streamlining research, drafting, and document analysis.</li>
+            <li>Build trust through privacy-first design.</li>
+          </ol>
+        </div>
+        <img class="cs-split__media cs-challenge-art" src="/Assets/Case%20Studies/Jimini/Optimised/Lawyer%20and%20paperwork%20illustration.webp" width="1080" height="629" loading="lazy" alt="Doodle of a frazzled lawyer at a desk under a toppling tower of paperwork">
+      </section>
+
+      <section class="cs-section cs-section--text cs-split cs-split--media-first" id="solution" aria-labelledby="solution-title">
+        <div class="cs-intro cs-split__head">
+          <p class="cs-label mono-s">THE SOLUTION</p>
+          <h2 class="cs-headline sans-title" id="solution-title">Jimini AI, a comprehensive, mobile-first AI-copilot that can draft documents, analyze them for risks and compliance, and surface relevant case law.</h2>
+        </div>
+        <div class="cs-split__media cs-square">
+          <video width="1080" height="1080" class="cs-video cs-video--fill" muted loop playsinline preload="none" poster="/Assets/Case%20Studies/Jimini/Optimised/New%20thread%20mobile%20mockup%20Poster.webp" aria-label="Typing a request into a new Jimini thread to analyse a non-compete agreement, with the case and file attached">
+            <source src="/Assets/Case%20Studies/Jimini/Optimised/New%20thread%20mobile%20mockup.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="cs-split__text">
+          <p class="cs-body sans-body-s">Seamless privacy controls like confidential mode, granular sync settings, and export confirmations built into the flow.</p>
+          <p class="cs-body sans-body-s">Document review powered by AI, with tabs for Changes, Risks &amp; Issues, Suggestions, and Summaries, updated in real time.</p>
+          <p class="cs-body sans-body-s">End-to-end prototype ready for testing.</p>
+          <p class="cs-body sans-body-s">By focusing on both productivity and privacy, Jimini delivers value to solo practitioners and large firms alike.</p>
+          <dl class="cs-metrics cs-metrics--three">
+            <div class="cs-metric"><dt class="mono-title-s">30-40%</dt><dd class="sans-home-l">faster document review (projected)</dd></div>
+            <div class="cs-metric"><dt class="mono-title-s">2x</dt><dd class="sans-home-l">faster to find the right documents (expected)</dd></div>
+            <div class="cs-metric"><dt class="mono-title-s">&lt;3s</dt><dd class="sans-home-l">to find key privacy features</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--text" id="research" aria-labelledby="research-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">DISCOVERY &amp; RESEARCH</p>
+          <h2 class="cs-headline sans-title" id="research-title">Fast, focused learning under constraints</h2>
+        </div>
+        <div class="cs-findings">
+          <div class="cs-sub">
+            <p class="cs-body sans-body-s">Spoke with two recent law graduates and a law student to understand workflow bottlenecks.</p>
+            <p class="cs-body sans-body-s">Studied how AI assistants are integrated into high-stakes industries like finance and healthcare for inspiration on privacy features.</p>
+            <p class="cs-body sans-body-s">Noted that while many tools offer AI document analysis, few integrate drafting + research + review in one flow without significant security trade-offs.</p>
+          </div>
+          <img class="cs-figure" src="/Assets/Case%20Studies/Jimini/Optimised/Chlo%C3%A9%20Laurent%20persona%20card.webp" width="1035" height="877" loading="lazy" alt="User persona card for Chloé Laurent, 34, a junior partner at a corporate law firm in New York, with her background, tech comfort, goals, frustrations and motivations">
+          <div class="cs-sub">
+            <h3 class="cs-label mono-m">A DAY IN CHLOE’S LIFE</h3>
+            <p class="cs-body sans-body-s">To understand how Jimini could make a difference, I mapped Chloe’s typical workflow as a junior partner at a corporate law firm. What stood out was not just the tasks but the emotional toll. Frequent low points are caused by repetitive work, time pressure, and distraction.</p>
+            <img class="cs-figure" src="/Assets/Case%20Studies/Jimini/Optimised/Journey%20map%20with%20and%20without%20Jimini.webp" width="1035" height="665" loading="lazy" alt="Journey map of Chloé’s workday from case assignment to reflection: with Jimini her mood climbs steadily, without it she dips at drafting and notifications">
+          </div>
+          <div class="cs-sub">
+            <h3 class="cs-label mono-m">TOP INSIGHTS DISCOVERED</h3>
+            <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+              <li><strong>Trust &gt; speed:</strong> Citation chips and source cards were essential.</li>
+              <li><strong>Privacy must be visible:</strong> Legal practitioners aren’t comfortable using AI tools and new apps.</li>
+              <li><strong>Export anxiety is real:</strong> Users want a clear final check before anything leaves the app.</li>
+              <li><strong>Mobile confidence cues:</strong> Older gen lawyers do not trust mobile-based apps where human error is high due to smaller screen sizes.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--text" id="define" aria-labelledby="define-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">DEFINE</p>
+          <h2 class="cs-headline sans-title" id="define-title">How might we design an AI copilot that not only drafts, analyzes, and researches legal documents, but also builds trust through confidentiality, seamless integration with case management, and firm-specific adaptability?</h2>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--text" id="approach" aria-labelledby="approach-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">DESIGN APPROACH</p>
+          <h2 class="cs-headline sans-title" id="approach-title">Evolving beyond a chatbot</h2>
+        </div>
+        <p class="cs-body sans-body-s">Initially, I imagined Jimini as just a legal chatbot, but during research and early testing, I learned that lawyers often need structured document handling, not just conversational answers.</p>
+        <p class="cs-body sans-body-s">This insight led me to expand the scope into two connected flows:</p>
+        <ol class="cs-numbered cs-body sans-body-s">
+          <li><strong>Chatbot tab</strong> - quick drafting, research, and case Q&amp;A.</li>
+          <li><strong>Document Review flow</strong> - organized upload, review, and secure processing of case files.</li>
+        </ol>
+        <p class="cs-body sans-body-s">To stay focused and deliver a feasible, polished prototype within the timeline, I deliberately chose to design only these two flows.</p>
+        <img class="cs-figure cs-figure--wide" src="/Assets/Case%20Studies/Jimini/Optimised/Product%20information%20architecture%20diagram.webp" width="1035" height="673" loading="lazy" alt="Information architecture: splash and login lead to Home, Database, Chatbot, Notifications and Profile, with the chatbot branch covering new thread, upload, questions, answer, metrics, document review and actions">
+      </section>
+
+      <section class="cs-section" id="core-flows" aria-labelledby="flows-title">
+        <div class="cs-section--text">
+          <div class="cs-intro">
+            <p class="cs-label mono-s">CORE FLOWS</p>
+            <h2 class="cs-headline sans-title" id="flows-title">Designing the essential journeys.</h2>
+          </div>
+          <p class="cs-body sans-body-s">I decided to design two flows in depth: Analyzing With Chatbot and Document Review. These were the most critical for proving value to lawyers while staying within time constraints.</p>
+          <p class="cs-body sans-body-s">Other screens (dashboard, notifications, profile, settings) were designed to support security and transparency but weren’t explored in detail.</p>
+        </div>
+
+        <div class="cs-sub">
+          <h3 class="cs-label mono-m">FLOW 1: ANALYZING WITH CHATBOT</h3>
+          <img class="cs-figure" src="/Assets/Case%20Studies/Jimini/Optimised/Chatbot%20paper%20sketches.webp" width="1035" height="1612" loading="lazy" alt="Paper sketches of the chatbot flow">
+          <img class="cs-figure" src="/Assets/Case%20Studies/Jimini/Optimised/Chatbot%20wireframes.webp" width="1035" height="646" loading="lazy" alt="Greyscale wireframes of the chatbot screens">
+          <img class="cs-figure cs-figure--tall" src="/Assets/Case%20Studies/Jimini/Optimised/Annotated%20chatbot%20prototype%20screens.webp" width="1035" height="4753" loading="lazy" alt="Annotated chatbot prototype screens: new thread, uploading and sorting files, the answer with a bento grid of risks, changes and suggestions, the thread menu with confidential mode, and the export modal">
+          <p class="cs-body sans-body-s">Users can upload, sort, and analyze documents directly in chat. Jimini answers specific questions and extracts risks, changes, and suggestions into a clear bento grid. Chats auto-link to relevant cases, the thread menu includes confidential mode, and the export modal offers flexible output options like reports, summaries, or redacted copies.</p>
+          <p class="cs-body sans-body-s">This experience seamlessly transitions into the Document Review flow, so users can go from quick answers to deeper structured analysis without breaking context.</p>
+        </div>
+
+        <div class="cs-sub">
+          <h3 class="cs-label mono-m">FLOW 2: DOCUMENT REVIEW</h3>
+          <img class="cs-figure" src="/Assets/Case%20Studies/Jimini/Optimised/Document%20review%20paper%20sketches.webp" width="1035" height="1671" loading="lazy" alt="Paper sketches of the document review flow">
+          <img class="cs-figure cs-figure--tall" src="/Assets/Case%20Studies/Jimini/Optimised/Annotated%20document%20review%20prototype%20screens.webp" width="1035" height="3700" loading="lazy" alt="Annotated document review screens: the edit document entry point, tabs for changes, risks and issues, suggestions and summary, and clause-level edits">
+          <p class="cs-body sans-body-s">After the document is analyzed, Jimini guides the user into a structured review flow. Users can dive into clause-level insights, red flags, and suggested edits, all while keeping the original case context intact.</p>
+          <p class="cs-body sans-body-s">This flow builds on the initial chatbot answer, offering a deeper, systematic layer of review without requiring users to restart or re-upload.</p>
+        </div>
+
+        <figure class="cs-testimonial mono-m">
+          <blockquote>“When I asked the chatbot questions, the fact that [Jimini] gives me clauses that could be improved upon and risks. That bit was insane, I loved it.”</blockquote>
+          <figcaption>- Litigation Lawyer</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section" id="edge-cases" aria-labelledby="edge-title">
+        <div class="cs-section--text">
+          <div class="cs-intro">
+            <p class="cs-label mono-s">EDGE CASES</p>
+            <h2 class="cs-headline sans-title" id="edge-title">Designing for the “what ifs?”</h2>
+          </div>
+          <p class="cs-body sans-body-s">Legal workflows can’t afford surprises. I designed for edge cases to ensure that Jimini remains reliable, secure, and transparent, even when things don’t go as planned.</p>
+        </div>
+        <div class="cs-sub">
+          <h3 class="cs-label mono-m">ERRORS &amp; RELIABILITY</h3>
+          <img class="cs-figure cs-figure--wide" src="/Assets/Case%20Studies/Jimini/Optimised/Home%20and%20notification%20sync%20failure%20mockups.webp" width="1035" height="678" loading="lazy" alt="Home tab with a ‘sync failed’ alert, and the notifications tab keeping the failed sync with retry options">
+          <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+            <li>Sync failed (urgent alert) – critical sync issues surface immediately on the home tab.</li>
+            <li>Follow-up notification – failed sync persists in notifications tab for traceability.</li>
+          </ul>
+          <img class="cs-figure cs-figure--wide" src="/Assets/Case%20Studies/Jimini/Optimised/Chat%20thread%20sync%20error%20mockup.webp" width="1035" height="690" loading="lazy" alt="A chat thread showing an inline ‘error syncing’ label under its title">
+          <p class="cs-body sans-body-s">Error syncing (chat thread) – inline alert highlights immediately when sync fails.</p>
+        </div>
+        <div class="cs-sub">
+          <h3 class="cs-label mono-m">CLARITY &amp; TRANSPARENCY</h3>
+          <img class="cs-figure" src="/Assets/Case%20Studies/Jimini/Optimised/Notifications%20empty%20state%20mockup.webp" width="1035" height="1152" loading="lazy" alt="Notifications empty state: ‘You’re all caught up!’ with a prompt to set up custom alerts">
+          <p class="cs-body sans-body-s">Notifications empty state – explains absence of updates, reducing confusion.</p>
+        </div>
+      </section>
+
+      <section class="cs-section" id="privacy" aria-labelledby="privacy-title">
+        <div class="cs-section--text">
+          <div class="cs-intro">
+            <p class="cs-label mono-s">PRIVACY &amp; SECURITY ENHANCEMENTS</p>
+            <h2 class="cs-headline sans-title" id="privacy-title">Confidentiality as a feature.</h2>
+          </div>
+          <p class="cs-body sans-body-s">I built subtle but critical safeguards into Jimini’s workflow:</p>
+        </div>
+        <div class="cs-sub">
+          <img class="cs-figure cs-figure--wide" src="/Assets/Case%20Studies/Jimini/Optimised/Confidentiality%20toggle%20mockup.webp" width="345" height="210" loading="lazy" alt="The home screen header with a lock icon that turns on confidential mode">
+          <p class="cs-body sans-body-s">The confidentiality toggle lets users instantly switch to a private mode where chats are stored locally and not synced to the cloud, ensuring sensitive information stays protected.</p>
+        </div>
+        <div class="cs-sub">
+          <img class="cs-figure cs-figure--wide" src="/Assets/Case%20Studies/Jimini/Optimised/Chat%20and%20case%20privacy%20badge%20mockups.webp" width="1035" height="690" loading="lazy" alt="A chat showing a ‘synced to P&amp;R Holdings’ chip, beside the case list with privacy badges on each case">
+          <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+            <li>Sync status chip with cloud/device icon based on user’s preference for each case for transparency and security. Individual chat confidentiality badge.</li>
+            <li>Case privacy badges in case list for quick scanning. Some cases are only accessible in confidentiality mode.</li>
+          </ul>
+        </div>
+        <div class="cs-sub">
+          <img class="cs-figure" src="/Assets/Case%20Studies/Jimini/Optimised/Export%20and%20redaction%20confirmation%20mockups.webp" width="1035" height="997" loading="lazy" alt="The export sheet with format and redaction options, and a ‘confirm export without redaction’ dialog">
+          <p class="cs-body sans-body-s">While speed is important, exporting legal documents without redaction poses significant risk. To address this, I introduced a confirmation modal that explicitly asks the user to confirm their choice before proceeding.</p>
+        </div>
+        <div class="cs-sub">
+          <img class="cs-figure" src="/Assets/Case%20Studies/Jimini/Optimised/Sensitive%20content%20blocked%20mockup.webp" width="1035" height="990" loading="lazy" alt="A phone lock screen showing a Jimini notification that reads ‘Sensitive content blocked’">
+          <p class="cs-body sans-body-s">To prevent accidental leaks, sensitive notification content is hidden on the lock screen. Users only see a generic alert until they unlock the app, reinforcing confidentiality without disrupting awareness.</p>
+        </div>
+      </section>
+
+      <section class="cs-section" id="testing" aria-labelledby="testing-title">
+        <div class="cs-section--text">
+          <div class="cs-intro">
+            <p class="cs-label mono-s">TESTING &amp; FEEDBACK</p>
+            <h2 class="cs-headline sans-title" id="testing-title">Putting Jimini in lawyers’ hands.</h2>
+          </div>
+          <p class="cs-body sans-body-s">I ran usability testing with one law student and two practicing lawyers to see how well Jimini supported real legal tasks. Each participant completed scenario-based flows from checking deadlines to analyzing contracts and exporting documents.</p>
+          <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+            <li><strong>Deadlines:</strong> 2/3 located deadlines quickly; 1 needed a clarified prompt.</li>
+            <li><strong>Document analysis using the chatbot:</strong> All 3 found and used the chatbot smoothly, uploading documents and exploring risk metrics.</li>
+            <li><strong>Document review &amp; export:</strong> All 3 clicked the Edit Document CTA immediately, but hesitated with the tabbed review panel and export menu.</li>
+            <li><strong>Confidentiality mode:</strong> All 3 discovered the toggle within seconds.</li>
+          </ul>
+        </div>
+        <div class="cs-sub">
+          <h3 class="cs-label mono-m">KEY FEEDBACK HIGHLIGHTS</h3>
+          <p class="cs-body sans-body-s"><strong>Law student:</strong> Loved the notifications tab and document edit mode (“out-of-the-box features I’ve never seen elsewhere”). Wished for built-in legal term lookup.</p>
+          <p class="cs-body sans-body-s"><strong>Lawyer 1:</strong> Praised deadlines and chatbot risk analysis (“insanely useful when under client pressure”). Flagged security concerns, and suggested watermarking exports and automatic case scheduling via govt APIs.</p>
+          <p class="cs-body sans-body-s"><strong>Lawyer 2:</strong> Echoed trust concerns in older gen lawyers but saw strong adoption potential among younger lawyers if paired with admin oversight features.</p>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section--text" id="reflection" aria-labelledby="reflection-title">
+        <div class="cs-intro">
+          <p class="cs-label mono-s">REFLECTION</p>
+          <h2 class="cs-headline sans-title" id="reflection-title">Balancing act (UX vs. Security).</h2>
+        </div>
+        <p class="cs-body sans-body-s">Designing Jimini taught me how to balance speed, clarity, and security in a high-trust domain like law. Small details like sync chips, privacy badges, and export confirmations mattered way more than flashy AI tricks. As one lawyer put it, “Lawyers are pretty careful and the older generation will take a lot of time to trust AI. The younger generation would be willing to try.” That insight shaped how I balanced efficiency with reassurance.</p>
+        <p class="cs-body sans-body-s">I learned the value of progressive disclosure: giving users their answer first, then letting them dive into deeper analysis and edits when they’re ready. Small usability tweaks here had a big impact during testing.</p>
+        <p class="cs-body sans-body-s">Most importantly, this project showed me that AI-powered tools won’t succeed on intelligence alone. They need to feel reliable, private, and respectful of user control.</p>
+        <p class="cs-body sans-body-s">The testing validated my core flows, but also surfaced opportunities:</p>
+        <ul class="cs-checklist cs-checklist--list cs-body sans-body-s" role="list">
+          <li>Refining document review interactions (making the tabs more discoverable).</li>
+          <li>Strengthening trust affordances (adding watermarks, export tracking).</li>
+          <li>Exploring firm-level admin features to support enterprise adoption.</li>
+        </ul>
+        <p class="cs-body sans-body-s">Next, I’d love to test with mid-size firm teams to validate collaboration flows and admin dashboards, and explore integrations with external legal databases for term lookups and court schedules.</p>
+      </section>
+    </div>
+
+    <!-- Closing ---------------------------------------------------------- -->
+    <div class="cs-linkbar cs-linkbar--closing">
+      <a class="cs-link mono-l" href="https://www.figma.com/proto/f78eJLnDJwvSiKmPFAper0/Jimini-AI?node-id=664-2813&amp;viewport=59%2C103%2C0.27&amp;t=DPkiOMYe1cyJULQW-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=664%3A2755&amp;page-id=664%3A2754" target="_blank" rel="noopener"><span class="cs-link__label">test jimini yourself</span><img class="cs-link__arrow" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+    </div>
+
+    <nav class="cs-more" aria-labelledby="more-title">
+      <h2 class="mono-l" id="more-title">check out more work:</h2>
+      <ul class="cs-more__list mono-m" role="list">
+        <li><a href="/work/cult-fit"><span aria-hidden="true">[ ]</span><span class="cs-link__label">redesigning a $1B+ fitness brand’s website</span></a></li>
+        <li><a href="/work/hey-elsa"><span aria-hidden="true">[ ]</span><span class="cs-link__label">hey elsa: explaining cryptocurrency with a 4-minute onboarding</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="contact cs-contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__block">
+        <h2 class="contact__title mono-l" id="contact-title">i’m accepting quests.<span class="contact__title-line">talk to me!</span></h2>
+        <div class="contact__links">
+          <div class="contact__row">
+            <a class="contact__main mono-l" href="mailto:sowparni.99@gmail.com">email: <span class="contact__email">sowparni.99@gmail.com</span></a>
+            <button class="contact__action mono-s" type="button" data-copy="sowparni.99@gmail.com"><span class="contact__action-label">copy</span></button>
+            <span class="contact__status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="contact__row">
+            <a class="contact__main contact__resume mono-l" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" target="_blank" rel="noopener"><span class="contact__underline">resume</span><img class="icon-external" src="/Assets/Icons/External%20Link%20Icon.svg" width="12" height="12" alt="(opens in a new tab)"></a>
+            <a class="contact__action mono-s" href="/Assets/Docs/Sowparni%20Harish_Product%20Designer_Resume%202026.pdf" download="Sowparni Harish - Product Designer Resume 2026.pdf"><span class="contact__action-label">download</span></a>
+          </div>
+          <ul class="contact__social" role="list">
+            <li><a class="contact__icon" href="https://x.com/SowparniHarish" target="_blank" rel="noopener" aria-label="x (opens in a new tab)"><img src="/Assets/Icons/X%20Icon.png" width="20" height="20" alt=""></a></li>
+            <li><a class="contact__icon" href="https://www.linkedin.com/in/sowparni-harish/" target="_blank" rel="noopener" aria-label="linkedin (opens in a new tab)"><img src="/Assets/Icons/LinkedIn%20Icon.svg" width="24" height="24" alt=""></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer cs-footer">
+    <p class="footer__name">sowparni :) ©2026</p>
+    <p class="footer__credits">
+      <span>inspired by <a href="https://lisaluo.com/" target="_blank" rel="noopener">lisaluo.com/</a></span>
+      <span>made with claude &lt;3</span>
+    </p>
+  </footer>
+</body>
+</html>
