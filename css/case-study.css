@@ -468,7 +468,7 @@
 /* Metrics under the solution list */
 .cs-metrics { display: flex; justify-content: space-between; gap: 20px; margin-top: 0; }
 .cs-metric { display: flex; flex-direction: column; gap: 5px; }
-.cs-metric dt { text-transform: uppercase; }
+.cs-metric dt { text-transform: uppercase; white-space: nowrap; }
 .cs-metric dd { color: var(--color-ink-secondary); font-size: 0.875rem; }   /* 14px in Figma */
 .cs-metric--a { width: 145px; }
 .cs-metric--b { width: 104px; }
@@ -594,9 +594,9 @@
     width: min(100%, 760px, calc(75svh * 1080 / 760));
   }
   .cs-metrics { margin-top: 15px; justify-content: flex-start; gap: 60px; }
-  .cs-metric dd { font-size: 1rem; }
-  .cs-metric--a { width: 200px; }
-  .cs-metric--b { width: 160px; }
+  .cs-metric dd { font-size: 1rem; max-width: 200px; }
+  .cs-metric--a,
+  .cs-metric--b { width: auto; }
 
   .cs-personas { flex-direction: row; gap: 20px; }
   .cs-persona { flex: 1 1 0; min-width: 0; }
@@ -644,7 +644,7 @@
 
   .cs-testimonial { max-width: 720px; margin-inline: auto; }
 
-  .cs-metrics--three .cs-metric { width: 200px; }
+  .cs-metrics--three .cs-metric { width: auto; }
 
   .cs--jimini #solution .cs-square { aspect-ratio: 1; width: min(100%, 560px, 75svh); }
 }
