@@ -925,9 +925,13 @@ main:focus { outline: none; }
   box-shadow: calc(-2 * var(--u)) calc(2 * var(--u)) calc(1 * var(--u)) rgba(0, 0, 0, 0.15);
 }
 
-.card--cult   { --note-colour: var(--color-paper-blue);  --m-left: 23.22; --m-right: 10.89; --m-top: 43.15; }
+.card--cult   { --note-colour: var(--color-paper-blue);  --m-left: 31.39; --m-right: 1.34;  --m-top: 40.17; }
 .card--elsa   { --note-colour: var(--color-paper-cream); --m-left: 19.46; --m-right: -2.6;  --m-top: 41.98; }
 .card--jimini { --note-colour: var(--color-paper-blue);  --m-left: 16.13; --m-right: 2.58;  --m-top: 44.6; }
+/* Mobile Figma places the Cult list a little differently (x 22, y 26, 172 wide, 10px apart at 375) */
+@media (max-width: 767.98px) {
+  .card--cult { --m-left: 29.8; --m-right: -4.4; --m-top: 34.8; --m-gap: 13.5; }
+}
 
 .card__metrics {
   position: absolute;
@@ -936,7 +940,7 @@ main:focus { outline: none; }
   top: calc(var(--m-top) * var(--u));
   display: flex;
   flex-direction: column;
-  gap: calc(10 * var(--u));
+  gap: calc(var(--m-gap, 10) * var(--u));
   list-style: none;
   transform: rotate(5.11deg);      /* text sits almost level on the tilted note */
   transform-origin: 0 0;

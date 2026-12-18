@@ -436,15 +436,14 @@
 .cs-sub > h3 { font-weight: 400; }
 .cs-findings { display: flex; flex-direction: column; gap: 25px; }
 
-/* Top block. Mobile (Figma): portrait hero, details, prototype link, overview.
+/* Top block. Mobile (like Cult): hero, overview, details, prototype link.
    Desktop (like Cult): wide hero, then overview beside the details. */
 .cs-hero__media--elsa { aspect-ratio: 1080 / 1350; }
 .cs-hero__media--elsa .cs-video--fill { object-position: 50% 62%; }
 
-.cs-summary--split { display: flex; flex-direction: column; gap: 0; margin-top: 50px; margin-bottom: 50px; }
-.cs-summary--split .cs-meta { order: 1; gap: 15px; }
-.cs-summary--split .cs-linkbar { order: 2; }
-.cs-summary--split .cs-overview { order: 3; }
+.cs-summary--split { display: flex; flex-direction: column; gap: 40px; margin-top: 50px; }
+.cs-summary--split .cs-meta { gap: 15px; }
+.cs-summary--split .cs-linkbar { margin-top: 10px; }        /* 50px above the dashed bar, as on Cult */
 .cs-overview { display: flex; flex-direction: column; gap: 5px; }
 .cs-overview__lead { font-weight: 400; }
 .cs-overview__body { margin-top: 5px; color: var(--color-ink-secondary); }
@@ -574,11 +573,10 @@
     grid-template-areas: "overview meta" "link link";
     column-gap: 80px;
     row-gap: 0;
-    margin-bottom: 0;
   }
   .cs-summary--split .cs-overview { grid-area: overview; }
   .cs-summary--split .cs-meta { grid-area: meta; gap: 25px; }
-  .cs-summary--split .cs-linkbar { grid-area: link; }
+  .cs-summary--split .cs-linkbar { grid-area: link; margin-top: 50px; }
   .cs-overview__lead,
   .cs-overview__body { font-size: 1.25rem; color: var(--color-ink-default); }   /* Cult overview: 20px */
   .cs-overview__body { margin-top: 5px; }
