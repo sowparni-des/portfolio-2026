@@ -34,7 +34,7 @@
   gap: 8px;
   text-decoration: none;
 }
-.cs-link__arrow { width: 10px; height: 10px; }
+.cs-link__arrow { width: 0.8em; height: 0.8em; flex: none; position: relative; top: 0.19em; }   /* arrow ~10px, sitting on the baseline like Figma */
 
 .cs-link__label,
 .cs-more a .cs-link__label {
