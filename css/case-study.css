@@ -644,3 +644,91 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
   justify-content: center;
 }
 .cs-404__block h1 { font-weight: 400; }
+
+/* ======================================================================
+   Jimini rewrite (Figma mobile 1:2281, Dec 20). Cream "cards" hold the
+   phone screens with a caption underneath; on desktop they sit side by side.
+   ====================================================================== */
+
+.cs--jimini .cs-problem { gap: 40px; }
+.cs--jimini .cs-challenge-art { order: 0; }
+.cs--jimini .cs-section--flows { gap: 40px; }
+.cs-flowblock { display: flex; flex-direction: column; gap: 10px; }
+.cs--jimini #solution .cs-square { order: 0; }
+
+.cs-cards { display: flex; flex-direction: column; gap: 10px; }
+.cs-cards--trust { gap: 25px; }
+
+.cs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 20px 10px;
+  background: var(--color-paper-tan);
+}
+.cs-card__media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+.cs-card__phone { display: block; width: 60.6%; height: auto; }      /* 197 / 325 */
+.cs-card__pair,
+.cs-card__wide  { display: block; width: 100%; height: auto; }
+.cs-card__caption { text-align: center; color: var(--color-ink-secondary); text-wrap: balance; }
+.cs-card__caption strong { color: var(--color-ink-default); }
+
+/* Phone frame laid over a screen recording (Figma 128:627) */
+.cs-phonevid { position: relative; aspect-ratio: 592 / 1236; }
+.cs-phonevid .cs-phonevid__screen {
+  position: absolute;
+  left: 3.05%; top: 1.21%;          /* 6, 5 of 197 x 412 */
+  width: 93.9%; height: 97.33%;     /* 185 x 401 */
+  max-width: none;
+  transform: none;
+  object-fit: cover;
+  border-radius: 16.2% / 7.48%;     /* 30px corners */
+  background: #fff;
+}
+.cs-phonevid__frame { position: relative; display: block; width: 100%; height: auto; pointer-events: none; }
+
+/* Quote card (Figma 128:1383) */
+.cs-quote--card {
+  padding: 24px 16px;
+  border-radius: 0;
+  background: var(--color-paper-cream);
+  color: var(--color-ink-default);
+  gap: 8px;
+}
+.cs-quote--card blockquote { margin: 0; }
+
+.cs-learnings { display: flex; flex-direction: column; gap: 20px; }
+.cs-learning-item { display: flex; flex-direction: column; gap: 5px; }
+.cs-learning-item h3 { font-weight: 600; }
+
+@media (min-width: 768px) {
+  .cs--jimini .cs-problem { gap: 40px; }
+  .cs--jimini #challenge .cs-challenge-art { order: 0; margin: 0 auto; width: min(100%, 460px); }
+  .cs--jimini .cs-stats { min-height: 0; }
+  .cs--jimini .cs-section--flows { gap: 80px; }
+  .cs-flowblock { gap: 20px; }
+  .cs--jimini #solution { gap: 60px; }
+  .cs--jimini #solution .cs-square { margin: 10px auto; }
+
+  .cs-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .cs-cards--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-cards--trust { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cs-cards--trust > .cs-card { grid-column: span 2; }
+  .cs-cards--trust > .cs-card:nth-child(n + 4) { grid-column: span 3; }
+
+  .cs-card { padding: 30px 20px 25px; gap: 20px; }
+  .cs-card__media { flex: 1 1 auto; }
+  .cs-card__phone { width: 72%; }
+  .cs-cards--trust > .cs-card:nth-child(n + 4) .cs-card__wide { width: 80%; }
+
+  .cs-quote--card { width: auto; max-width: 720px; margin-inline: auto; padding: 32px 28px; }
+  .cs-learnings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+}
