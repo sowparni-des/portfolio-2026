@@ -679,7 +679,6 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
 .cs-card__pair,
 .cs-card__wide  { display: block; width: 100%; height: auto; }
 .cs-card__caption { text-align: center; color: var(--color-ink-secondary); text-wrap: balance; }
-.cs-card__caption strong { color: var(--color-ink-default); }
 
 /* Phone frame laid over a screen recording (Figma 128:627) */
 .cs-phonevid { position: relative; aspect-ratio: 592 / 1236; }
@@ -707,7 +706,7 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
 
 .cs-learnings { display: flex; flex-direction: column; gap: 20px; }
 .cs-learning-item { display: flex; flex-direction: column; gap: 5px; }
-.cs-learning-item h3 { font-weight: 600; }
+.cs-learning-item h3 { font-weight: 600; color: var(--color-ink-secondary); }
 
 @media (min-width: 768px) {
   .cs--jimini .cs-problem { gap: 40px; }
