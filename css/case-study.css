@@ -790,5 +790,5 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
   .cs--elsa #approach { gap: 50px; }
   .cs-maskvid--bio { width: 74%; }
   .cs--elsa #challenge .cs-challenge-art { order: 0; margin: 0 auto; width: min(100%, 460px); }
-  .cs-personas-row { gap: 20px; max-width: 860px; }
+  .cs-personas-row { gap: 20px; }
 }
