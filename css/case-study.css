@@ -24,15 +24,15 @@
 .cs-headline { font-weight: 400; }
 
 /* Case study nav: fixed, hides on scroll down and comes back on scroll up
-   (js/main.js). Away from the top it floats on frosted glass: the menu
-   grey at 72% over a blur, so black text reads over dark videos too. */
+   (js/main.js). Away from the top it floats on frosted glass: the page
+   colour at 72% over a blur, so black text reads over dark videos too. */
 .case-header {
   position: fixed;
   transition: transform 300ms var(--ease-out);
 }
 .case-header.is-hidden { transform: translateY(-100%); }
 .case-header.is-floating .nav {
-  background-color: rgb(241 241 241 / 0.72);   /* --color-bg-menu, frosted */
+  background-color: rgb(233 232 230 / 0.72);   /* --color-bg-page, frosted */
   -webkit-backdrop-filter: blur(16px);
           backdrop-filter: blur(16px);
 }
