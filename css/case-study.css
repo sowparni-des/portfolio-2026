@@ -24,17 +24,20 @@
 .cs-headline { font-weight: 400; }
 
 /* Case study nav: fixed, hides on scroll down and comes back on scroll up
-   (js/main.js). Away from the top it uses the open-menu look: grey bar
-   with the dashed divider. */
+   (js/main.js). Away from the top it floats on frosted glass: the menu
+   grey at 72% over a blur, so black text reads over dark videos too. */
 .case-header {
   position: fixed;
   transition: transform 300ms var(--ease-out);
 }
 .case-header.is-hidden { transform: translateY(-100%); }
 .case-header.is-floating .nav {
-  background-color: var(--color-bg-menu);
-  border-bottom-color: var(--color-ink-default);
+  background-color: rgb(241 241 241 / 0.72);   /* --color-bg-menu, frosted */
+  -webkit-backdrop-filter: blur(16px);
+          backdrop-filter: blur(16px);
 }
+/* A menu open on top of it still gets the solid bar */
+.menu-open .case-header.is-floating .nav { background-color: var(--color-bg-menu); }
 @media (prefers-reduced-motion: reduce) {
   .case-header { transition: none; }
 }
