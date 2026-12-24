@@ -731,3 +731,52 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
   .cs-quote--card { width: auto; max-width: 720px; margin-inline: auto; padding: 32px 28px; }
   .cs-learnings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
 }
+
+/* ======================================================================
+   Elsa rewrite (Figma mobile 1:2964, Dec 24). Same cards as Jimini, on
+   cream, with videos masked to a phone silhouette or under a phone frame.
+   ====================================================================== */
+
+.cs-card--cream { background: var(--color-paper-cream); }
+.cs-cardvid { display: block; width: 100%; height: auto; max-width: none; }
+
+/* Swap demo cropped to 325 x 230 (Figma 156:1720) */
+.cs-cardcrop { position: relative; aspect-ratio: 325 / 230; overflow: hidden; }
+.cs-cardcrop .cs-cardvid { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+
+/* Video cut out by a phone silhouette (Figma 156:1688, 156:1710) */
+.cs-maskvid {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask: var(--mask) center / 100% 100% no-repeat;
+          mask: var(--mask) center / 100% 100% no-repeat;
+}
+.cs-maskvid video { position: absolute; max-width: none; object-fit: fill; }
+.cs-maskvid--wallet {
+  --mask: url("/Assets/Case%20Studies/Elsa/Optimised/Phone%20mask.svg");
+  aspect-ratio: 197.2 / 413.06;
+}
+.cs-maskvid--wallet video { left: -58.17%; top: -14.62%; width: 216.89%; height: 129.42%; }
+.cs-maskvid--bio {
+  --mask: url("/Assets/Case%20Studies/Elsa/Optimised/Phone%20mask%20with%20buttons.svg");
+  aspect-ratio: 201.64 / 412;
+  width: 62%;                                     /* 202 / 325 */
+}
+.cs-maskvid--bio video { left: -66.65%; top: -21.41%; width: 233.79%; height: 143.01%; }
+
+/* Screen recordings under the phone frame (Figma 159:1727, 159:1735) */
+.cs-phonevid.cs-phonevid--yield .cs-phonevid__screen     { left: 3.6%;  top: 2.04%; width: 92.8%;  height: 95.87%; border-radius: 10.93% / 5.06%; }
+.cs-phonevid.cs-phonevid--celebrate .cs-phonevid__screen { left: 4.11%; top: 2.28%; width: 91.79%; height: 95.87%; border-radius: 11.05% / 5.06%; }
+
+.cs-personas-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cs-personas-row img { display: block; width: 100%; height: auto; }
+
+.cs--elsa #approach .cs-flowwrap { margin: 0; }
+
+@media (min-width: 768px) {
+  .cs--elsa #solution { gap: 40px; }
+  .cs--elsa #approach { gap: 50px; }
+  .cs-maskvid--bio { width: 74%; }
+  .cs--elsa #challenge .cs-challenge-art { order: 0; margin: 0 auto; width: min(100%, 460px); }
+  .cs-personas-row { gap: 20px; max-width: 860px; }
+}
