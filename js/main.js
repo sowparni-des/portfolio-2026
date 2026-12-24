@@ -642,4 +642,36 @@
       timer = setTimeout(() => { label.textContent = 'copy'; if (status) status.textContent = ''; }, 1800);
     });
   });
+
+  /* Case study pages: the nav hides while you scroll down and slides back
+     in as soon as you scroll up a little. It stays put while a menu is open
+     and at the very top of the page. */
+  const caseHeader = document.querySelector('.case-header');
+  if (caseHeader) {
+    const TOLERANCE = 6;          // px of travel before it reacts
+    let lastY = Math.max(0, window.scrollY);
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const y = Math.max(0, window.scrollY);
+      if (root.classList.contains('menu-open')) { lastY = y; return; }
+      caseHeader.classList.toggle('is-floating', y > 10);
+      if (y <= caseHeader.offsetHeight) {
+        caseHeader.classList.remove('is-hidden');
+      } else if (y > lastY + TOLERANCE) {
+        caseHeader.classList.add('is-hidden');
+      } else if (y < lastY - TOLERANCE) {
+        caseHeader.classList.remove('is-hidden');
+      }
+      if (Math.abs(y - lastY) > TOLERANCE) lastY = y;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    // Keyboard users tabbing into the nav always get it back
+    caseHeader.addEventListener('focusin', () => caseHeader.classList.remove('is-hidden'));
+    update();
+  }
 })();

@@ -23,8 +23,20 @@
 .cs strong { font-weight: 600; }
 .cs-headline { font-weight: 400; }
 
-/* Mobile header: scrolls away with the page; desktop uses the back link */
-.case-header { position: absolute; }
+/* Case study nav: fixed, hides on scroll down and comes back on scroll up
+   (js/main.js). Away from the top it floats on a transparent blur. */
+.case-header {
+  position: fixed;
+  transition: transform 300ms var(--ease-out);
+}
+.case-header.is-hidden { transform: translateY(-100%); }
+.case-header.is-floating .nav {
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-header { transition: none; }
+}
 
 /* Back link (desktop only, Figma 1:3422) */
 /* Links: underlined label + lime sweep on hover/focus, like the home page */
