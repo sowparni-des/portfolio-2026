@@ -704,9 +704,6 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
 }
 .cs-quote--card blockquote { margin: 0; }
 
-.cs-learnings { display: flex; flex-direction: column; gap: 20px; }
-.cs-learning-item { display: flex; flex-direction: column; gap: 5px; }
-.cs-learning-item h3 { font-weight: 600; color: var(--color-ink-secondary); }
 
 @media (min-width: 768px) {
   .cs--jimini .cs-problem { gap: 40px; }
@@ -729,7 +726,6 @@ picture.cs-figure img { display: block; width: 100%; height: auto; }
   .cs-cards--trust > .cs-card:nth-child(n + 4) .cs-card__wide { width: 80%; }
 
   .cs-quote--card { width: auto; max-width: 720px; margin-inline: auto; padding: 32px 28px; }
-  .cs-learnings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
 }
 
 /* ======================================================================
