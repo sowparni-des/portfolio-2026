@@ -8,7 +8,7 @@
   /* Videos: autoplay muted loop, but only while on screen, so a long page
      doesn't decode fifteen videos at once. Reduced motion: no autoplay; the
      poster stays and the visitor can play it with the controls. */
-  const videos = Array.from(document.querySelectorAll('.cs-video'));
+  const videos = Array.from(document.querySelectorAll('main video'));
 
   const setMode = () => {
     videos.forEach((v) => {
